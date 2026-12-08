@@ -75,7 +75,12 @@ kbd { font: 11px var(--mono); opacity: .7; }
 .wip-stage { padding: 40px 24px; font-size: 15px; font-weight: 500; text-shadow: 0 1px 8px rgb(0 0 0 / .4); display: flex; gap: 10px; align-items: center; }
 .tabs-bar { display: flex; }
 
-.page h1 {
+/* One page: each topic is a section. Anchors land below the toolbar that lies over the page. */
+.page { scroll-margin-top: 56px; }
+.page + .page { margin-top: 96px; padding-top: 32px; border-top: 1px solid var(--line); }
+.page > h3[id] { scroll-margin-top: 72px; }
+
+.page .section-title {
   margin: 0;
   font-size: 32px;
   line-height: 1.15;
@@ -89,7 +94,8 @@ kbd { font: 11px var(--mono); opacity: .7; }
   line-height: 1.55;
   text-wrap: pretty;
 }
-.page h2 {
+.page > h3,
+.page :where(.preview) h2 {
   margin: 44px 0 12px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
@@ -97,7 +103,8 @@ kbd { font: 11px var(--mono); opacity: .7; }
   letter-spacing: -0.02em;
   font-weight: 600;
 }
-.page h3 {
+.page > h4,
+.page :where(.preview) h3 {
   margin: 28px 0 8px;
   font-size: 16px;
   letter-spacing: -0.01em;

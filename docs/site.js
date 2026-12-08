@@ -1,6 +1,6 @@
 // Docs shell for Liquidglass-web: nav filter, theme, live previews with a Code tab, and the two slider-driven demos.
 (() => {
-  const BASE = document.querySelector('script[src$="pages.js"]').getAttribute("src").replace("pages.js", "");
+  const BASE = ""; // docs/index.html is the only page
   const SCENES = { ventura: "Ventura", sonoma: "Sonoma", ipad: "iPadOS 26", sky: "Sky" };
   const h = (html) => Object.assign(document.createElement("template"), { innerHTML: html.trim() }).content.firstElementChild;
   const refit = (el) => window.Liquidglass?.refit(el);
@@ -45,19 +45,33 @@
     requestAnimationFrame(() => search.focus());
   });
 
-  // the page's name comes into the bar once its heading has gone up under it, as a large title does in a navigation bar
+  // The section being read: its name comes into the bar once its heading has gone up under it, as a large title does
+  // in a navigation bar, and its row in the sidebar is the selected one.
   {
     const bar = document.getElementById("bar");
     const title = bar.querySelector(".site-title");
-    const heading = document.querySelector(".site-page h1");
-    title.querySelector(".lg-toolbar-title-text").textContent = heading.textContent;
-    const say = (gone) => {
+    const text = title.querySelector(".lg-toolbar-title-text");
+    const sections = [...document.querySelectorAll(".site-page > .page")];
+    let current = null, queued = false;
+    const update = () => {
+      queued = false;
+      const under = bar.offsetHeight;
+      let s = sections[0];
+      for (const x of sections) if (x.getBoundingClientRect().top <= under + 1) s = x; else break;
+      const heading = s.querySelector(".section-title");
+      if (s !== current) {
+        current = s;
+        text.textContent = heading.textContent;
+        if (sidebar.getAttribute("data-value") !== s.id) sidebar.setAttribute("data-value", s.id);
+      }
+      const gone = heading.getBoundingClientRect().bottom < under;
       title.toggleAttribute("data-named", gone);
       title.setAttribute("aria-hidden", String(!gone));
     };
-    const under = bar.offsetHeight;
-    say(heading.getBoundingClientRect().bottom < under);
-    new IntersectionObserver((entries) => say(!entries.at(-1).isIntersecting), { rootMargin: `${-under}px 0px 0px` }).observe(heading);
+    // capture: whichever element scrolls the page, its scroll reaches here
+    document.addEventListener("scroll", () => queued || ((queued = true), requestAnimationFrame(update)), { capture: true, passive: true });
+    addEventListener("resize", update);
+    update();
   }
 
   // ---- code blocks
@@ -84,6 +98,12 @@
   document.querySelectorAll(".code").forEach(copyButton);
 
   // ---- previews
+  // One page holds every example, so each is set up (its glass, its scripts, its backdrop) only as it comes near the
+  // screen. ponytail: set up once and kept; tear down far-off ones if a long scroll ever gets heavy.
+  const near = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && (near.unobserve(e.target), e.target.mount())),
+    { rootMargin: "600px 0px" },
+  );
   const rerun = (scope) => {
     // Scripts cloned out of a template are inert: replace each with a live copy.
     scope.querySelectorAll("script").forEach((old) => {
@@ -129,8 +149,12 @@
         b.onclick = () => set(name);
         swatches.append(b);
       }
-    (bleed ? stage : stage.querySelector(".preview-content")).append(content);
-    rerun(stage);
+    fig.mount = () => {
+      (bleed ? stage : stage.querySelector(".preview-content")).append(content);
+      rerun(stage);
+      set(scene);
+    };
+    queueMicrotask(() => near.observe(fig)); // once the caller has put it in the page
     fig.querySelector(".preview-tabs").addEventListener("lg:change", (e) => {
       e.stopPropagation();
       const showCode = e.detail === "code";
@@ -139,7 +163,6 @@
       codeBox_?.remove();
       if (showCode) fig.append((codeBox_ = codeBox(code())));
     });
-    set(scene);
     fig.refreshCode = () => codeBox_ && (codeBox_.querySelector("code").textContent = code());
     return fig;
   }

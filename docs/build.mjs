@@ -1,4 +1,4 @@
-// Generates the docs pages. Run: node docs/build.mjs  (outputs are committed; nothing here ships to users)
+// Generates the docs: one page, docs/index.html, a section per topic. Run: node docs/build.mjs  (outputs are committed; nothing here ships to users)
 import fs from "node:fs";
 import { EXAMPLES } from "./examples.mjs";
 
@@ -283,7 +283,7 @@ const NOTES = {
 <h2>Which element scrolls</h2>
 <p>The element you write is the frame: size it with a <code>height</code>, or let it flex inside a column as above. Its content is moved into a child, <code>.lg-scroll-view</code>, which is what scrolls. Read <code>scrollTop</code> from it, listen for <code>scroll</code> on it, and add content to it later.</p>${code(`const view = document.querySelector(".lg-scroll-area > .lg-scroll-view");\nview.scrollTo({ top: 0 });`)}
 <h2>In a sidebar</h2>
-<p>In a Sidebar, wrap <code>.lg-sidebar-content</code> in the area and give <code>data-bar</code> the header's depth (102 in the Sidebar's examples; <code>data-foot</code> likewise for a footer), as in the <a href="sidebar.html">Sidebar's</a> examples.</p>`,
+<p>In a Sidebar, wrap <code>.lg-sidebar-content</code> in the area and give <code>data-bar</code> the header's depth (102 in the Sidebar's examples; <code>data-foot</code> likewise for a footer), as in the <a href="#sidebar">Sidebar's</a> examples.</p>`,
 };
 NOTES.sidebar = `<h2>Parts</h2>
 <div class="props"><table><thead><tr><th>Class</th><th>What it is</th></tr></thead><tbody>
@@ -343,10 +343,10 @@ const NOT_YET = {
 
 // ---- page chrome
 const PAGES = [
-  { section: "Getting started", title: "Introduction", href: "index.html" },
-  { section: "Getting started", title: "Installation", href: "installation.html" },
-  { section: "Getting started", title: "Theming", href: "theming.html" },
-  ...Object.entries(COMP).map(([slug, d]) => ({ section: "Components", title: d.title, href: `components/${slug}.html` })),
+  { section: "Getting started", title: "Introduction", id: "introduction" },
+  { section: "Getting started", title: "Installation", id: "installation" },
+  { section: "Getting started", title: "Theming", id: "theming" },
+  ...Object.entries(COMP).map(([slug, d]) => ({ section: "Components", title: d.title, id: slug })),
 ];
 
 const svg = (d, extra = "") => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"${extra}>${d}</svg>`;
@@ -354,7 +354,7 @@ const GITHUB = "M6 13c-3 1-3-1.500-4-2m8 4v-2.500c0-.800.100-1.300-.400-1.800 1.
 
 // The site is built from its own components: a Sidebar of links (static, so it is there before any script runs),
 // a Toolbar over the page, a Scroll Area for the list. docs/site.js adds the filter, the theme and the title reveal.
-function nav(up, here) {
+function nav() {
   const groups = [...new Set(PAGES.map((p) => p.section))]
     .map(
       (section) => `
@@ -362,21 +362,21 @@ function nav(up, here) {
             <div class="lg-sidebar-group-label">${section}</div>
             <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">${PAGES.filter((p) => p.section === section)
               .map((p) => `
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="${up}${p.href}" data-value="${p.href}"><span>${esc(p.title)}</span></a></li>`)
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#${p.id}" data-value="${p.id}"><span>${esc(p.title)}</span></a></li>`)
               .join("")}
             </ul></div>
           </div>`,
     )
     .join("");
   return `<div class="lg-sidebar-wrapper site" data-breakpoint="860" data-shortcut="/">
-  <div class="lg-sidebar" aria-label="Documentation" data-value="${here}">
+  <div class="lg-sidebar" aria-label="Documentation" data-value="introduction">
     <div class="lg-sidebar-header">
-      <div class="site-brand"><a class="brand" href="${up}index.html">Liquidglass-web</a><button class="lg-sidebar-trigger"></button></div>
-      <div class="lg-glass lg-input lg-search site-search"><input type="search" aria-label="Find a page" aria-keyshortcuts="/" placeholder="Search"><span class="lg-input-trailing"><kbd aria-hidden="true">/</kbd></span></div>
+      <div class="site-brand"><a class="brand" href="#introduction">Liquidglass-web</a><button class="lg-sidebar-trigger"></button></div>
+      <div class="lg-glass lg-input lg-search site-search"><input type="search" aria-label="Find a section" aria-keyshortcuts="/" placeholder="Search"><span class="lg-input-trailing"><kbd aria-hidden="true">/</kbd></span></div>
     </div>
     <div class="lg-scroll-area site-list" data-bar="var(--site-list-bar)" data-foot="var(--site-list-foot)">
       <div class="lg-sidebar-content">${groups}
-        <p class="site-none" hidden>No page by that name.</p>
+        <p class="site-none" hidden>No section by that name.</p>
       </div>
     </div>
     <div class="lg-sidebar-footer"><a class="site-credit" href="https://github.com/0kzh/glisse" target="_blank" rel="noopener">Liquidglass-web · forked from Glisse by Kelvin Zhang</a></div>
@@ -397,29 +397,37 @@ function nav(up, here) {
 </div>`;
 }
 
-function shell({ title, lead, body, depth }) {
-  const up = depth ? "../" : "";
-  const here = PAGES.find((p) => p.title === title)?.href ?? "";
-  const page = `<article class="page">
-        <header><h1>${esc(title)}</h1><p class="lead">${lead}</p></header>
+// One section of the page. The first is the page's h1; the rest are h2, so headings inside them move down one level.
+const sections = [];
+function section({ id, title, lead, body }) {
+  const first = !sections.length;
+  // the page's own headings only: an example's markup (in a <template>) is shown as written
+  const demote = (html) => html.replace(/<(\/?)h3\b/g, "<$1h4").replace(/<(\/?)h2\b/g, "<$1h3");
+  if (!first) body = body.split(/(<template[\s\S]*?<\/template>)/).map((part, i) => (i % 2 ? part : demote(part))).join("");
+  const h = first ? "h1" : "h2";
+  sections.push(`<section class="page" id="${id}">
+        <header><${h} class="section-title">${esc(title)}</${h}><p class="lead">${lead}</p></header>
 ${body}
-      </article>`;
+      </section>`);
+}
+
+function shell() {
+  const page = sections.join("\n");
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · Liquidglass-web</title>
+<title>Liquidglass-web</title>
 <script>try{var t=localStorage.getItem("liquidglass-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>if(/[?&]errs/.test(location.search)){window.__errs=[];addEventListener("error",function(e){__errs.push(e.message)})}</script>
-<link rel="stylesheet" href="${up}../dist/liquidglass.min.css">
-<link rel="stylesheet" href="${up}site.css">
-<script src="${up}pages.js"></script>
-<script src="${up}site.js" defer></script>
-<script type="module" src="${up}../dist/liquidglass.min.js"></script>
+<link rel="stylesheet" href="../dist/liquidglass.min.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<script type="module" src="../dist/liquidglass.min.js"></script>
 </head>
 <body>
-${nav(up, here).replace("@@PAGE@@", () => page)}
+${nav().replace("@@PAGE@@", () => page)}
 </body>
 </html>
 `;
@@ -446,7 +454,8 @@ const tokens = () => `<div class="props"><table><thead><tr><th>Property</th><th>
 const md = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 const write = (rel, text) => (fs.mkdirSync(new URL(rel, import.meta.url).pathname.replace(/[^/]*$/, ""), { recursive: true }), fs.writeFileSync(OUT + rel, text));
 
-// ---- component pages
+// ---- component sections (written after Getting started, below)
+const components = [];
 for (const [slug, d] of Object.entries(COMP)) {
   let body = "";
   d.examples.forEach((e, i) => {
@@ -464,7 +473,7 @@ for (const [slug, d] of Object.entries(COMP)) {
 ${ex("backdrop", { scene: "plain", height: 320 })}
 <p>Without it, the glass still frosts there but doesn't bend. Images from another site need CORS headers and <code>crossorigin="anonymous"</code>.</p>`;
   }
-  write(`components//${slug}.html`, shell({ title: d.title, lead: esc(d.lead), body, depth: 1 }));
+  components.push({ id: slug, title: d.title, lead: esc(d.lead), body });
 }
 
 // ---- getting started
@@ -480,15 +489,14 @@ const TOKENS = [
   ["--lg-fill", "The accent colour of filled buttons and sliders."], ["--lg-on", "A switch's track when on."], ["--lg-off", "A switch's track when off."],
   ["--lg-destructive", "The colour of destructive actions."], ["--lg-foreground", "Text and icons on glass."],
 ];
-write("index.html", shell({
-  title: "Introduction",
+section({
+  id: "introduction", title: "Introduction",
   lead: "Liquidglass-web is Apple's Liquid Glass for the web: plain CSS and JavaScript whose glass bends, frosts and lights what's behind it, in Chrome and Safari. One stylesheet, one script, no React.",
-  depth: 0,
   body: `<p>Liquidglass-web is inspired by and forked from <a href="https://github.com/0kzh/glisse" target="_blank" rel="noreferrer">Glisse</a> by <a href="https://kelvinzhang.com" target="_blank" rel="noreferrer">Kelvin Zhang</a> (MIT), Apple's Liquid Glass as React components. This project ports it to plain CSS and JavaScript: one stylesheet, one script, no React.</p>
 ${ex("tab-bar", { scene: "ventura", height: 300 })}\n<div data-widget="lens" data-height="420"></div>`,
-}));
-write("installation.html", shell({
-  title: "Installation", depth: 0,
+});
+section({
+  id: "installation", title: "Installation",
   lead: "Copy two files and add two tags. The glass is set up by itself, including elements you add later.",
   body: `${code(`<link rel="stylesheet" href="dist/liquidglass.min.css">\n<script type="module" src="dist/liquidglass.min.js"></script>`)}
 ${code(`<img data-liquidglass-backdrop src="photo.jpg" alt="">\n\n<button class="lg-switch" role="switch" aria-checked="true" aria-label="Wi-Fi"></button>\n<button class="lg-glass lg-button" data-variant="filled">Continue</button>`)}
@@ -497,9 +505,9 @@ ${code(`<img data-liquidglass-backdrop src="photo.jpg" alt="">\n\n<button class=
 <h2>Dark mode</h2>
 <p>Glass follows the system's appearance. To set it yourself, put <code>data-theme="light"</code> or <code>data-theme="dark"</code> on any ancestor.</p>
 ${code(`<html data-theme="dark">`)}`,
-}));
-write("theming.html", shell({
-  title: "Theming", depth: 0,
+});
+section({
+  id: "theming", title: "Theming",
   lead: "Every colour and every property of the glass is a CSS custom property. Set them on any ancestor.",
   body: `${code(`.toolbar {\n  --lg-fill: #ff2d55;\n  --lg-glass: rgb(255 255 255 / 0.2);\n  --lg-glass-dispersion: 1;\n}`)}
 ${tokens()}
@@ -520,8 +528,9 @@ ${code(`<html data-liquidglass-refraction="off">`)}
 <p>Remove it, or set it to <code>"on"</code>, to turn bending back on. The nearest one above the glass decides, so a part of the page can differ from the rest, and it can change at any time.</p>
 ${ex("refraction", { scene: "sky", height: 320 })}
 <p>In Chrome, bending is most of what glass costs. A page with a lot of large glass runs smoother without it.</p>`,
-}));
+});
 
 if (missing.size) console.warn(`missing examples: ${[...missing].join(", ")}`);
-write("pages.js", `window.PAGES = ${JSON.stringify(PAGES)};\n`);
-console.log("pages:", PAGES.length);
+components.forEach(section);
+write("index.html", shell());
+console.log("sections:", sections.length);
