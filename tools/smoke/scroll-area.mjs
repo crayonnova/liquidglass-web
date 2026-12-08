@@ -1,4 +1,4 @@
-// From vendor/glisse/test/scroll-area.test.tsx and /tmp/glisse-ref/markup/scroll-area.html:
+// From glisse's test/scroll-area.test.tsx and its rendered markup:
 // the view, the edge(s) and the scroller; a scroll event updates the edges; destroy takes it all away again.
 export default async (w, h) => {
   const root = await h.mount(`<div class="lg-scroll-area pane" id="a" data-bar="52" style="height:300px"><p>Text</p><template><p>not content</p></template></div>`);
@@ -48,7 +48,7 @@ export default async (w, h) => {
   h.assert(area.querySelectorAll(".lg-scroll-edge").length === 1 && area.style.getPropertyValue("--lg-edge-bottom-size") === "", "foot removed");
 
   // stop: everything it made is gone, and the content is back where it was
-  w.Glisse.destroy(area);
+  w.Liquidglass.destroy(area);
   h.assert(!area.querySelector(".lg-scroll-view, .lg-scroll-edge, .lg-scroller"), "parts left behind");
   h.assert(!area.classList.contains("lg-scroll") && area.firstElementChild.localName === "p", "content restored");
   h.assert(!area.hasAttribute("data-soften") && !area.hasAttribute("data-under") && !area.style.filter, "state left behind");

@@ -1,6 +1,10 @@
+> Project renamed to **Liquidglass-web** (2026-12-08), forked from Glisse; older sections say "Glisse"/"vanilla port" and use the old names `window.Glisse`, `dist/glisse.*`, `data-glisse-*`. The current names are `window.Liquidglass`, `dist/liquidglass.*`, `data-liquidglass-*`.
+>
+> **Independent of upstream** (2026-12-08): `vendor/glisse`, `/tmp/glisse-ref`, `tools/setup.sh` and `tools/ref-markup.tsx` are gone. The stylesheet is `src/styles.css`, the build is `bun run build` (`build.ts`), smoke tests run in place (`bun tools/smoke.mjs`), and the Agent skill page was removed. Older sections that mention them are history.
+
 # PLAN: Glisse → vanilla CSS + JS (for barebones `.html`)
 
-> On approval, first copy this file to `/home/nova/pjs/liquidglass/PLAN.md` so the implementing agent has it there.
+> ~~On approval, first copy this file to `/home/nova/pjs/liquidglass/PLAN.md` so the implementing agent has it there.~~ (done)
 
 ## Context
 
@@ -98,7 +102,7 @@ Menu, Modal, Sheet, Sidebar, Combobox, ContextMenu, TabBar, Toolbar, ScrollArea,
 
 # Phase 2: Docs site (vanilla replica of glisse.kelvinzhang.com)
 
-> On approval, append this section to `/home/nova/pjs/liquidglass/PLAN.md`.
+> ~~On approval, append this section to `/home/nova/pjs/liquidglass/PLAN.md`.~~ (done)
 
 ## Context
 Phase 1 is done: `dist/glisse.{js,css}` ships Glass, Button, Spinner, Progress, Checkbox, RadioGroup, Input, SearchField, Switch, Slider, SegmentedControl and Dialog.
@@ -238,20 +242,33 @@ Static files only: no router, no build step. Load order on each page: `../dist/g
      - Not verified: real pointer and hover; light theme versus upstream, RTL; WebKit/Firefox; reduced motion and contrast for the new chrome; the 861-1319px range (the `--site-clear` transition).
      - Ponytails (docs shell only): the brand is text, not the wordmark SVG; no per-page nav icons; no npm version chip; static multi-page navigation (full reloads); `/try/modals` skipped.
      - Deviation from plan: the page-level sidebar is `position: fixed`, because the library's wrapper sidebar is `absolute` and would scroll away with the page. PLAN.md didn't anticipate this.
+- **Post-Phase 3 (2026-12-08): deployed; renamed to Liquidglass-web locally, not yet committed or pushed.**
+  1. [x] **Deploy.** Public repo `crayonnova/liquidglass-web`; initial commit `3f51cf3` (author and committer the user, no Claude trailer). `.gitignore` excludes `vendor/`. `.github/workflows/pages.yml` clones upstream v1.0.2, builds, typechecks, generates the docs and deploys `dist/`, `docs/` and `demo/`. Live: https://crayonnova.github.io/liquidglass-web/
+     - Verified: the first workflow run succeeded; the live URLs returned 200 (re-checked by the main session).
+     - Not in CI: the jsdom smoke tests.
+  2. [x] **Rename** (breaking, the user's choice: no `window.Glisse` alias). `window.Glisse` → `window.Liquidglass` (IIFE `--global-name=Liquidglass`); `dist/glisse.*` → `dist/liquidglass.{js,dev.js,iife.js,css}` (old files removed); `data-glisse-backdrop` / `data-glisse-refraction` → `data-liquidglass-*` via the engine constants `MARK` and `REFRACTION`; internal id prefixes `liquidglass-*`; docs theme key `liquidglass-theme`; branding, titles and footer read "Liquidglass-web · forked from Glisse by Kelvin Zhang"; fork notice at the top of `README.md` and in the docs Introduction; the docs GitHub icon points to `crayonnova/liquidglass-web`; `build.sh` no longer swallows IIFE build failures; `.claude` agent descriptions updated; new `tools/smoke/rename.mjs`.
+     - Kept on purpose: upstream credits ("Ported from glisse" comments), the `vendor/glisse` / `0kzh/glisse` / `glisse@1.0.2` references, upstream prose on the Agent skill and Installation pages, `components.json`, `LICENSE`, and PLAN.md history.
+     - Verified (developer): tsc clean; `./build.sh` ok; docs build 27 pages, no warnings; 14 smoke modules plus `rename` all PASS; `--examples` for all 23 slugs (40 examples) PASS; old API names appear only in `tools/smoke/rename.mjs` (as fixtures); curl 200 on the new `dist/` files and pages, 404 on `dist/glisse.js`.
+     - Verified (main session): re-ran tsc (clean) and the 15 smoke modules (all PASS); `dist/` holds only `liquidglass.*`; README and Introduction show the fork notice.
+     - Not verified: anything in a browser (the user's; checklist under "Still open" below).
+     - Pending: commit and push to redeploy. Until then the live site still shows the old names.
 
-**Still open across phases** (merged from the "Still open" and "Not verified" notes above):
-- **Cross-browser:** WebKit and Firefox, for the components and the docs shell (Phase 1 item 4; P3-3 scroll-edge mode).
-- **Real input:** real pointer, touch and hover (tab bar lens, stepper hold-repeat, sheet drag/flick, sidebar scrim and tooltip, context-menu long press); keyboard-only pass and `<form>` submit/reset (Phase 1 item 5; P3-2 select reset).
-- **Theme and direction:** light theme versus upstream, RTL, reduced motion and contrast for the new docs chrome.
-- **Side-by-side with glisse.kelvinzhang.com:** visual parity (Phase 1 item 3, Phase 2), incl. the P3-3 context-menu 16px offset question.
-- **Phase 1 cleanup check:** no rAF loops or observers left after removal (item 6).
-- **Responsive range:** desktop/mobile crossing with real resizing, and the 861-1319px `--site-clear` transition.
+**Still open across phases** (merged from the "Still open" and "Not verified" notes above). Every browser item is the user's to check; agents only list them in their reports.
+- **Commit and push the rename** (deployer, only on the user's go-ahead), then re-check the live URLs return 200.
+- **Rename browser checks (user):** brand, titles, footer and fork notice; glass bending over marked backdrops (`data-liquidglass-backdrop`); the Theming refraction toggle; theme persistence under the `liquidglass-theme` key; the demo page; the GitHub icon link.
+- **Optional:** run the jsdom smoke tests in CI (`.github/workflows/pages.yml`).
+- **Cross-browser (user):** WebKit and Firefox, for the components and the docs shell (Phase 1 item 4; P3-3 scroll-edge mode).
+- **Real input (user):** real pointer, touch and hover (tab bar lens, stepper hold-repeat, sheet drag/flick, sidebar scrim and tooltip, context-menu long press); keyboard-only pass and `<form>` submit/reset (Phase 1 item 5; P3-2 select reset).
+- **Theme and direction (user):** light theme versus upstream, RTL, reduced motion and contrast for the new docs chrome.
+- **Side-by-side with glisse.kelvinzhang.com (user):** visual parity (Phase 1 item 3, Phase 2), incl. the P3-3 context-menu 16px offset question.
+- **Phase 1 cleanup check (user, browser devtools):** no rAF loops or observers left after removal (item 6).
+- **Responsive range (user):** desktop/mobile crossing with real resizing, and the 861-1319px `--site-clear` transition.
 - [x] **Docs nit:** a few captions still use React prop names (e.g. the Sheet page's "closeButton, title and action put a bar across the sheet's top"); rewrite them with the vanilla attribute names.
   - Done 2026-12-08, `docs/build.mjs` only: 4 per-example `EXTEXT` overrides; the render line uses `EXTEXT[e.name]` before `e.text`; `components.json` untouched (upstream data).
   - Rewritten: sheet-close (`data-close-button`, `data-title`, `.lg-sheet-action`), sheet-full-width (`data-full-width`), input-trailing (`.lg-input-trailing`, `data-clearable`), search-field-shortcut (`.lg-input-trailing`).
   - Kept on purpose: 3 sidebar uses of "collapsible" (plain adjective); React names in "Not yet supported" lists (`onSelect`, `onOpenChange`, `inputValue`, `useSidebar()`), since they name missing features.
   - Verified: `node docs/build.mjs` 27 pages, no warnings; developer sweep finds no React prop names in prose; main-session grep: `closeButton`/`fullWidth` in 0 generated pages, new captions render; `--examples sheet input search-field sidebar` passes; new names are in ATTRS or code, `.lg-input-trailing` is in `dist/glisse.css`.
-  - Not verified: browser visual check (text-only change).
+  - Not verified: browser visual check (text-only change; the user's).
 - **Optional:** the `/try/modals` page.
 
 ---
@@ -368,9 +385,9 @@ Keep `// ponytail:` notes for any polish skipped (as with Button's width-morph).
 ## Task order (one developer run each; full briefs come from the planner)
 Common done-checks for every task:
 - `bunx -p typescript@5.9.3 tsc -p .` is clean.
-- `./build.sh` succeeds.
+- `bun run build` succeeds.
 - `node docs/build.mjs` succeeds.
-- `bun /tmp/glisse-ref/smoke.mjs <names…>` passes, including the regression set `segmented dialog`.
+- `bun tools/smoke.mjs <names…>` passes, including the regression set `segmented dialog`.
 - Servers are stopped by port (`lsof -ti:PORT | xargs -r kill`).
 
 The tasks:

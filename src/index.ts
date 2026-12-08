@@ -89,7 +89,7 @@ export function refit(el: Element): void {
 
 export { refract, press };
 
-if (typeof window !== "undefined") (window as unknown as { Glisse: unknown }).Glisse = { enhance, destroy, refit };
+if (typeof window !== "undefined") (window as unknown as { Liquidglass: unknown }).Liquidglass = { enhance, destroy, refit };
 
 if (typeof document !== "undefined") {
   const start = () => {

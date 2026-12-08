@@ -838,8 +838,8 @@ export function shapeOf(glass: HTMLElement, style: CSSStyleDeclaration = getComp
   return k > 1 && radius > 0 ? { width, height, radius, exponent: 2 ** k } : { width, height, radius };
 }
 
-/** What says whether glass bends: `data-glisse-refraction="off"`, on it or on anything above it, and the nearest one says. */
-export const REFRACTION = "data-glisse-refraction";
+/** What says whether glass bends: `data-liquidglass-refraction="off"`, on it or on anything above it, and the nearest one says. */
+export const REFRACTION = "data-liquidglass-refraction";
 
 /** Whether the glass is to stay flat: frosted, tinted and lit at its rim, but bending nothing. */
 export const flat = (glass: Element): boolean => glass.closest(`[${REFRACTION}]`)?.getAttribute(REFRACTION) === "off";
@@ -1231,7 +1231,7 @@ export function createLens(glass: HTMLElement, content: HTMLElement, options: Le
       content,
       lenses: 0,
       members: [],
-      name: `glisse-lens-${made++}`,
+      name: `liquidglass-lens-${made++}`,
       standIn: false,
       built: "",
       placed: "",
@@ -1296,7 +1296,7 @@ export interface BackdropLens {
  * glass's other lenses with the same options, so cost nothing more.
  */
 export function createBackdropLens(glass: HTMLElement, options: LensOptions): BackdropLens {
-  const name = `glisse-bend-${made++}`;
+  const name = `liquidglass-bend-${made++}`;
   let fitted: Fit | null = null;
   let built: Graph | null = null;
   let key = "";
@@ -1353,7 +1353,7 @@ export function fitBackdropLens(glass: HTMLElement, options: LensOptions, sized:
   if (!name) {
     const built = graph([{ maps, shine }], false, false);
     place(built, [{ x: 0, y: 0, width, height, reach, dispersion, blur: 0 }], width, height, false);
-    name = `glisse-backdrop-${backdrops.size}`;
+    name = `liquidglass-backdrop-${backdrops.size}`;
     built.filter.id = name;
     container().append(built.filter);
     backdrops.set(id, name);

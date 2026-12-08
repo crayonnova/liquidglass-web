@@ -1,4 +1,4 @@
-// From vendor/glisse/test/combobox.test.tsx: typing lists what matches, arrows/Enter/Escape, a press on an option, the toggle,
+// From glisse's test/combobox.test.tsx: typing lists what matches, arrows/Enter/Escape, a press on an option, the toggle,
 // the value read from outside, composition, a form's reset, the lit plate; and the card as a popover in the body or the open dialog,
 // the empty text, one lg:change per choice, the modal's size by CSS inheritance.
 const ITEMS = `<template><option value="apple">Apple</option><option value="apricot">Apricot</option><option value="banana" disabled>Banana</option><option value="cherry">Cherry</option></template>`;
@@ -176,7 +176,7 @@ export default async (w, h) => {
   const other = doc.querySelector("#d input[role=combobox]");
   h.fire(other, "click");
   h.assert(cards().length === 1, "second opens");
-  w.Glisse.destroy(root.querySelector("#d"));
+  w.Liquidglass.destroy(root.querySelector("#d"));
   h.assert(!cards().length, "card gone after destroy");
   other.parentElement.parentElement.remove();
 

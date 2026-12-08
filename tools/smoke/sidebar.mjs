@@ -1,4 +1,4 @@
-// From vendor/glisse/test/sidebar.test.tsx: rows, value, trigger and shortcut, the three collapse modes, groups and sub-menus,
+// From glisse's test/sidebar.test.tsx: rows, value, trigger and shortcut, the three collapse modes, groups and sub-menus,
 // the mobile overlay (a narrow wrapper: offsetWidth is mocked, as the React test does) and its resize, and destroy.
 export default async (w, h) => {
   const mock = (name, value) => {
@@ -102,7 +102,7 @@ export default async (w, h) => {
   // ---- destroy puts the nodes back
   const before = sb.cloneNode(true);
   h.assert(before.querySelector(".lg-sidebar-panel"), "(sanity)");
-  w.Glisse.destroy(wrap);
+  w.Liquidglass.destroy(wrap);
   h.assert(!sb.querySelector(".lg-sidebar-panel") && !sb.querySelector(".lg-sidebar-bar") && sb.getAttribute("aria-label") === "Mailboxes", "destroy: panel and bar gone, attributes back");
   h.assert(sb.querySelector(":scope > .lg-sidebar-header > .lg-sidebar-trigger") && sb.querySelector(":scope > .lg-sidebar-content"), "destroy: nodes back in place, the trigger in its header");
   h.assert(!sb.hasAttribute("data-state") && !wrap.hasAttribute("data-lg-ready"), "destroy: state attributes removed");
@@ -220,7 +220,7 @@ export default async (w, h) => {
   focus.closest("li").setAttribute("data-open", "");
   await h.wait(0);
   h.assert(focus.getAttribute("aria-expanded") === "true" && !closed(deep), "data-open from script");
-  w.Glisse.destroy(sb);
+  w.Liquidglass.destroy(sb);
   h.assert(!root.querySelector(".lg-sidebar-collapse") && !root.querySelector(".lg-sidebar-menu-disclosure"), "destroy takes the collapses and chevrons away");
   root.remove();
 
@@ -250,7 +250,7 @@ export default async (w, h) => {
     h.assert(sb.getAttribute("data-state") === "collapsed" && q(root, "Sent").getAttribute("aria-current") === "page", "a row opens and closes it");
     h.fire(trig, "click");
     h.assert(sb.getAttribute("data-state") === "expanded", "open again for the destroy");
-    w.Glisse.destroy(wrap);
+    w.Liquidglass.destroy(wrap);
     h.assert(!d.querySelector(".lg-sidebar-scrim") && !sb.querySelector(".lg-sidebar-panel") && sb.querySelector(":scope > .lg-sidebar-content") && !sb.hasAttribute("data-mobile"), "destroy removes the overlay and restores the nodes");
     h.fire(d, "keydown", { key: "Escape" });
     root.remove();

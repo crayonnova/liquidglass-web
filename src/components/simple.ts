@@ -3,7 +3,7 @@ import { refract } from "../engine/refraction";
 
 export type Enhance = (el: HTMLElement) => () => void;
 
-/** Per-element refit hooks, for Glisse.refit(el) after script changes glass settings (--lg-glass-*). */
+/** Per-element refit hooks, for Liquidglass.refit(el) after script changes glass settings (--lg-glass-*). */
 export const refits = new WeakMap<Element, () => void>();
 
 /** Glass surface. `data-interactive` makes it answer presses. */

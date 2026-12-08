@@ -1,4 +1,4 @@
-// Vanilla markup for each docs demo (translated from vendor/glisse/site/src/examples/*.tsx).
+// Vanilla markup for each docs demo (first translated from glisse's site/src/examples/*.tsx).
 // Each demo sits in one wrapper <div> so inline scripts can find their parts with document.currentScript.parentElement.
 const row = 'style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"';
 const card = (extra = "") => `border-radius:24px;padding:16px 18px;width:${extra || 132}px;text-align:start`;
@@ -29,7 +29,7 @@ export const EXAMPLES = {
   "glass-lens": `<div class="lg-glass" aria-hidden="true" style="width:150px;height:150px;border-radius:50%"></div>`,
   backdrop: `<div style="position:relative;width:min(420px,100%);aspect-ratio:16/10;border-radius:20px;overflow:hidden">
   <!-- The picture behind the glass. -->
-  <img data-glisse-backdrop src="PHOTO" alt="" style="display:block;width:100%;height:100%;object-fit:cover">
+  <img data-liquidglass-backdrop src="PHOTO" alt="" style="display:block;width:100%;height:100%;object-fit:cover">
   <div class="lg-glass" style="position:absolute;inset:auto 16px 16px;padding:12px 16px;border-radius:22px">
     <strong>Over a picture</strong>
     <div style="margin-top:2px;font-size:12px;opacity:.7">Bends in every browser</div>
@@ -436,12 +436,12 @@ export const EXAMPLES = {
   <button class="lg-glass lg-button">Normal</button>
   <button class="lg-glass lg-button" style="--lg-press-stretch:none">None</button>
 </div>`,
-  refraction: `<div data-glisse-refraction="on" style="display:grid;justify-items:center;gap:20px">
+  refraction: `<div data-liquidglass-refraction="on" style="display:grid;justify-items:center;gap:20px">
   <div class="lg-glass" data-variant="clear" aria-hidden="true" style="width:240px;height:120px;border-radius:36px"></div>
   <div class="lg-segmented" data-value="on" aria-label="Refraction"><button data-value="on">On</button><button data-value="off">Off</button></div>
   <script>
     const box = document.currentScript.parentElement;
-    box.addEventListener("lg:change", (e) => { box.dataset.glisseRefraction = e.detail; });
+    box.addEventListener("lg:change", (e) => { box.dataset.liquidglassRefraction = e.detail; });
   </script>
 </div>`,
 };

@@ -553,7 +553,7 @@ function segments(kind: "tab-bar" | "segmented"): Enhance {
     instance.setActive(index());
     const mo = new MutationObserver(() => (mark(), instance.setActive(index()), lensR.refit()));
     mo.observe(bar, { attributes: true, attributeFilter: ["data-value"] });
-    // ponytail: items are fixed at init; to change them, rebuild the element (Glisse.destroy + enhance).
+    // ponytail: items are fixed at init; to change them, rebuild the element (Liquidglass.destroy + enhance).
     return () => {
       mo.disconnect();
       instance.destroy();

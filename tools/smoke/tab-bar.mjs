@@ -1,4 +1,4 @@
-// From vendor/glisse/test/tab-bar.test.tsx: click and arrows select once, links make it navigation, icons are copied.
+// From glisse's test/tab-bar.test.tsx: click and arrows select once, links make it navigation, icons are copied.
 const glyph = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${d}"/></svg>`;
 export default async (w, h) => {
   const root = await h.mount(`

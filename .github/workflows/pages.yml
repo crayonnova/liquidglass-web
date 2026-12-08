@@ -20,23 +20,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: oven-sh/setup-bun@v2
+      # Determinate's installer turns flakes on by default. Pinned to its current major.
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@v23
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      # The dev shell runs bun install (--frozen-lockfile). Typecheck, then build dist/.
+      - name: Typecheck and build
+        run: nix develop --command bash -c 'tsc -p . && bun run build'
 
-      - name: Clone Glisse v1.0.2 (vendor/glisse, not committed)
-        run: git clone --depth 1 --branch v1.0.2 https://github.com/0kzh/glisse vendor/glisse
-
-      - name: Build library into dist/
-        run: ./build.sh
-
-      - name: Typecheck
-        run: bunx -p typescript@5.9.3 tsc -p .
-
+      # The docs build must not warn (a missing example would only print one).
       - name: Generate docs pages
-        run: node docs/build.mjs
+        run: nix develop --command bash -c 'set -o pipefail; node docs/build.mjs | tee docs.log && ! grep -q WARNING docs.log'
+
+      # The whole smoke suite, once against the readable classic bundle and once against the minified one
+      # (the one the site ships). The modules and the slugs are read from the repo, so new ones are picked up.
+      - name: Smoke tests
+        run: |
+          nix develop --command bash -c '
+            set -euo pipefail
+            mods=$(ls tools/smoke | sed "s/\.mjs$//")
+            slugs=$(jq -r "keys[]" docs/data/components.json)
+            for iife in dist/liquidglass.iife.js dist/liquidglass.iife.min.js; do
+              echo "== $iife: modules"
+              LG_IIFE=$iife bun tools/smoke.mjs $mods
+              echo "== $iife: examples"
+              LG_IIFE=$iife bun tools/smoke.mjs --examples $slugs
+            done
+          '
 
       - name: Assemble _site
         run: |
@@ -47,19 +57,24 @@ jobs:
           <!doctype html>
           <meta charset="utf-8">
           <meta http-equiv="refresh" content="0; url=docs/index.html">
-          <title>Glisse, vanilla</title>
+          <title>Liquidglass-web</title>
           <a href="docs/index.html">Open the docs</a>
           HTML
           touch _site/.nojekyll
 
-      - uses: actions/configure-pages@v5
+      - name: Configure Pages
+        if: github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v5
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

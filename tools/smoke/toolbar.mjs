@@ -1,4 +1,4 @@
-// From vendor/glisse/test/toolbar.test.tsx: the arrows move between buttons, past disabled ones, and leave a field alone.
+// From glisse's test/toolbar.test.tsx: the arrows move between buttons, past disabled ones, and leave a field alone.
 export default async (w, h) => {
   const root = await h.mount(`<div class="lg-toolbar" id="t" aria-label="Library">
     <div class="lg-glass lg-toolbar-group"><button class="lg-toolbar-item" aria-label="Back"><svg viewBox="0 0 18 18"><path d="M11 4 6 9l5 5"/></svg></button><button class="lg-toolbar-item" aria-label="Forward" disabled><svg viewBox="0 0 18 18"></svg></button></div>

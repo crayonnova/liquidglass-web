@@ -1,4 +1,4 @@
-// From vendor/glisse/test/controls.test.tsx: steps in whole steps, clamps with aria-disabled, holds repeat, a form's reset restores.
+// From glisse's test/controls.test.tsx: steps in whole steps, clamps with aria-disabled, holds repeat, a form's reset restores.
 export default async (w, h) => {
   const root = await h.mount(`<form>
     <div class="lg-glass lg-stepper" id="z" aria-label="Zoom" data-value="0.1" data-min="0" data-max="0.3" data-step="0.1" data-name="zoom"></div>

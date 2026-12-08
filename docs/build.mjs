@@ -4,12 +4,10 @@ import { EXAMPLES } from "./examples.mjs";
 
 const COMP = JSON.parse(fs.readFileSync(new URL("./data/components.json", import.meta.url), "utf8"));
 const OUT = new URL("./", import.meta.url).pathname;
-const ORIGINAL = "https://glisse.kelvinzhang.com";
-const PORTED = ["glass", "button", "switch", "slider", "segmented-control", "dialog", "input", "search-field", "checkbox", "radio-group", "progress", "spinner", "tab-bar", "toolbar", "select", "stepper", "scroll-area", "menu", "context-menu", "modal", "sheet", "combobox", "sidebar"];
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const code = (s) => `<div class="code"><pre><code>${esc(s.trim())}</code></pre></div>`;
 const A = (name, type, def, text) => ({ name, type, default: def, description: text });
-const TAGS = `<link rel="stylesheet" href="dist/glisse.css">\n<script type="module" src="dist/glisse.js"></script>`;
+const TAGS = `<link rel="stylesheet" href="dist/liquidglass.min.css">\n<script type="module" src="dist/liquidglass.min.js"></script>`;
 
 // What each ported page's usage and attributes are, in the vanilla API.
 const USAGE = {
@@ -106,7 +104,7 @@ const SIZE = A("data-size", `"sm" | "md" | "lg"`, "", "Its height: 28, 32 or 40 
 const CHANGE = (what) => A("lg:change", "CustomEvent", "", `Bubbles from the element when ${what}; \`event.detail\` is the new value.`);
 const ATTRS = {
   glass: [
-    A("data-variant", `"regular" | "clear"`, "", "Which of Apple's two glasses it is. Left out, it's the glass every Glisse control is made of."),
+    A("data-variant", `"regular" | "clear"`, "", "Which of Apple's two glasses it is. Left out, it's the glass every Liquidglass-web control is made of."),
     A("data-interactive", "boolean attribute", "off", "Whether it answers a press: lit under the pointer, grown, and flexed after a drag."),
     A("--lg-tint", "CSS colour (in style)", "", "A colour that tints the glass."),
   ],
@@ -326,8 +324,8 @@ const NOT_YET = {
   button: ["`icon` as a prop (use an `<svg>` child)", "width animation when the label changes"],
   modal: ["\"open\" set from script after setup (call `showModal()`)", "changing `data-title`, `data-close-button` or the parts while it's open (they're read as it opens)"],
   sheet: ["changing `data-handle`, or how many snap points there are, while it's open (read as it opens)", "a bar of your own (use `data-title`, `data-close-button` and `.lg-sheet-action`)"],
-  "tab-bar": ["changing the tabs after setup (rebuild the element: `Glisse.destroy`, then `Glisse.enhance`)"],
-  "segmented-control": ["changing the segments after setup (rebuild the element: `Glisse.destroy`, then `Glisse.enhance`)"],
+  "tab-bar": ["changing the tabs after setup (rebuild the element: `Liquidglass.destroy`, then `Liquidglass.enhance`)"],
+  "segmented-control": ["changing the segments after setup (rebuild the element: `Liquidglass.destroy`, then `Liquidglass.enhance`)"],
   "scroll-area": ["forwarding `aria-label`, `tabindex` and the like to the view (the React component passes its props to it)"],
   menu: ["drawing the first opening ahead of time (the very first open may hitch)", "an `items` array and `onSelect` callbacks (write the rows as a `<template>`, listen for `lg:select`)", "changing the `<template>` while open (it's read as the menu opens)"],
   "context-menu": ["drawing the first opening ahead of time (the very first open may hitch)", "an `items` array and `onSelect`/`onOpenChange` callbacks (a `<template>` and the `lg:select` / `lg:open-change` events)"],
@@ -344,13 +342,11 @@ const NOT_YET = {
 };
 
 // ---- page chrome
-const WIP = new Set(Object.keys(COMP).filter((k) => !PORTED.includes(k)));
 const PAGES = [
   { section: "Getting started", title: "Introduction", href: "index.html" },
   { section: "Getting started", title: "Installation", href: "installation.html" },
   { section: "Getting started", title: "Theming", href: "theming.html" },
-  { section: "Getting started", title: "Agent skill", href: "skill.html" },
-  ...Object.entries(COMP).map(([slug, d]) => ({ section: "Components", title: d.title, href: `components/${slug}.html`, wip: WIP.has(slug) })),
+  ...Object.entries(COMP).map(([slug, d]) => ({ section: "Components", title: d.title, href: `components/${slug}.html` })),
 ];
 
 const svg = (d, extra = "") => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"${extra}>${d}</svg>`;
@@ -375,7 +371,7 @@ function nav(up, here) {
   return `<div class="lg-sidebar-wrapper site" data-breakpoint="860" data-shortcut="/">
   <div class="lg-sidebar" aria-label="Documentation" data-value="${here}">
     <div class="lg-sidebar-header">
-      <div class="site-brand"><a class="brand" href="${up}index.html">Glisse <small>vanilla</small></a><button class="lg-sidebar-trigger"></button></div>
+      <div class="site-brand"><a class="brand" href="${up}index.html">Liquidglass-web</a><button class="lg-sidebar-trigger"></button></div>
       <div class="lg-glass lg-input lg-search site-search"><input type="search" aria-label="Find a page" aria-keyshortcuts="/" placeholder="Search"><span class="lg-input-trailing"><kbd aria-hidden="true">/</kbd></span></div>
     </div>
     <div class="lg-scroll-area site-list" data-bar="var(--site-list-bar)" data-foot="var(--site-list-foot)">
@@ -383,14 +379,14 @@ function nav(up, here) {
         <p class="site-none" hidden>No page by that name.</p>
       </div>
     </div>
-    <div class="lg-sidebar-footer"><a class="site-credit" href="https://kelvinzhang.com" target="_blank" rel="noopener">Glisse by Kelvin Zhang</a></div>
+    <div class="lg-sidebar-footer"><a class="site-credit" href="https://github.com/0kzh/glisse" target="_blank" rel="noopener">Liquidglass-web · forked from Glisse by Kelvin Zhang</a></div>
   </div>
   <div class="lg-sidebar-inset">
     <div class="lg-toolbar site-bar" id="bar" aria-label="Site">
       <div class="lg-toolbar-title site-title" aria-hidden="true"><span class="lg-toolbar-title-text"></span></div>
       <span class="lg-toolbar-spacer"></span>
       <div class="lg-glass lg-toolbar-group">
-        <a class="lg-toolbar-item" href="https://github.com/0kzh/glisse" target="_blank" rel="noreferrer" aria-label="GitHub">${svg(`<path d="${GITHUB}"/>`)}</a>
+        <a class="lg-toolbar-item" href="https://github.com/crayonnova/liquidglass-web" target="_blank" rel="noreferrer" aria-label="GitHub">${svg(`<path d="${GITHUB}"/>`)}</a>
         <button class="lg-toolbar-item" id="theme" aria-label="Toggle theme">${svg('<circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor"/>')}</button>
       </div>
     </div>
@@ -413,14 +409,14 @@ ${body}
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · Glisse (vanilla)</title>
-<script>try{var t=localStorage.getItem("glisse-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>${esc(title)} · Liquidglass-web</title>
+<script>try{var t=localStorage.getItem("liquidglass-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>if(/[?&]errs/.test(location.search)){window.__errs=[];addEventListener("error",function(e){__errs.push(e.message)})}</script>
-<link rel="stylesheet" href="${up}../dist/glisse.css">
+<link rel="stylesheet" href="${up}../dist/liquidglass.min.css">
 <link rel="stylesheet" href="${up}site.css">
 <script src="${up}pages.js"></script>
 <script src="${up}site.js" defer></script>
-<script type="module" src="${up}../dist/glisse.js"></script>
+<script type="module" src="${up}../dist/liquidglass.min.js"></script>
 </head>
 <body>
 ${nav(up, here).replace("@@PAGE@@", () => page)}
@@ -452,30 +448,23 @@ const write = (rel, text) => (fs.mkdirSync(new URL(rel, import.meta.url).pathnam
 
 // ---- component pages
 for (const [slug, d] of Object.entries(COMP)) {
-  const wip = WIP.has(slug);
   let body = "";
-  if (wip) {
-    body += `<p class="wip-note"><strong>Work in progress.</strong> ${esc(d.title)} isn't ported to vanilla CSS + JS yet. The React component is documented at <a href="${ORIGINAL}/docs/components/${slug}" target="_blank" rel="noreferrer">glisse.kelvinzhang.com</a>.</p>`;
-    body += `<template class="example" data-scene="sonoma" data-height="220"><div class="wip-stage"><span class="wip">WIP</span> Not ported to vanilla yet</div></template>`;
-    body += `<h2>React API (for reference)</h2>` + table(d.props.map((p) => ({ ...p, description: p.description.replace(/<[^>]+>/g, "") })), ["Prop", "Type", "Default"]);
-  } else {
-    d.examples.forEach((e, i) => {
-      if (e.title) body += `<h2>${esc(e.title)}</h2>\n`;
-      if (e.text) body += `<p>${EXTEXT[e.name] ? md(EXTEXT[e.name]) : e.text}</p>\n`;
-      body += e.name === "glass-lens" ? `<div data-widget="lens" data-height="${e.height ?? 360}"></div>\n` : ex(e.name, e) + "\n";
-      if (i === 0) body += `<h2>Usage</h2>\n${code(USAGE[slug])}\n`;
-    });
-    if (NOTES[slug]) body += NOTES[slug] + "\n";
-    body += `<h2>Attributes</h2>\n${table(ATTRS[slug])}\n`;
-    if (NOT_YET[slug]) body += `<h3>Not yet supported</h3><ul>${NOT_YET[slug].map((x) => `<li>${md(x)}</li>`).join("")}</ul>\n`;
-    if (slug === "glass") {
-      body += `<h2 id="backdrops">Backdrops</h2>
-<p>Chrome bends whatever is behind the glass. For Safari and Firefox, add <code>data-glisse-backdrop</code> to the image, video or container behind it.</p>
+  d.examples.forEach((e, i) => {
+    if (e.title) body += `<h2>${esc(e.title)}</h2>\n`;
+    if (e.text) body += `<p>${EXTEXT[e.name] ? md(EXTEXT[e.name]) : e.text}</p>\n`;
+    body += e.name === "glass-lens" ? `<div data-widget="lens" data-height="${e.height ?? 360}"></div>\n` : ex(e.name, e) + "\n";
+    if (i === 0) body += `<h2>Usage</h2>\n${code(USAGE[slug])}\n`;
+  });
+  if (NOTES[slug]) body += NOTES[slug] + "\n";
+  body += `<h2>Attributes</h2>\n${table(ATTRS[slug])}\n`;
+  if (NOT_YET[slug]) body += `<h3>Not yet supported</h3><ul>${NOT_YET[slug].map((x) => `<li>${md(x)}</li>`).join("")}</ul>\n`;
+  if (slug === "glass") {
+    body += `<h2 id="backdrops">Backdrops</h2>
+<p>Chrome bends whatever is behind the glass. For Safari and Firefox, add <code>data-liquidglass-backdrop</code> to the image, video or container behind it.</p>
 ${ex("backdrop", { scene: "plain", height: 320 })}
 <p>Without it, the glass still frosts there but doesn't bend. Images from another site need CORS headers and <code>crossorigin="anonymous"</code>.</p>`;
-    }
   }
-  write(`components/${slug}.html`, shell({ title: d.title, lead: esc(d.lead), body, depth: 1 }));
+  write(`components//${slug}.html`, shell({ title: d.title, lead: esc(d.lead), body, depth: 1 }));
 }
 
 // ---- getting started
@@ -493,28 +482,21 @@ const TOKENS = [
 ];
 write("index.html", shell({
   title: "Introduction",
-  lead: "Glisse is Apple's Liquid Glass for the web: plain CSS and JavaScript whose glass bends, frosts and lights what's behind it, in Chrome and Safari. This is the vanilla port: one stylesheet, one script, no React.",
+  lead: "Liquidglass-web is Apple's Liquid Glass for the web: plain CSS and JavaScript whose glass bends, frosts and lights what's behind it, in Chrome and Safari. One stylesheet, one script, no React.",
   depth: 0,
-  body: `${ex("tab-bar", { scene: "ventura", height: 300 })}\n<div data-widget="lens" data-height="420"></div>`,
+  body: `<p>Liquidglass-web is inspired by and forked from <a href="https://github.com/0kzh/glisse" target="_blank" rel="noreferrer">Glisse</a> by <a href="https://kelvinzhang.com" target="_blank" rel="noreferrer">Kelvin Zhang</a> (MIT), Apple's Liquid Glass as React components. This project ports it to plain CSS and JavaScript: one stylesheet, one script, no React.</p>
+${ex("tab-bar", { scene: "ventura", height: 300 })}\n<div data-widget="lens" data-height="420"></div>`,
 }));
 write("installation.html", shell({
   title: "Installation", depth: 0,
   lead: "Copy two files and add two tags. The glass is set up by itself, including elements you add later.",
-  body: `${code(`<link rel="stylesheet" href="dist/glisse.css">\n<script type="module" src="dist/glisse.js"></script>`)}
-${code(`<img data-glisse-backdrop src="photo.jpg" alt="">\n\n<button class="lg-switch" role="switch" aria-checked="true" aria-label="Wi-Fi"></button>\n<button class="lg-glass lg-button" data-variant="filled">Continue</button>`)}
-<p>No React, no bundler. Serve the page over http: the engine reads backdrop pixels, which a <code>file://</code> page can't. A classic script is there too: <code>dist/glisse.iife.js</code> exposes <code>window.Glisse</code> (<code>enhance</code>, <code>destroy</code>, <code>refit</code>).</p>
+  body: `${code(`<link rel="stylesheet" href="dist/liquidglass.min.css">\n<script type="module" src="dist/liquidglass.min.js"></script>`)}
+${code(`<img data-liquidglass-backdrop src="photo.jpg" alt="">\n\n<button class="lg-switch" role="switch" aria-checked="true" aria-label="Wi-Fi"></button>\n<button class="lg-glass lg-button" data-variant="filled">Continue</button>`)}
+<p>No React, no bundler. Serve the page over http: the engine reads backdrop pixels, which a <code>file://</code> page can't. A classic script is there too: <code>dist/liquidglass.iife.min.js</code> exposes <code>window.Liquidglass</code> (<code>enhance</code>, <code>destroy</code>, <code>refit</code>).</p>
+<p>The site ships the <code>.min</code> files. The readable ones (<code>liquidglass.js</code>, <code>liquidglass.iife.js</code>, <code>liquidglass.css</code>) are the same code with whitespace and names kept, for debugging.</p>
 <h2>Dark mode</h2>
 <p>Glass follows the system's appearance. To set it yourself, put <code>data-theme="light"</code> or <code>data-theme="dark"</code> on any ancestor.</p>
-${code(`<html data-theme="dark">`)}
-<h2>Agent skill</h2>
-<p>The original Glisse skill describes the React components. See <a href="skill.html">Agent skill</a>.</p>`,
-}));
-write("skill.html", shell({
-  title: "Agent skill", depth: 0,
-  lead: "Glisse ships a skill for coding agents. It describes the React package; this vanilla port has the same material, with a different API.",
-  body: `${code(`npx skills add 0kzh/glisse`)}
-<p>It adds a skill named <code>glisse</code> to your project, for Claude Code, Cursor, Codex and other agents that read skills. Its guidance on choosing components, theming with <code>--lg-*</code> properties, and what glass needs behind it applies here too. Its code samples use React components; for this port use the markup on each component page instead.</p>
-<p class="wip-note"><strong>Work in progress.</strong> A skill for the vanilla markup isn't written yet. See the original at <a href="${ORIGINAL}/docs/skill" target="_blank" rel="noreferrer">glisse.kelvinzhang.com/docs/skill</a>.</p>`,
+${code(`<html data-theme="dark">`)}`,
 }));
 write("theming.html", shell({
   title: "Theming", depth: 0,
@@ -533,8 +515,8 @@ ${code(`:root {\n  --lg-corner-shape: squircle;\n}`)}
 <div data-widget="corners" data-height="400"></div>
 <p>For one piece of glass, set CSS's <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/corner-shape" target="_blank" rel="noreferrer"><code>corner-shape</code></a> on it instead. It works in Chrome and Edge 139 and Safari 27.3. Other browsers keep corners round.</p>
 <h2 id="refraction">Refraction</h2>
-<p>Glass bends what's behind it. To turn that off, put <code>data-glisse-refraction="off"</code> on any ancestor: <code>&lt;html&gt;</code> for the whole page. The glass keeps its frost, its tint and the light on its rim.</p>
-${code(`<html data-glisse-refraction="off">`)}
+<p>Glass bends what's behind it. To turn that off, put <code>data-liquidglass-refraction="off"</code> on any ancestor: <code>&lt;html&gt;</code> for the whole page. The glass keeps its frost, its tint and the light on its rim.</p>
+${code(`<html data-liquidglass-refraction="off">`)}
 <p>Remove it, or set it to <code>"on"</code>, to turn bending back on. The nearest one above the glass decides, so a part of the page can differ from the rest, and it can change at any time.</p>
 ${ex("refraction", { scene: "sky", height: 320 })}
 <p>In Chrome, bending is most of what glass costs. A page with a lot of large glass runs smoother without it.</p>`,

@@ -1,0 +1,15 @@
+{
+  "name": "liquidglass-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build.ts",
+    "typecheck": "tsc -p .",
+    "docs": "node docs/build.mjs",
+    "preview": "bun run build && bun run docs && bunx http-server -c-1 ."
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "lightningcss-wasm": "1.33.0"
+  }
+}

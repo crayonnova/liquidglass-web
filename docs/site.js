@@ -1,9 +1,9 @@
-// Docs shell for the vanilla Glisse port: nav filter, theme, live previews with a Code tab, and the two slider-driven demos.
+// Docs shell for Liquidglass-web: nav filter, theme, live previews with a Code tab, and the two slider-driven demos.
 (() => {
   const BASE = document.querySelector('script[src$="pages.js"]').getAttribute("src").replace("pages.js", "");
   const SCENES = { ventura: "Ventura", sonoma: "Sonoma", ipad: "iPadOS 26", sky: "Sky" };
   const h = (html) => Object.assign(document.createElement("template"), { innerHTML: html.trim() }).content.firstElementChild;
-  const refit = (el) => window.Glisse?.refit(el);
+  const refit = (el) => window.Liquidglass?.refit(el);
 
   // ---- theme
   const root = document.documentElement;
@@ -11,10 +11,10 @@
   const toggleTheme = () => {
     const next = isDark() ? "light" : "dark";
     root.dataset.theme = next;
-    try { localStorage.setItem("glisse-theme", next); } catch {}
+    try { localStorage.setItem("liquidglass-theme", next); } catch {}
   };
 
-  // ---- the chrome (sidebar, toolbar) is static markup from docs/build.mjs and set up by Glisse; this adds what is the site's own
+  // ---- the chrome (sidebar, toolbar) is static markup from docs/build.mjs and set up by Liquidglass-web; this adds what is the site's own
   const wrapper = document.querySelector(".lg-sidebar-wrapper.site");
   const sidebar = wrapper.querySelector(":scope > .lg-sidebar");
   const search = wrapper.querySelector(".site-search input");
@@ -107,7 +107,7 @@
       ${
         bleed
           ? `<div class="preview-stage preview-window" style="height:${height}px"></div>`
-          : `<div class="preview-stage" style="height:${height}px"><img class="backdrop" data-glisse-backdrop alt=""><div class="preview-content"></div></div>`
+          : `<div class="preview-stage" style="height:${height}px"><img class="backdrop" data-liquidglass-backdrop alt=""><div class="preview-content"></div></div>`
       }
     </figure>`);
     const stage = fig.querySelector(".preview-stage");
@@ -214,7 +214,7 @@
   --lg-glass-depth: ${v.depth}; --lg-glass-bend: ${v.bend};
   --lg-glass-dispersion: ${v.dispersion}; --lg-glass-zoom: ${v.zoom};
   --lg-blur: ${v.blur}px; --lg-glass: rgb(255 255 255 / 0.03)"></div>
-<!-- over an element marked data-glisse-backdrop -->`;
+<!-- over an element marked data-liquidglass-backdrop -->`;
     const fig = figure({ content: lens, code, scene: "sky", height: +slot.dataset.height });
     paint();
     slot.replaceWith(settingsRow(LENS, (name, value) => { v[name] = value; paint(); fig.refreshCode(); }), fig);

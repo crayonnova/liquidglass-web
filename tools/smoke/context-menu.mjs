@@ -1,4 +1,4 @@
-// From vendor/glisse/test/context-menu.test.tsx: opens at the right-click, as a popover on the page; chooses; Escape;
+// From glisse's test/context-menu.test.tsx: opens at the right-click, as a popover on the page; chooses; Escape;
 // leaves with its area; disabled leaves the browser's menu alone.
 const AREA = (extra = "") => `<div class="lg-context-menu" id="c" aria-label="Photo" ${extra}><span id="inner">Area</span>
   <template><button data-value="open">Open</button><button disabled>Share</button><hr><button data-destructive>Move to Trash</button></template></div>`;

@@ -1,4 +1,4 @@
-// From vendor/glisse/test/controls.test.tsx: a change says so, the form submits it, a reset puts it back and says so.
+// From glisse's test/controls.test.tsx: a change says so, the form submits it, a reset puts it back and says so.
 export default async (w, h) => {
   const root = await h.mount(`<form><span class="lg-glass lg-select"><select name="look" aria-label="Appearance">
     <option value="auto" disabled>Automatic</option><option value="light" selected>Light</option><option value="dark">Dark</option></select></span></form>`);

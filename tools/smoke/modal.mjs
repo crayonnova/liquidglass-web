@@ -1,4 +1,4 @@
-// From vendor/glisse/test/{modal,dialog}.test.tsx: showModal locks and says so; cancel and [data-close] close; the bar, scroll and footer
+// From glisse's test/{modal,dialog}.test.tsx: showModal locks and says so; cancel and [data-close] close; the bar, scroll and footer
 // are built around what's written; the size reaches the controls by CSS; a modal over a sheet unlocks in order.
 import { readFileSync } from "node:fs";
 
@@ -88,7 +88,7 @@ export default async (w, h) => {
   h.assert(!l.open && html.style.overflow === "", "closed after open-at-load");
 
   // size: by CSS inheritance of --lg-control-size from the dialog (nothing is copied to the controls), as upstream
-  const css = readFileSync("/home/nova/pjs/liquidglass/dist/glisse.css", "utf8");
+  const css = readFileSync("/home/nova/pjs/liquidglass/dist/liquidglass.css", "utf8");
   for (const size of ["sm", "md", "lg"]) {
     const rule = new RegExp(`:is\\(([^)]*)\\)\\[data-size="${size}"\\]\\s*\\{[^}]*--lg-control-size`).exec(css);
     h.assert(rule && /\.lg-dialog\b/.test(rule[1]), `.lg-dialog[data-size="${size}"] sets --lg-control-size`);

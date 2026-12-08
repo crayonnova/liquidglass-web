@@ -1,16 +1,15 @@
 // jsdom smoke runner. Usage:
-//   bun /tmp/glisse-ref/smoke.mjs <module…>              run tools/smoke/<module>.mjs
-//   bun /tmp/glisse-ref/smoke.mjs --examples <slug|name…> mount docs examples, check every component set up
-// REPO env var (default: /tmp/glisse-ref/repo-path, else /home/nova/pjs/liquidglass) locates the repo.
+//   bun tools/smoke.mjs <module…>              run tools/smoke/<module>.mjs
+//   bun tools/smoke.mjs --examples <slug|name…> mount docs examples, check every component set up
+// LG_IIFE (default dist/liquidglass.iife.js) picks the classic bundle the tests load, e.g.
+//   LG_IIFE=dist/liquidglass.iife.min.js bun tools/smoke.mjs --examples button
 import { JSDOM, VirtualConsole } from "jsdom";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const REPO =
-  process.env.REPO ||
-  (existsSync(join(here, "repo-path")) ? readFileSync(join(here, "repo-path"), "utf8").trim() : "/home/nova/pjs/liquidglass");
+const REPO = resolve(here, "..");
 
 const args = process.argv.slice(2);
 const examplesMode = args[0] === "--examples";
@@ -18,16 +17,22 @@ const targets = examplesMode ? args.slice(1) : args;
 if (!targets.length) (console.error("usage: smoke.mjs <module…> | --examples <slug…>"), process.exit(2));
 
 // ---- freshness: the bundle must not be older than the sources
-const bundle = join(REPO, "dist/glisse.iife.js");
+const bundle = resolve(REPO, process.env.LG_IIFE || "dist/liquidglass.iife.js");
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
-const built = statSync(bundle).mtimeMs;
-const stale = walk(join(REPO, "src")).filter((f) => statSync(f).mtimeMs > built);
-if (stale.length) (console.error(`dist/glisse.iife.js is older than ${stale[0]} (+${stale.length - 1} more): run ./build.sh`), process.exit(2));
+// Both shipped classic bundles, and the one under test, must be no older than src/
+const bundles = [...new Set([...["dist/liquidglass.iife.js", "dist/liquidglass.iife.min.js"].map((p) => join(REPO, p)), bundle])];
+const sources = walk(join(REPO, "src"));
+for (const b of bundles) {
+  if (!existsSync(b)) (console.error(`${b} is missing: run bun run build`), process.exit(2));
+  const built = statSync(b).mtimeMs;
+  const stale = sources.filter((f) => statSync(f).mtimeMs > built);
+  if (stale.length) (console.error(`${b.replace(REPO + "/", "")} is older than ${stale[0]} (+${stale.length - 1} more): run bun run build`), process.exit(2));
+}
 const code = readFileSync(bundle, "utf8");
 
 const PHOTO = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
-/** A fresh jsdom with the shims from vendor/glisse/test/setup.ts, the bundle evaluated, errors collected. */
+/** A fresh jsdom with the shims glisse's test/setup.ts used, the bundle evaluated, errors collected. */
 async function boot() {
   const errors = [];
   const virtualConsole = new VirtualConsole();
@@ -45,7 +50,7 @@ async function boot() {
   const w = dom.window;
   w.addEventListener("error", (e) => errors.push(`error event: ${e.message}`));
 
-  // shims (vendor/glisse/test/setup.ts)
+  // shims (from glisse's test/setup.ts)
   w.matchMedia ??= (query) => ({ matches: false, media: query, addEventListener() {}, removeEventListener() {} });
   // a control rehearses its first lift only where it's laid out, which jsdom never says it is
   w.Element.prototype.getClientRects = () => [new w.DOMRect()];

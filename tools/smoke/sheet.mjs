@@ -1,4 +1,4 @@
-// From vendor/glisse/test/sheet.test.tsx: rests at the first snap point; a flick up takes it to the next and says so; a drag down closes it;
+// From glisse's test/sheet.test.tsx: rests at the first snap point; a flick up takes it to the next and says so; a drag down closes it;
 // `data-snap` from script moves it; Escape and a press outside close it unless it isn't dismissible.
 export default async (w, h) => {
   const html = w.document.documentElement;

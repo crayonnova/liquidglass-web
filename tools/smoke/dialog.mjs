@@ -1,4 +1,4 @@
-// From vendor/glisse/test/dialog.test.tsx: showModal locks scroll; [data-close] closes after the spring and unlocks.
+// From glisse's test/dialog.test.tsx: showModal locks scroll; [data-close] closes after the spring and unlocks.
 export default async (w, h) => {
   const root = await h.mount(`<dialog class="lg-dialog"><h2 class="lg-dialog-title">Delete?</h2>
     <p class="lg-dialog-description">You can't undo this.</p>

@@ -1,15 +1,17 @@
-# Glisse, vanilla
+# Liquidglass-web
 
-[Glisse](https://github.com/0kzh/glisse) (Apple's Liquid Glass, v1.0.2, MIT) without React: one CSS file, one JS file, plain HTML.
+Liquidglass-web is inspired by and forked from [Glisse](https://github.com/0kzh/glisse) by Kelvin Zhang (MIT), Apple's Liquid Glass as React components. This project ports it to plain CSS and JavaScript: one stylesheet, one script, no React.
 
 ```html
-<link rel="stylesheet" href="dist/glisse.css">
-<script type="module" src="dist/glisse.js"></script>
+<link rel="stylesheet" href="dist/liquidglass.min.css">
+<script type="module" src="dist/liquidglass.min.js"></script>
 
-<img data-glisse-backdrop src="photo.jpg" alt="">   <!-- what the glass bends -->
+<img data-liquidglass-backdrop src="photo.jpg" alt="">   <!-- what the glass bends -->
 <button class="lg-glass lg-button" data-variant="filled">Save</button>
 ```
-`glisse.js` sets up every `.lg-*` element on load and any added later (a MutationObserver). Classic script: `dist/glisse.iife.js` exposes `window.Glisse`.
+`liquidglass.min.js` sets up every `.lg-*` element on load and any added later (a MutationObserver). Classic script: `dist/liquidglass.iife.min.js` exposes `window.Liquidglass`.
+
+Use the `.min` files on a site. `dist/` also has the readable `liquidglass.js`, `liquidglass.iife.js` and `liquidglass.css`: the same code with whitespace and names kept, for debugging.
 Serve over http (not `file://`): the engine reads image pixels. Backdrop images must be same-origin or CORS-enabled.
 
 **Live docs:** https://crayonnova.github.io/liquidglass-web/
@@ -38,11 +40,19 @@ Serve over http (not `file://`): the engine reads image pixels. Backdrop images 
 | Modal | `<dialog class="lg-modal" [data-title] [data-close-button="false"] [data-size] [data-dismissible="false"]>`; the bar is made from `data-title`, a close button and a `.lg-sheet-action` child; `.lg-modal-body` and `.lg-modal-footer` are optional parts; `showModal()` / `close()` / `[data-close]`; fires `lg:open-change`. `data-size` reaches the controls inside through CSS |
 | Sheet | `<dialog class="lg-sheet" [data-snap-points="0.4 1"] [data-snap] [data-full-width] [data-handle="false"] [data-dismissible="false"] [data-fade-from-index] [data-title] [data-close-button]>`; `data-snap` is the resting point (write it to move the sheet); fires `lg:change` (the point) and `lg:open-change`; drag between heights, down to close |
 
-Theme with the `--lg-*` variables and `data-theme="light|dark"` exactly as in Glisse's docs (theming.md in `vendor/glisse/skills/glisse/`). Browsers: Chromium bends the live page; elsewhere only `data-glisse-backdrop` content is bent, other glass just frosts.
+Theme with the `--lg-*` variables and `data-theme="light|dark"` (see the docs' Theming page). Browsers: Chromium bends the live page; elsewhere only `data-liquidglass-backdrop` content is bent, other glass just frosts.
 
 ## Dev
-`./build.sh` (needs bun) → `dist/`. Demo: serve this folder (e.g. `npx http-server -c-1 .`) and open `/demo/index.html`.
-`src/engine/` is Glisse's DOM engine with React removed (`useRefraction`→`refract`, `usePress`→`press`); `src/components/` are the ports; `vendor/glisse` is the untouched v1.0.2 source.
+`dist/` has six files: `liquidglass.js` and `liquidglass.min.js` (ESM), `liquidglass.iife.js` and `liquidglass.iife.min.js` (classic script, `window.Liquidglass`), and `liquidglass.css` and `liquidglass.min.css`. The stylesheet's minified copy comes from lightningcss, the engine upstream uses, and `tools/css/check.mjs` checks it against the readable one on every build (rules, custom properties, class names, prefixes, declarations).
+
+**With Nix** (flakes on): `nix develop` gives bun, node 22, typescript, act and the rest, and runs `bun install` on first entry. The flake is only a dev environment; `nix fmt` formats it.
+
+**Without Nix**: `bun install` and `bun run build` (`build.ts`), `bunx --bun tsc -p .` and `node docs/build.mjs`.
+
+Smoke tests (jsdom): `bun tools/smoke.mjs <module>` or `--examples <slug>`. `LG_IIFE=dist/liquidglass.iife.min.js` tests the minified bundle instead of the readable one.
+
+Demo: serve this folder (e.g. `npx http-server -c-1 .`) and open `/demo/index.html`.
+`src/engine/` is Glisse's DOM engine with React removed (`useRefraction`→`refract`, `usePress`→`press`); `src/components/` are the ports; `src/styles.css` started as Glisse v1.0.2's stylesheet. The project no longer reads anything from upstream: `src/` is the source.
 
 ## Not yet supported
 All 23 components are ported. What was skipped is marked `// ponytail:` in `src/` (`grep -rn "ponytail:" src`); add each when its trigger comes up:
@@ -52,15 +62,15 @@ All 23 components are ported. What was skipped is marked `// ponytail:` in `src/
 - **Sheet**: the grabber's kind and `data-handle` are read as it opens, not changed while open.
 - **Modal**: `data-title`, `data-close-button` and its parts are read as it opens; an `open` set from script after setup isn't heard.
 - **Scroll Area**: `aria-label` / `tabindex` aren't forwarded to its view.
-- **Tab Bar, Segmented**: tabs are fixed at setup; rebuild the element (`Glisse.destroy` + `enhance`) to change them.
+- **Tab Bar, Segmented**: tabs are fixed at setup; rebuild the element (`Liquidglass.destroy` + `Liquidglass.enhance`) to change them.
 - **Sidebar**: `data-collapsible`, `data-side` and `data-breakpoint` are read at setup; `data-tooltip` is text only.
-- **Slider**: setting `input.value` from script fires no event; dispatch `input` or call `Glisse.refit(root)`.
+- **Slider**: setting `input.value` from script fires no event; dispatch `input` or call `Liquidglass.refit(root)`.
 - **Setup**: one global MutationObserver; filter by class first if it ever shows in a profile.
 
 Different by design, not a gap: arrays of items (Toolbar, Menu, Context Menu) are child markup or a `<template>`, callbacks are `lg:*` events, and there is no `render` prop (write the `<a>` or `<button>` with the class).
 
 ## CI
-`.github/workflows/pages.yml` runs on every push to `main` (or manually): it clones Glisse v1.0.2 into `vendor/`, runs `./build.sh`, typechecks, runs `node docs/build.mjs`, assembles `_site/` and deploys it to GitHub Pages. The smoke tests in `tools/smoke` need `/tmp/glisse-ref` (from `tools/setup.sh`) and are left out of CI.
+`.github/workflows/pages.yml` runs on every push and pull request, inside `nix develop`: `tsc -p .`, `bun run build`, `node docs/build.mjs` (fails on a warning), then the smoke suite in `tools/smoke` against both classic bundles (readable and minified). A push to `main` also assembles `_site/` and deploys it to GitHub Pages.
 
 ## Docs site
 `docs/` is a static replica of the Glisse docs using only `dist/`: open `docs/index.html` over http (e.g. `npx http-server -c-1 .` then `/docs/index.html`).

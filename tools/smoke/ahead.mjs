@@ -1,4 +1,4 @@
-// From vendor/glisse/test/{dialog,sheet}.test.tsx: the first opening is drawn ahead on an empty copy that can't be seen or reached, never
+// From glisse's test/{dialog,sheet}.test.tsx: the first opening is drawn ahead on an empty copy that can't be seen or reached, never
 // what it holds; opened meanwhile, the real one takes its place; and an inert copy is never set up.
 export default async (w, h) => {
   const html = w.document.documentElement;

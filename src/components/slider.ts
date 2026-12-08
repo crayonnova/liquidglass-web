@@ -160,7 +160,7 @@ export const slider: Enhance = (root) => {
   window.addEventListener("pointerup", release);
   input.addEventListener("input", progress);
   input.addEventListener("change", progress);
-  // ponytail: setting input.value from script fires no event; call Glisse.refit(root) after, or dispatch "input".
+  // ponytail: setting input.value from script fires no event; call Liquidglass.refit(root) after, or dispatch "input".
   const mo = new MutationObserver(() => (progress(), input.disabled || ready.retry()));
   mo.observe(input, { attributes: true, attributeFilter: ["value", "min", "max", "disabled"] });
   return () => {

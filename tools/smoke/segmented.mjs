@@ -1,4 +1,4 @@
-// From vendor/glisse/test/segmented-control.test.tsx: a click picks a segment, once.
+// From glisse's test/segmented-control.test.tsx: a click picks a segment, once.
 export default async (w, h) => {
   const root = await h.mount(`<div class="lg-segmented" data-value="week" aria-label="Range">
     <button data-value="day">Day</button><button data-value="week">Week</button><button data-value="month">Month</button></div>`);

@@ -1,4 +1,4 @@
-// From vendor/glisse/test/menu.test.tsx: opens, focuses, selects, closes on Escape, skips disabled rows, icons column, held edge.
+// From glisse's test/menu.test.tsx: opens, focuses, selects, closes on Escape, skips disabled rows, icons column, held edge.
 const MENU = `<div class="lg-menu" id="m" aria-label="More">
   <template>
     <button data-value="copy">Copy</button>
@@ -83,7 +83,7 @@ export default async (w, h) => {
   // destroy while open takes the card and the trigger away, and gives back the root's own DOM
   h.fire(trigger, "click");
   h.assert(card(), "open for destroy");
-  w.Glisse.destroy(m);
+  w.Liquidglass.destroy(m);
   h.assert(!card() && !m.querySelector(".lg-button"), "card or trigger left behind");
   h.assert(m.getAttribute("aria-label") === "More" && m.querySelector(":scope > template"), "root restored");
   const again = await h.mount(MENU.replace('id="m"', 'id="m2"'));
@@ -110,9 +110,9 @@ export default async (w, h) => {
   h.fire(irows[0], "click", { detail: 0 });
   h.assert(events.includes("Copy all"), "without data-value the detail is the text: " + JSON.stringify(events));
   // right-to-left: held by the other edge
-  w.Glisse.destroy(im);
+  w.Liquidglass.destroy(im);
   im.style.direction = "rtl";
-  w.Glisse.enhance(icons);
+  w.Liquidglass.enhance(icons);
   await h.wait(0);
   h.fire(im.querySelector(".lg-button"), "click");
   h.assert(im.querySelector(".lg-menu-card").dataset.held === "end", "rtl + start = end");

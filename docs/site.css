@@ -72,7 +72,6 @@ kbd { font: 11px var(--mono); opacity: .7; }
 .site-page { box-sizing: border-box; min-width: 0; max-width: 824px; margin-block: 0; margin-inline: var(--site-near) var(--site-far); padding: 24px 32px 80px; }
 @media (max-width: 760px) { .site-page { padding: 16px 20px 64px; } }
 .wip { display: inline-block; vertical-align: middle; padding: 1px 7px; border-radius: 999px; background: #ff9f0a; color: #000; font: 600 11px/1.6 var(--sans); letter-spacing: .04em; }
-.wip-note { padding: 10px 14px; border: 1px dashed #ff9f0a; border-radius: 12px; }
 .wip-stage { padding: 40px 24px; font-size: 15px; font-weight: 500; text-shadow: 0 1px 8px rgb(0 0 0 / .4); display: flex; gap: 10px; align-items: center; }
 .tabs-bar { display: flex; }
 

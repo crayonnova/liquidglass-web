@@ -549,7 +549,7 @@ function shapeOf(glass, style = getComputedStyle(glass)) {
   const radius = k >= SQUARE ? 0 : Math.min(width / 2, height / 2, corner.endsWith("%") ? Math.min(width, height) * parseFloat(corner) / 100 : parseFloat(corner) || 0);
   return k > 1 && radius > 0 ? { width, height, radius, exponent: 2 ** k } : { width, height, radius };
 }
-var REFRACTION = "data-glisse-refraction";
+var REFRACTION = "data-liquidglass-refraction";
 var flat = (glass) => glass.closest(`[${REFRACTION}]`)?.getAttribute(REFRACTION) === "off";
 function tuning(style, shape, options) {
   const page = parseFloat(style.getPropertyValue("--lg-lens-shine")) || 0;
@@ -809,7 +809,7 @@ function createLens(glass, content, options, replaces) {
       content,
       lenses: 0,
       members: [],
-      name: `glisse-lens-${made++}`,
+      name: `liquidglass-lens-${made++}`,
       standIn: false,
       built: "",
       placed: "",
@@ -862,7 +862,7 @@ function createLens(glass, content, options, replaces) {
   return lens;
 }
 function createBackdropLens(glass, options) {
-  const name = `glisse-bend-${made++}`;
+  const name = `liquidglass-bend-${made++}`;
   let fitted = null;
   let built = null;
   let key = "";
@@ -915,7 +915,7 @@ function fitBackdropLens(glass, options, sized = glass) {
   if (!name) {
     const built = graph([{ maps, shine }], false, false);
     place(built, [{ x: 0, y: 0, width, height, reach, dispersion, blur: 0 }], width, height, false);
-    name = `glisse-backdrop-${backdrops.size}`;
+    name = `liquidglass-backdrop-${backdrops.size}`;
     built.filter.id = name;
     container().append(built.filter);
     backdrops.set(id, name);
@@ -2834,7 +2834,7 @@ function refitting(element, fit, properties, sized, resized, patient = false, ea
 }
 var NONE = { refit() {}, stop() {} };
 var refractsBackdrop = () => /Chrom(?:e|ium)\//.test(navigator.userAgent);
-var MARK = "data-glisse-backdrop";
+var MARK = "data-liquidglass-backdrop";
 var boxes2 = null;
 function parts(text, at) {
   const found = [];
@@ -3365,7 +3365,7 @@ function selectionLens(shape) {
   if (cached)
     return cached;
   const { displacement, highlight, brightHighlight, scale } = selectionMaps(shape);
-  const id = `glisse-selection-${selections.size}`;
+  const id = `liquidglass-selection-${selections.size}`;
   const box = { x: 0, y: 0, width, height };
   const filter = svg("filter", {
     id,
@@ -7551,7 +7551,7 @@ function refit(el) {
   refits.get(el)?.();
 }
 if (typeof window !== "undefined")
-  window.Glisse = { enhance, destroy, refit };
+  window.Liquidglass = { enhance, destroy, refit };
 if (typeof document !== "undefined") {
   const start = () => {
     enhance();

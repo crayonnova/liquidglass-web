@@ -455,7 +455,7 @@ const NONE: Fitting = { refit() {}, stop() {} };
 /** Only Chromium applies SVG filters to the live backdrop. */
 export const refractsBackdrop = (): boolean => /Chrom(?:e|ium)\//.test(navigator.userAgent);
 
-const MARK = "data-glisse-backdrop";
+const MARK = "data-liquidglass-backdrop";
 
 // What's seen of each content, measured once for all the glass asked in a frame.
 let boxes: Map<HTMLElement, DOMRect> | null = null;
@@ -814,7 +814,7 @@ function bend(element: HTMLElement, source: HTMLElement): Fitting {
 const VAST = 80_000;
 
 /**
- * Bends what's behind the element. Content marked `data-glisse-backdrop`
+ * Bends what's behind the element. Content marked `data-liquidglass-backdrop`
  * behind it is bent in every browser: filtered with the glass's lens placed
  * where the glass stands, or in WebKit drawn bent by the glass. Over anything else, Chromium filters the live
  * backdrop with the same lens, and other browsers keep the frost and the lit
@@ -828,7 +828,7 @@ const VAST = 80_000;
  *
  * Plain glass with `bendsBackdrop` false only frosts what's behind it, as
  * glass too large to bend does (see VAST), and as any glass does under
- * `data-glisse-refraction="off"` (see flat, in lens.ts).
+ * `data-liquidglass-refraction="off"` (see flat, in lens.ts).
  */
 /**
  * The glass this stands on, if it's inside one. Glass on glass has the glass under it behind it, not the page: it's
@@ -1150,7 +1150,7 @@ function selectionLens(shape: Shape): Selection {
   if (cached) return cached;
 
   const { displacement, highlight, brightHighlight, scale } = selectionMaps(shape);
-  const id = `glisse-selection-${selections.size}`;
+  const id = `liquidglass-selection-${selections.size}`;
   const box = { x: 0, y: 0, width, height };
   const filter = svg("filter", {
     id,
