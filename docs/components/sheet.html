@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet · Glisse (vanilla)</title>
+<script>try{var t=localStorage.getItem("glisse-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>if(/[?&]errs/.test(location.search)){window.__errs=[];addEventListener("error",function(e){__errs.push(e.message)})}</script>
+<link rel="stylesheet" href="../../dist/glisse.css">
+<link rel="stylesheet" href="../site.css">
+<script src="../pages.js"></script>
+<script src="../site.js" defer></script>
+<script type="module" src="../../dist/glisse.js"></script>
+</head>
+<body>
+<div class="lg-sidebar-wrapper site" data-breakpoint="860" data-shortcut="/">
+  <div class="lg-sidebar" aria-label="Documentation" data-value="components/sheet.html">
+    <div class="lg-sidebar-header">
+      <div class="site-brand"><a class="brand" href="../index.html">Glisse <small>vanilla</small></a><button class="lg-sidebar-trigger"></button></div>
+      <div class="lg-glass lg-input lg-search site-search"><input type="search" aria-label="Find a page" aria-keyshortcuts="/" placeholder="Search"><span class="lg-input-trailing"><kbd aria-hidden="true">/</kbd></span></div>
+    </div>
+    <div class="lg-scroll-area site-list" data-bar="var(--site-list-bar)" data-foot="var(--site-list-foot)">
+      <div class="lg-sidebar-content">
+          <div class="lg-sidebar-group">
+            <div class="lg-sidebar-group-label">Getting started</div>
+            <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../index.html" data-value="index.html"><span>Introduction</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../installation.html" data-value="installation.html"><span>Installation</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../theming.html" data-value="theming.html"><span>Theming</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../skill.html" data-value="skill.html"><span>Agent skill</span></a></li>
+            </ul></div>
+          </div>
+          <div class="lg-sidebar-group">
+            <div class="lg-sidebar-group-label">Components</div>
+            <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/glass.html" data-value="components/glass.html"><span>Glass</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/button.html" data-value="components/button.html"><span>Button</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/switch.html" data-value="components/switch.html"><span>Switch</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/slider.html" data-value="components/slider.html"><span>Slider</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/segmented-control.html" data-value="components/segmented-control.html"><span>Segmented Control</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/tab-bar.html" data-value="components/tab-bar.html"><span>Tab Bar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/menu.html" data-value="components/menu.html"><span>Menu</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/context-menu.html" data-value="components/context-menu.html"><span>Context Menu</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/sheet.html" data-value="components/sheet.html"><span>Sheet</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/dialog.html" data-value="components/dialog.html"><span>Dialog</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/modal.html" data-value="components/modal.html"><span>Modal</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/sidebar.html" data-value="components/sidebar.html"><span>Sidebar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/toolbar.html" data-value="components/toolbar.html"><span>Toolbar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/scroll-area.html" data-value="components/scroll-area.html"><span>Scroll Area</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/input.html" data-value="components/input.html"><span>Input</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/search-field.html" data-value="components/search-field.html"><span>Search Field</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/checkbox.html" data-value="components/checkbox.html"><span>Checkbox</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/combobox.html" data-value="components/combobox.html"><span>Combobox</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/radio-group.html" data-value="components/radio-group.html"><span>Radio Group</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/stepper.html" data-value="components/stepper.html"><span>Stepper</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/select.html" data-value="components/select.html"><span>Select</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/progress.html" data-value="components/progress.html"><span>Progress</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/spinner.html" data-value="components/spinner.html"><span>Spinner</span></a></li>
+            </ul></div>
+          </div>
+        <p class="site-none" hidden>No page by that name.</p>
+      </div>
+    </div>
+    <div class="lg-sidebar-footer"><a class="site-credit" href="https://kelvinzhang.com" target="_blank" rel="noopener">Glisse by Kelvin Zhang</a></div>
+  </div>
+  <div class="lg-sidebar-inset">
+    <div class="lg-toolbar site-bar" id="bar" aria-label="Site">
+      <div class="lg-toolbar-title site-title" aria-hidden="true"><span class="lg-toolbar-title-text"></span></div>
+      <span class="lg-toolbar-spacer"></span>
+      <div class="lg-glass lg-toolbar-group">
+        <a class="lg-toolbar-item" href="https://github.com/0kzh/glisse" target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 13c-3 1-3-1.500-4-2m8 4v-2.500c0-.800.100-1.300-.400-1.800 1.800-.200 3.700-.900 3.700-4 0-.800-.300-1.600-.900-2.200.100-.600.100-1.500-.200-2.200 0 0-.700-.200-2.300.900a7.800 7.800 0 0 0-4 0C4.300 1.600 3.600 1.800 3.600 1.800c-.300.700-.300 1.600-.200 2.200A3.300 3.300 0 0 0 2.500 6.200c0 3.100 1.900 3.800 3.700 4-.400.400-.400 1-.300 1.800V15"/></svg></a>
+        <button class="lg-toolbar-item" id="theme" aria-label="Toggle theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+    <main class="site-page">
+      <article class="page">
+        <header><h1>Sheet</h1><p class="lead">A sheet of glass that slides up from the bottom edge. Drag it between heights, or down to close it.</p></header>
+<template class="example" data-scene="plain" data-height="220" data-without="">
+<div>
+  <button class="lg-glass lg-button">Open sheet</button>
+  <dialog class="lg-sheet" aria-label="Share">
+    <h3 style="margin:4px 0 6px;font-size:17px">Share album</h3>
+    <p style="margin:0 0 16px;opacity:.7">Anyone with the link can see these photos.</p>
+    <label style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">Allow comments <button class="lg-switch" role="switch" aria-checked="true" aria-label="Allow comments"></button></label>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="lg-glass lg-button" data-close>Cancel</button>
+      <button class="lg-glass lg-button" data-variant="filled" data-close>Copy link</button>
+    </div>
+  </dialog>
+  <script>
+    const box = document.currentScript.parentElement;
+    box.querySelector("button").onclick = () => box.querySelector("dialog").showModal();
+  </script>
+</div>
+</template>
+<h2>Usage</h2>
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/glisse.css"&gt;
+&lt;script type="module" src="dist/glisse.js"&gt;&lt;/script&gt;
+
+&lt;dialog class="lg-sheet" aria-label="Share" data-snap-points="0.4 1"&gt;
+  &lt;h3&gt;Share album&lt;/h3&gt;
+  &lt;button class="lg-glass lg-button" data-close&gt;Done&lt;/button&gt;
+&lt;/dialog&gt;
+
+&lt;script&gt;
+  const sheet = document.querySelector("dialog");
+  sheet.showModal();
+  sheet.addEventListener("lg:change", (e) =&gt; console.log(e.detail)); // 0.4 / 1
+&lt;/script&gt;</code></pre></div>
+<h2>Title, close button and action</h2>
+<p><code>data-close-button</code>, <code>data-title</code> and a <code>.lg-sheet-action</code> put a bar across the sheet's top.</p>
+<template class="example" data-scene="plain" data-height="220" data-without="">
+<div>
+  <button class="lg-glass lg-button">Open sheet</button>
+  <dialog class="lg-sheet" data-title="Share album" data-close-button>
+    <div class="lg-sheet-action"><button class="lg-glass lg-button" data-variant="filled" data-close>Done</button></div>
+    <p style="margin:0 0 16px;opacity:.7">Anyone with the link can see these photos.</p>
+    <label style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">Allow comments <button class="lg-switch" role="switch" aria-checked="true" aria-label="Allow comments"></button></label>
+  </dialog>
+  <script>
+    const box = document.currentScript.parentElement;
+    box.querySelector("button").onclick = () => box.querySelector("dialog").showModal();
+  </script>
+</div>
+</template>
+<h2>Snap points</h2>
+<p>The heights it rests at: fractions of the window, or lengths in pixels.</p>
+<template class="example" data-scene="plain" data-height="220" data-without="">
+<div>
+  <button class="lg-glass lg-button">Open sheet</button>
+  <dialog class="lg-sheet" aria-label="Places" data-snap-points="148px 355px 0.95">
+    <h3 style="margin:4px 0 12px;font-size:17px">Places</h3>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 1</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 2</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 3</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 4</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 5</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 6</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 7</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 8</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 9</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 10</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 11</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 12</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 13</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 14</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 15</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 16</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 17</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 18</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 19</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 20</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 21</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 22</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 23</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 24</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 25</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 26</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 27</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 28</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 29</p>
+    <p style="margin:0;padding:10px 0;border-top:0.5px solid var(--lg-separator)">Place 30</p>
+  </dialog>
+  <script>
+    const box = document.currentScript.parentElement;
+    box.querySelector("button").onclick = () => box.querySelector("dialog").showModal();
+  </script>
+</div>
+</template>
+<h2>Full width</h2>
+<p><code>data-full-width</code> spans the bottom edge.</p>
+<template class="example" data-scene="plain" data-height="220" data-without="">
+<div>
+  <button class="lg-glass lg-button">Open sheet</button>
+  <dialog class="lg-sheet" aria-label="Share" data-full-width>
+    <h3 style="margin:4px 0 6px;font-size:17px">Share album</h3>
+    <p style="margin:0 0 16px;opacity:.7">Anyone with the link can see these photos.</p>
+    <label style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">Allow comments <button class="lg-switch" role="switch" aria-checked="true" aria-label="Allow comments"></button></label>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="lg-glass lg-button" data-close>Cancel</button>
+      <button class="lg-glass lg-button" data-variant="filled" data-close>Copy link</button>
+    </div>
+  </dialog>
+  <script>
+    const box = document.currentScript.parentElement;
+    box.querySelector("button").onclick = () => box.querySelector("dialog").showModal();
+  </script>
+</div>
+</template>
+<h2>Attributes</h2>
+<div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>showModal() / close()</code><p>Open and close it: it slides up, and slides away. An <code>open</code> attribute in the markup opens it at load.</p></td><td><code>methods</code></td><td>—</td></tr><tr><td><code>[data-close]</code><p>Closes the sheet when pressed.</p></td><td><code>attribute on a button inside</code></td><td>—</td></tr><tr><td><code>data-snap-points</code><p>The heights it rests at, least first: a number is a fraction of the window (<code>0.4</code>), anything else a length in pixels (<code>355px</code>). Without any, it's as tall as what it holds.</p></td><td><code>space-separated list</code></td><td>—</td></tr><tr><td><code>data-snap</code><p>The snap point it rests at. Written from script it moves the sheet; a drag or the grabber leaves it at another.</p></td><td><code>string</code></td><td><code>the first point</code></td></tr><tr><td><code>lg:change</code><p>Bubbles from the sheet when a drag or the grabber leaves it at another snap point; <code>event.detail</code> is the point (a number or a string).</p></td><td><code>CustomEvent</code></td><td>—</td></tr><tr><td><code>lg:open-change</code><p>Bubbles from the sheet as it opens and closes, a drag down included; <code>event.detail</code> is a boolean.</p></td><td><code>CustomEvent</code></td><td>—</td></tr><tr><td><code>data-dismissible</code><p>Whether a drag down, Escape or a press outside closes it. Its close button always does.</p></td><td><code>"false"</code></td><td><code>true</code></td></tr><tr><td><code>data-fade-from-index</code><p>The snap point, by its place in the list, from which the page behind dims. Below it the page stays clear; 0 dims it at every height.</p></td><td><code>number</code></td><td><code>the tallest</code></td></tr><tr><td><code>data-handle</code><p>Whether it shows a grabber along its top edge. With two or more snap points the grabber is a button that steps through them.</p></td><td><code>"false"</code></td><td><code>on</code></td></tr><tr><td><code>data-title</code><p>Its name, centred in a bar along its top. It labels the sheet, unless an <code>aria-label</code> does.</p></td><td><code>string</code></td><td>—</td></tr><tr><td><code>data-close-button</code><p>A button in the bar to close it: at the far corner, or the near one when there's an action.</p></td><td><code>boolean attribute</code></td><td><code>off</code></td></tr><tr><td><code>.lg-sheet-action</code><p>What sits at the bar's far corner, such as a Done button.</p></td><td><code>child element</code></td><td>—</td></tr><tr><td><code>data-full-width</code><p>Whether it spans the window's bottom edge, instead of floating a little in from the edges.</p></td><td><code>boolean attribute</code></td><td><code>off</code></td></tr></tbody></table></div>
+<h3>Not yet supported</h3><ul><li>changing <code>data-handle</code>, or how many snap points there are, while it's open (read as it opens)</li><li>a bar of your own (use <code>data-title</code>, <code>data-close-button</code> and <code>.lg-sheet-action</code>)</li></ul>
+
+      </article>
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glisse vanilla demo</title>
+  <link rel="stylesheet" href="../dist/glisse.css">
+  <script type="module" src="../dist/glisse.js"></script>
+  <style>
+    body { margin: 0; font: 15px system-ui, sans-serif; min-height: 100vh; position: relative; color: #fff; }
+    .bg { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+    main { max-width: 640px; margin: 0 auto; padding: 32px 16px; display: grid; gap: 20px; }
+    .card { padding: 20px; border-radius: 24px; display: grid; gap: 14px; }
+    .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    h1, h2 { margin: 0; } .card > h2 { font-size: 13px; opacity: .8; text-transform: uppercase; letter-spacing: .05em; }
+    .pane { height: 160px; border-radius: 14px; overflow: hidden; background: #fff; color: #111; }
+    .area { display: grid; place-items: center; height: 100px; border: 1px dashed currentColor; border-radius: 20px; }
+  </style>
+</head>
+<body>
+  <img class="bg" data-glisse-backdrop src="bg.jpg" alt="">
+  <main>
+    <h1>Glisse, vanilla</h1>
+
+    <section class="lg-glass card" id="glass">
+      <h2>Glass &amp; buttons</h2>
+      <div class="row">
+        <button class="lg-glass lg-button">Glass</button>
+        <button class="lg-glass lg-button" data-variant="filled">Filled</button>
+        <button class="lg-glass lg-button" data-destructive>Delete</button>
+        <button class="lg-glass lg-button" id="load">Toggle loading</button>
+        <button class="lg-glass lg-button" id="add">Add button at runtime</button>
+        <span class="lg-glass" data-interactive style="padding:8px 16px;border-radius:999px">interactive glass</span>
+      </div>
+      <div class="row" id="added"></div>
+    </section>
+
+    <section class="lg-glass card">
+      <h2>Controls</h2>
+      <div class="row">
+        <button class="lg-switch" role="switch" aria-checked="true" aria-label="Wi-Fi"></button>
+        <button class="lg-switch" role="switch" aria-checked="false" aria-label="Bluetooth"></button>
+        <label><input type="checkbox" class="lg-checkbox" checked> Checkbox</label>
+        <label><input type="checkbox" class="lg-checkbox" indeterminate> Mixed</label>
+        <span class="lg-spinner"></span>
+      </div>
+      <div class="lg-slider"><input type="range" min="0" max="100" value="40" aria-label="Volume"></div>
+      <div class="lg-progress" aria-valuenow="0.4" aria-label="Upload"></div>
+      <div class="lg-progress" aria-label="Working"></div>
+      <div class="row"><div class="lg-segmented" data-value="week" aria-label="Range">
+        <button data-value="day">Day</button><button data-value="week">Week</button><button data-value="month">Month</button></div>
+      </div>
+      <div class="lg-radio-group" role="radiogroup" data-orientation="vertical">
+        <label class="lg-radio"><input type="radio" name="r" value="a" checked><span>Alpha</span></label>
+        <label class="lg-radio"><input type="radio" name="r" value="b"><span>Beta</span></label>
+      </div>
+      <div class="lg-glass lg-input"><input placeholder="Email" aria-label="Email"></div>
+      <div class="lg-glass lg-input lg-search"><input aria-label="Search"></div>
+    </section>
+
+    <section class="lg-glass card" id="bars">
+      <h2>Tab bar, toolbar, select &amp; stepper</h2>
+      <div class="lg-tab-bar" data-value="home" aria-label="Sections">
+        <button data-value="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+        <button data-value="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm5-2 4 4"/></svg>Search</button>
+        <button data-value="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>Library</button>
+      </div>
+      <div class="lg-toolbar" aria-label="Library">
+        <div class="lg-glass lg-toolbar-group">
+          <button class="lg-toolbar-item" aria-label="Back"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg></button>
+          <button class="lg-toolbar-item" aria-label="Forward" disabled><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button>
+        </div>
+        <div class="lg-toolbar-title"><span class="lg-toolbar-title-text">Library</span><span class="lg-toolbar-subtitle">24 albums</span></div>
+        <span class="lg-toolbar-spacer"></span>
+        <div class="lg-glass lg-toolbar-group">
+          <button class="lg-toolbar-item" aria-label="Share"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V2.5M6 5l3-3 3 3M4.5 8.5v6h9v-6"/></svg></button>
+          <button class="lg-toolbar-item" aria-label="Add"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"/></svg></button>
+        </div>
+      </div>
+      <form class="row" id="bars-form">
+        <span class="lg-glass lg-select"><select name="look" aria-label="Appearance">
+          <option value="auto" selected>Automatic</option><option value="light">Light</option><option value="dark">Dark</option></select></span>
+        <span>Copies: <output id="copies">3</output></span>
+        <div class="lg-glass lg-stepper" aria-label="Copies" data-value="3" data-min="1" data-max="10" data-name="copies"></div>
+        <button class="lg-glass lg-button" type="reset">Reset</button>
+      </form>
+    </section>
+
+    <section class="lg-glass card" id="menus">
+      <h2>Scroll area, menu &amp; context menu</h2>
+      <div class="lg-scroll-area pane" data-bar="40" id="notes">
+        <div style="padding:4px 16px 16px">
+          <p>Note 1</p><p>Note 2</p><p>Note 3</p><p>Note 4</p><p>Note 5</p><p>Note 6</p><p>Note 7</p><p>Note 8</p><p>Note 9</p><p>Note 10</p>
+          <p>Note 11</p><p>Note 12</p><p>Note 13</p><p>Note 14</p><p>Note 15</p><p>Note 16</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lg-menu" aria-label="More" id="menu">
+          <template>
+            <button data-value="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 9h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM4 15V6a2 2 0 0 1 2-2h9"/></svg>Copy</button>
+            <button data-value="rename" disabled>Rename</button>
+            <hr>
+            <button data-value="delete" data-destructive>Delete</button>
+          </template>
+        </div>
+        <span>Menu</span>
+      </div>
+      <div class="lg-context-menu area" aria-label="Photo" id="ctx">Right-click, or press and hold, here
+        <template><button data-value="open">Open</button><button data-value="info">Get Info</button><hr><button data-value="trash" data-destructive>Move to Trash</button></template>
+      </div>
+    </section>
+
+    <section class="lg-glass card">
+      <h2>Combobox</h2>
+      <div class="row">
+        <div class="lg-combobox" id="combo" data-value="lisbon" style="max-width:260px">
+          <input aria-label="City" placeholder="Choose a city" name="city">
+          <template><option value="amsterdam">Amsterdam</option><option value="berlin">Berlin</option><option value="lisbon">Lisbon</option><option value="london">London</option><option value="oslo" disabled>Oslo</option><option value="paris">Paris</option><option value="rome">Rome</option></template>
+        </div>
+      </div>
+    </section>
+
+    <section class="lg-glass card">
+      <h2>Sidebar</h2>
+      <div class="lg-sidebar-wrapper" id="sidebar-demo" data-breakpoint="400" style="height:340px;min-height:0;border-radius:16px;overflow:hidden;background:rgb(127 127 127 / 0.14)">
+        <div class="lg-sidebar" aria-label="Mail" data-value="inbox">
+          <div class="lg-sidebar-header"><button class="lg-sidebar-trigger"></button></div>
+          <div class="lg-scroll-area" data-bar="54">
+            <div class="lg-sidebar-content">
+              <div class="lg-sidebar-group" data-collapsible>
+                <div class="lg-sidebar-group-label">Mailboxes</div>
+                <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+                  <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="inbox"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 5 3.5h8l2 6v4.500H3zM3 9.500h4l.5 1.500h3l.5-1.500h4"/></svg><span>Inbox</span></button><div class="lg-sidebar-menu-badge">12</div></li>
+                  <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="sent"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 15 3l-4 12-3-5z"/></svg><span>Sent</span></button></li>
+                  <li class="lg-sidebar-menu-item" data-collapsible data-default-open="false"><button class="lg-sidebar-menu-button"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Folders</span></button>
+                    <ul class="lg-sidebar-menu-sub"><li class="lg-sidebar-menu-sub-item"><button class="lg-sidebar-menu-sub-button" data-value="work">Work</button></li><li class="lg-sidebar-menu-sub-item"><button class="lg-sidebar-menu-sub-button" data-value="home">Home</button></li></ul></li>
+                </ul></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <main class="lg-sidebar-inset" style="padding:16px 16px 16px 56px"><strong id="sidebar-now">inbox</strong> <span style="opacity:.7">Ctrl+B or the button shows and hides the sidebar.</span></main>
+      </div>
+    </section>
+
+    <section class="lg-glass card">
+      <h2>Dialog &amp; theme</h2>
+      <div class="row">
+        <button class="lg-glass lg-button" id="open">Open dialog</button>
+        <button class="lg-glass lg-button" id="alert">Open alert (not dismissible)</button>
+        <button class="lg-glass lg-button" id="modal-open">Open modal</button>
+        <button class="lg-glass lg-button" id="sheet-open">Open sheet</button>
+        <button class="lg-glass lg-button" id="sheet-wide-open">Open full-width sheet</button>
+        <button class="lg-glass lg-button" id="theme">Toggle dark</button>
+      </div>
+      <pre id="log" style="margin:0;font-size:12px;opacity:.8">events appear here</pre>
+    </section>
+  </main>
+
+  <dialog class="lg-dialog" id="dlg">
+    <h2 class="lg-dialog-title">Delete “Notes”?</h2>
+    <p class="lg-dialog-description">You can’t undo this action.</p>
+    <div class="lg-dialog-actions">
+      <button class="lg-glass lg-button" data-close>Cancel</button>
+      <button class="lg-glass lg-button" data-destructive data-close value="delete">Delete</button>
+    </div>
+  </dialog>
+  <dialog class="lg-dialog" id="alertdlg" data-dismissible="false">
+    <h2 class="lg-dialog-title">Update required</h2>
+    <div class="lg-dialog-actions"><button class="lg-glass lg-button" data-variant="filled" data-close>OK</button></div>
+  </dialog>
+
+  <dialog class="lg-modal" id="modal" data-size="sm" data-title="New project">
+    <div class="lg-sheet-action"><button class="lg-glass lg-button" data-close>Done</button></div>
+    <div style="display:grid;gap:12px">
+      <div class="lg-glass lg-input" style="max-width:none"><input aria-label="Name" placeholder="Name"></div>
+      <div class="lg-combobox" style="max-width:none"><input aria-label="Time zone" placeholder="Time zone"><template><option value="utc-8">Pacific Time</option><option value="utc" >Greenwich Mean Time</option><option value="utc+1">Central European Time</option></template></div>
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:12px">Share with my team <button class="lg-switch" role="switch" aria-checked="true" aria-label="Share"></button></label>
+    </div>
+    <div class="lg-modal-footer">
+      <button class="lg-glass lg-button" id="over-sheet">Open sheet over me</button>
+      <button class="lg-glass lg-button" data-close>Cancel</button>
+      <button class="lg-glass lg-button" data-variant="filled" data-close value="create">Create</button>
+    </div>
+  </dialog>
+  <dialog class="lg-sheet" id="sheet" aria-label="Places" data-snap-points="148px 355px 0.95">
+    <h3 style="margin:4px 0 12px;font-size:17px">Places</h3>
+    <p style="margin:0;padding:10px 0">Drag me between heights, or down to close.</p>
+    <p style="margin:0;padding:10px 0">Place 1</p><p style="margin:0;padding:10px 0">Place 2</p><p style="margin:0;padding:10px 0">Place 3</p>
+    <button class="lg-glass lg-button" id="modal-over-sheet">Open modal over me</button>
+  </dialog>
+  <dialog class="lg-sheet" id="sheet-wide" aria-label="Share" data-full-width data-title="Share album" data-close-button>
+    <p style="margin:0 0 16px;opacity:.7">Anyone with the link can see these photos.</p>
+  </dialog>
+
+  <script type="module">
+    const $ = (s) => document.querySelector(s), log = $("#log");
+    document.addEventListener("lg:change", (e) => (log.textContent = `lg:change ${e.target.className.split(" ")[0]} → ${e.detail}`));
+    $("#load").onclick = () => $("#load").toggleAttribute("data-loading");
+    $("#add").onclick = () => $("#added").insertAdjacentHTML("beforeend", '<button class="lg-glass lg-button" data-variant="filled">Runtime</button>');
+    document.addEventListener("lg:select", (e) => (log.textContent = `lg:select ${e.target.id} → ${e.detail}`));
+    $("#open").onclick = () => $("#dlg").showModal();
+    $("#alert").onclick = () => $("#alertdlg").showModal();
+    $("#modal-open").onclick = () => $("#modal").showModal();
+    $("#sheet-open").onclick = () => $("#sheet").showModal();
+    $("#sheet-wide-open").onclick = () => $("#sheet-wide").showModal();
+    $("#modal-over-sheet").onclick = () => $("#modal").showModal();
+    $("#over-sheet").onclick = () => $("#sheet").showModal();
+    document.addEventListener("lg:open-change", (e) => (log.textContent = `lg:open-change ${e.target.id} → ${e.detail}`));
+    $("#sheet").addEventListener("lg:change", (e) => (log.textContent = "sheet snap → " + e.detail));
+    $("#dlg").addEventListener("close", (e) => (log.textContent = "dialog closed: " + (e.target.returnValue || "(none)")));
+    $("#bars-form .lg-stepper").addEventListener("lg:change", (e) => ($("#copies").textContent = e.detail));
+    $("#sidebar-demo .lg-sidebar").addEventListener("lg:change", (e) => ($("#sidebar-now").textContent = e.detail));
+    $("#theme").onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark"; };
+  </script>
+</body>
+</html>

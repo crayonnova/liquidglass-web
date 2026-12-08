@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modal · Glisse (vanilla)</title>
+<script>try{var t=localStorage.getItem("glisse-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>if(/[?&]errs/.test(location.search)){window.__errs=[];addEventListener("error",function(e){__errs.push(e.message)})}</script>
+<link rel="stylesheet" href="../../dist/glisse.css">
+<link rel="stylesheet" href="../site.css">
+<script src="../pages.js"></script>
+<script src="../site.js" defer></script>
+<script type="module" src="../../dist/glisse.js"></script>
+</head>
+<body>
+<div class="lg-sidebar-wrapper site" data-breakpoint="860" data-shortcut="/">
+  <div class="lg-sidebar" aria-label="Documentation" data-value="components/modal.html">
+    <div class="lg-sidebar-header">
+      <div class="site-brand"><a class="brand" href="../index.html">Glisse <small>vanilla</small></a><button class="lg-sidebar-trigger"></button></div>
+      <div class="lg-glass lg-input lg-search site-search"><input type="search" aria-label="Find a page" aria-keyshortcuts="/" placeholder="Search"><span class="lg-input-trailing"><kbd aria-hidden="true">/</kbd></span></div>
+    </div>
+    <div class="lg-scroll-area site-list" data-bar="var(--site-list-bar)" data-foot="var(--site-list-foot)">
+      <div class="lg-sidebar-content">
+          <div class="lg-sidebar-group">
+            <div class="lg-sidebar-group-label">Getting started</div>
+            <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../index.html" data-value="index.html"><span>Introduction</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../installation.html" data-value="installation.html"><span>Installation</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../theming.html" data-value="theming.html"><span>Theming</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../skill.html" data-value="skill.html"><span>Agent skill</span></a></li>
+            </ul></div>
+          </div>
+          <div class="lg-sidebar-group">
+            <div class="lg-sidebar-group-label">Components</div>
+            <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/glass.html" data-value="components/glass.html"><span>Glass</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/button.html" data-value="components/button.html"><span>Button</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/switch.html" data-value="components/switch.html"><span>Switch</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/slider.html" data-value="components/slider.html"><span>Slider</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/segmented-control.html" data-value="components/segmented-control.html"><span>Segmented Control</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/tab-bar.html" data-value="components/tab-bar.html"><span>Tab Bar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/menu.html" data-value="components/menu.html"><span>Menu</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/context-menu.html" data-value="components/context-menu.html"><span>Context Menu</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/sheet.html" data-value="components/sheet.html"><span>Sheet</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/dialog.html" data-value="components/dialog.html"><span>Dialog</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/modal.html" data-value="components/modal.html"><span>Modal</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/sidebar.html" data-value="components/sidebar.html"><span>Sidebar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/toolbar.html" data-value="components/toolbar.html"><span>Toolbar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/scroll-area.html" data-value="components/scroll-area.html"><span>Scroll Area</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/input.html" data-value="components/input.html"><span>Input</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/search-field.html" data-value="components/search-field.html"><span>Search Field</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/checkbox.html" data-value="components/checkbox.html"><span>Checkbox</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/combobox.html" data-value="components/combobox.html"><span>Combobox</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/radio-group.html" data-value="components/radio-group.html"><span>Radio Group</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/stepper.html" data-value="components/stepper.html"><span>Stepper</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/select.html" data-value="components/select.html"><span>Select</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/progress.html" data-value="components/progress.html"><span>Progress</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/spinner.html" data-value="components/spinner.html"><span>Spinner</span></a></li>
+            </ul></div>
+          </div>
+        <p class="site-none" hidden>No page by that name.</p>
+      </div>
+    </div>
+    <div class="lg-sidebar-footer"><a class="site-credit" href="https://kelvinzhang.com" target="_blank" rel="noopener">Glisse by Kelvin Zhang</a></div>
+  </div>
+  <div class="lg-sidebar-inset">
+    <div class="lg-toolbar site-bar" id="bar" aria-label="Site">
+      <div class="lg-toolbar-title site-title" aria-hidden="true"><span class="lg-toolbar-title-text"></span></div>
+      <span class="lg-toolbar-spacer"></span>
+      <div class="lg-glass lg-toolbar-group">
+        <a class="lg-toolbar-item" href="https://github.com/0kzh/glisse" target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 13c-3 1-3-1.500-4-2m8 4v-2.500c0-.800.100-1.300-.400-1.800 1.800-.200 3.700-.900 3.700-4 0-.800-.300-1.600-.900-2.200.100-.600.100-1.500-.200-2.200 0 0-.700-.200-2.300.900a7.800 7.800 0 0 0-4 0C4.300 1.600 3.600 1.800 3.600 1.800c-.300.700-.300 1.600-.200 2.200A3.300 3.300 0 0 0 2.500 6.200c0 3.100 1.900 3.800 3.700 4-.400.400-.400 1-.300 1.800V15"/></svg></a>
+        <button class="lg-toolbar-item" id="theme" aria-label="Toggle theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+    <main class="site-page">
+      <article class="page">
+        <header><h1>Modal</h1><p class="lead">A panel of glass in the middle of the window: a title bar, a footer, and content that scrolls between them.</p></header>
+<template class="example" data-scene="plain" data-height="220" data-without="">
+<div>
+  <button class="lg-glass lg-button">New project…</button>
+  <dialog class="lg-modal" data-title="New project">
+    <div style="display:grid;gap:12px">
+      <div class="lg-glass lg-input" style="max-width:none"><input aria-label="Name" placeholder="Name"></div>
+      <div class="lg-glass lg-input" style="max-width:none"><input aria-label="Description" placeholder="Description"></div>
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:12px">Share with my team <button class="lg-switch" role="switch" aria-checked="true" aria-label="Share with my team"></button></label>
+    </div>
+    <div class="lg-modal-footer">
+      <button class="lg-glass lg-button" data-close>Cancel</button>
+      <button class="lg-glass lg-button" data-variant="filled" data-close>Create</button>
+    </div>
+  </dialog>
+  <script>
+    const box = document.currentScript.parentElement;
+    box.querySelector("button").onclick = () => box.querySelector("dialog").showModal();
+  </script>
+</div>
+</template>
+<h2>Usage</h2>
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/glisse.css"&gt;
+&lt;script type="module" src="dist/glisse.js"&gt;&lt;/script&gt;
+
+&lt;dialog class="lg-modal" data-title="New project"&gt;
+  &lt;div class="lg-glass lg-input"&gt;&lt;input aria-label="Name" placeholder="Name"&gt;&lt;/div&gt;
+  &lt;div class="lg-modal-footer"&gt;
+    &lt;button class="lg-glass lg-button" data-close&gt;Cancel&lt;/button&gt;
+    &lt;button class="lg-glass lg-button" data-variant="filled" data-close value="create"&gt;Create&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+
+&lt;script&gt;document.querySelector("dialog").showModal();&lt;/script&gt;</code></pre></div>
+<h2>An action, and more than fits</h2>
+<p>Taller than the window, what it holds scrolls under the bar.</p>
+<template class="example" data-scene="plain" data-height="220" data-without="">
+<div>
+  <button class="lg-glass lg-button">Release notes…</button>
+  <dialog class="lg-modal" data-title="Release notes" style="--lg-modal-width:440px;--lg-modal-height:420px">
+    <div class="lg-sheet-action"><button class="lg-glass lg-button" data-close>Done</button></div>
+    <p style="margin:0 0 12px">Version 1.12: glass that bends what’s behind it, a lens that lifts as it’s held, and springs that take up where a drag lets go.</p>
+    <p style="margin:0 0 12px">Version 1.11: glass that bends what’s behind it, a lens that lifts as it’s held, and springs that take up where a drag lets go.</p>
+    <p style="margin:0 0 12px">Version 1.10: glass that bends what’s behind it, a lens that lifts as it’s held, and springs that take up where a drag lets go.</p>
+    <p style="margin:0 0 12px">Version 1.9: glass that bends what’s behind it, a lens that lifts as it’s held, and springs that take up where a drag lets go.</p>
+    <p style="margin:0 0 12px">Version 1.8: glass that bends what’s behind it, a lens that lifts as it’s held, and springs that take up where a drag lets go.</p>
+    <p style="margin:0 0 12px">Version 1.7: glass that bends what’s behind it, a lens that lifts as it’s held, and springs that take up where a drag lets go.</p>
+    <p style="margin:0 0 12px">Version 1.6: glass that bends what’s behind it, a lens that lifts as it’s held, and springs that take up where a drag lets go.</p>
+    <p style="margin:0 0 12px">Version 1.5: glass that bends what’s behind it, a lens that lifts as it’s held, and springs that take up where a drag lets go.</p>
+    <p style="margin:0 0 12px">Version 1.4: glass that bends what’s behind it, a lens that lifts as it’s held, and springs that take up where a drag lets go.</p>
+    <p style="margin:0 0 12px">Version 1.3: glass that bends what’s behind it, a lens that lifts as it’s held, and springs that take up where a drag lets go.</p>
+    <p style="margin:0 0 12px">Version 1.2: glass that bends what’s behind it, a lens that lifts as it’s held, and springs that take up where a drag lets go.</p>
+    <p style="margin:0 0 12px">Version 1.1: glass that bends what’s behind it, a lens that lifts as it’s held, and springs that take up where a drag lets go.</p>
+  </dialog>
+  <script>
+    const box = document.currentScript.parentElement;
+    box.querySelector("button").onclick = () => box.querySelector("dialog").showModal();
+  </script>
+</div>
+</template>
+<h2>Compact</h2>
+<p>size gives every control inside one height: here sm, as in a Mac's panels.</p>
+<template class="example" data-scene="sonoma" data-height="220" data-without="">
+<div>
+  <button class="lg-glass lg-button">Print…</button>
+  <dialog class="lg-modal" data-size="sm" data-title="Print" data-close-button="false">
+    <div class="lg-modal-body" style="font-size:13px">
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px">Printer
+        <span class="lg-glass lg-select"><select aria-label="Printer"><option value="studio" selected>Studio LaserJet</option><option value="office">Office Colour</option></select></span>
+      </label>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px">Copies
+        <span style="display:flex;align-items:center;gap:10px"><span id="copies">1</span><div class="lg-glass lg-stepper" aria-label="Copies" data-value="1" data-min="1" data-max="99"></div></span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;align-items:flex-start;padding-block:8px">Pages
+        <div class="lg-radio-group" role="radiogroup" aria-label="Pages" data-orientation="vertical">
+          <label class="lg-radio"><input type="radio" name="pages" value="all" checked><span>All 12 pages</span></label>
+          <label class="lg-radio"><input type="radio" name="pages" value="current"><span>This page</span></label>
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:12px;min-height:36px"><input type="checkbox" class="lg-checkbox" checked> Print in colour</label>
+    </div>
+    <div class="lg-modal-footer">
+      <div class="lg-menu" aria-label="PDF" data-align="start" style="margin-inline-end:auto">
+        <template>
+          <button data-value="preview">Open in Preview</button>
+          <button data-value="pdf">Save as PDF…</button>
+          <hr>
+          <button data-value="mail">Send in Mail</button>
+        </template>
+      </div>
+      <button class="lg-glass lg-button" data-close>Cancel</button>
+      <button class="lg-glass lg-button" data-variant="filled" data-close>Print</button>
+    </div>
+  </dialog>
+  <script>
+    const box = document.currentScript.parentElement;
+    box.querySelector("button").onclick = () => box.querySelector("dialog").showModal();
+    box.addEventListener("lg:change", (e) => { const n = box.querySelector("#copies"); if (n && e.target.classList.contains("lg-stepper")) n.textContent = e.detail; });
+  </script>
+</div>
+</template>
+<h2>Parts</h2>
+<ul>
+<li><code>data-title</code> and the close button make the bar; <code>.lg-sheet-action</code> sits in its far corner (the close button then takes the near one).</li>
+<li>A <code>[data-close]</code> button closes it: the cross in the bar is one made for you, a button in the footer is any <code>.lg-button</code>.</li>
+<li><code>.lg-modal-body</code> scrolls under the bar; <code>.lg-modal-footer</code> holds the buttons. Written bare, whatever else is inside is the body.</li>
+</ul>
+<p>Write the parts of the bar yourself (<code>.lg-sheet-bar.lg-modal-bar</code> holding an <code>h2.lg-sheet-title</code>, a <code>.lg-sheet-action</code> and a <code>.lg-sheet-close</code> button) when the generated one isn't what you want, as the React <code>Modal.Header</code> does.</p>
+<h2>Size</h2>
+<p>A <code>data-size</code> on the modal gives every Button, Input, Select, Stepper and Segmented Control inside that sets none its height. It reaches them through CSS (<code>--lg-control-size</code>), so a control's own <code>data-size</code> wins, and one you add later gets it too.</p>
+<h2>Attributes</h2>
+<div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>showModal() / close()</code><p>Open and close it, with the animation. <code>close(value)</code> sets <code>returnValue</code>. An <code>open</code> attribute in the markup opens it at load.</p></td><td><code>methods</code></td><td>—</td></tr><tr><td><code>[data-close]</code><p>Closes the modal when pressed; its <code>value</code> becomes <code>returnValue</code>. The close button in the bar closes it too, even when it isn't dismissible.</p></td><td><code>attribute on a button inside</code></td><td>—</td></tr><tr><td><code>data-title</code><p>What it's for, in the bar along its top. Names the modal, unless it has an <code>aria-label</code>.</p></td><td><code>string</code></td><td>—</td></tr><tr><td><code>data-close-button</code><p>Leave it as is for a close button in the bar's far corner (the near one when there's an action); <code>"false"</code> leaves it out.</p></td><td><code>"false"</code></td><td><code>on</code></td></tr><tr><td><code>.lg-sheet-action</code><p>What sits in the bar's far corner, as a Done button does. It's moved into the bar.</p></td><td><code>child element</code></td><td>—</td></tr><tr><td><code>.lg-modal-footer</code><p>The buttons along its bottom edge, the one to press last.</p></td><td><code>child element</code></td><td>—</td></tr><tr><td><code>.lg-modal-body</code><p>What it holds, which scrolls under the bar. Left out, everything else you wrote inside is its body.</p></td><td><code>child element</code></td><td>—</td></tr><tr><td><code>.lg-sheet-bar.lg-modal-bar</code><p>A bar of your own, in place of the one <code>data-title</code> makes: it holds an <code>h2.lg-sheet-title</code>, a <code>.lg-sheet-action</code> and a <code>.lg-glass.lg-button.lg-sheet-close</code>.</p></td><td><code>child element</code></td><td>—</td></tr><tr><td><code>data-dismissible</code><p>Whether Escape or a press outside closes it. Its close button always does.</p></td><td><code>"false"</code></td><td><code>true</code></td></tr><tr><td><code>data-size</code><p>Its height: 28, 32 or 40 px. With none, its own, or the size of the Modal it's in.</p></td><td><code>"sm" | "md" | "lg"</code></td><td>—</td></tr><tr><td><code>--lg-modal-width, --lg-modal-height, --lg-modal-radius</code><p>Its width, its tallest height and its corners.</p></td><td><code>CSS lengths (in style)</code></td><td><code>520px, 100%, 16px</code></td></tr><tr><td><code>lg:open-change</code><p>Bubbles from the modal as it opens and closes; <code>event.detail</code> is a boolean.</p></td><td><code>CustomEvent</code></td><td>—</td></tr></tbody></table></div>
+<h3>Not yet supported</h3><ul><li>"open" set from script after setup (call <code>showModal()</code>)</li><li>changing <code>data-title</code>, <code>data-close-button</code> or the parts while it's open (they're read as it opens)</li></ul>
+
+      </article>
+    </main>
+  </div>
+</div>
+</body>
+</html>

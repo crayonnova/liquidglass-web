@@ -1,0 +1,69 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Clone Glisse v1.0.2 (vendor/glisse, not committed)
+        run: git clone --depth 1 --branch v1.0.2 https://github.com/0kzh/glisse vendor/glisse
+
+      - name: Build library into dist/
+        run: ./build.sh
+
+      - name: Typecheck
+        run: bunx -p typescript@5.9.3 tsc -p .
+
+      - name: Generate docs pages
+        run: node docs/build.mjs
+
+      - name: Assemble _site
+        run: |
+          rm -rf _site
+          mkdir _site
+          cp -r dist docs demo _site/
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=docs/index.html">
+          <title>Glisse, vanilla</title>
+          <a href="docs/index.html">Open the docs</a>
+          HTML
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theming · Glisse (vanilla)</title>
+<script>try{var t=localStorage.getItem("glisse-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>if(/[?&]errs/.test(location.search)){window.__errs=[];addEventListener("error",function(e){__errs.push(e.message)})}</script>
+<link rel="stylesheet" href="../dist/glisse.css">
+<link rel="stylesheet" href="site.css">
+<script src="pages.js"></script>
+<script src="site.js" defer></script>
+<script type="module" src="../dist/glisse.js"></script>
+</head>
+<body>
+<div class="lg-sidebar-wrapper site" data-breakpoint="860" data-shortcut="/">
+  <div class="lg-sidebar" aria-label="Documentation" data-value="theming.html">
+    <div class="lg-sidebar-header">
+      <div class="site-brand"><a class="brand" href="index.html">Glisse <small>vanilla</small></a><button class="lg-sidebar-trigger"></button></div>
+      <div class="lg-glass lg-input lg-search site-search"><input type="search" aria-label="Find a page" aria-keyshortcuts="/" placeholder="Search"><span class="lg-input-trailing"><kbd aria-hidden="true">/</kbd></span></div>
+    </div>
+    <div class="lg-scroll-area site-list" data-bar="var(--site-list-bar)" data-foot="var(--site-list-foot)">
+      <div class="lg-sidebar-content">
+          <div class="lg-sidebar-group">
+            <div class="lg-sidebar-group-label">Getting started</div>
+            <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="index.html" data-value="index.html"><span>Introduction</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="installation.html" data-value="installation.html"><span>Installation</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="theming.html" data-value="theming.html"><span>Theming</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="skill.html" data-value="skill.html"><span>Agent skill</span></a></li>
+            </ul></div>
+          </div>
+          <div class="lg-sidebar-group">
+            <div class="lg-sidebar-group-label">Components</div>
+            <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/glass.html" data-value="components/glass.html"><span>Glass</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/button.html" data-value="components/button.html"><span>Button</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/switch.html" data-value="components/switch.html"><span>Switch</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/slider.html" data-value="components/slider.html"><span>Slider</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/segmented-control.html" data-value="components/segmented-control.html"><span>Segmented Control</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/tab-bar.html" data-value="components/tab-bar.html"><span>Tab Bar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/menu.html" data-value="components/menu.html"><span>Menu</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/context-menu.html" data-value="components/context-menu.html"><span>Context Menu</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/sheet.html" data-value="components/sheet.html"><span>Sheet</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/dialog.html" data-value="components/dialog.html"><span>Dialog</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/modal.html" data-value="components/modal.html"><span>Modal</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/sidebar.html" data-value="components/sidebar.html"><span>Sidebar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/toolbar.html" data-value="components/toolbar.html"><span>Toolbar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/scroll-area.html" data-value="components/scroll-area.html"><span>Scroll Area</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/input.html" data-value="components/input.html"><span>Input</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/search-field.html" data-value="components/search-field.html"><span>Search Field</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/checkbox.html" data-value="components/checkbox.html"><span>Checkbox</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/combobox.html" data-value="components/combobox.html"><span>Combobox</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/radio-group.html" data-value="components/radio-group.html"><span>Radio Group</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/stepper.html" data-value="components/stepper.html"><span>Stepper</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/select.html" data-value="components/select.html"><span>Select</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/progress.html" data-value="components/progress.html"><span>Progress</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="components/spinner.html" data-value="components/spinner.html"><span>Spinner</span></a></li>
+            </ul></div>
+          </div>
+        <p class="site-none" hidden>No page by that name.</p>
+      </div>
+    </div>
+    <div class="lg-sidebar-footer"><a class="site-credit" href="https://kelvinzhang.com" target="_blank" rel="noopener">Glisse by Kelvin Zhang</a></div>
+  </div>
+  <div class="lg-sidebar-inset">
+    <div class="lg-toolbar site-bar" id="bar" aria-label="Site">
+      <div class="lg-toolbar-title site-title" aria-hidden="true"><span class="lg-toolbar-title-text"></span></div>
+      <span class="lg-toolbar-spacer"></span>
+      <div class="lg-glass lg-toolbar-group">
+        <a class="lg-toolbar-item" href="https://github.com/0kzh/glisse" target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 13c-3 1-3-1.500-4-2m8 4v-2.500c0-.800.100-1.300-.400-1.800 1.800-.200 3.700-.900 3.700-4 0-.800-.300-1.600-.900-2.200.100-.600.100-1.500-.200-2.200 0 0-.700-.200-2.300.900a7.800 7.800 0 0 0-4 0C4.300 1.600 3.600 1.800 3.600 1.800c-.300.700-.300 1.600-.200 2.200A3.300 3.300 0 0 0 2.500 6.200c0 3.100 1.900 3.800 3.700 4-.400.400-.400 1-.300 1.800V15"/></svg></a>
+        <button class="lg-toolbar-item" id="theme" aria-label="Toggle theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+    <main class="site-page">
+      <article class="page">
+        <header><h1>Theming</h1><p class="lead">Every colour and every property of the glass is a CSS custom property. Set them on any ancestor.</p></header>
+<div class="code"><pre><code>.toolbar {
+  --lg-fill: #ff2d55;
+  --lg-glass: rgb(255 255 255 / 0.2);
+  --lg-glass-dispersion: 1;
+}</code></pre></div>
+<div class="props"><table><thead><tr><th>Property</th><th>What it sets</th></tr></thead><tbody><tr><td><code>--lg-glass</code></td><td>The glass's tint.</td></tr><tr><td><code>--lg-blur</code></td><td>How far glass frosts its backdrop, in px.</td></tr><tr><td><code>--lg-glass-bend</code></td><td>How far the rim bends, as a share of the bevel's width. Below 0 it bends the other way, squeezing the picture at the rim as a magnifying glass does.</td></tr><tr><td><code>--lg-glass-depth</code></td><td>Over a picture, the bevel's width as a share of half the glass's shorter side. At 1 the glass is a dome: a lens. Glass only; the controls' lenses are tuned.</td></tr><tr><td><code>--lg-glass-dispersion</code></td><td>How far the rim splits colours. 0 turns it off.</td></tr><tr><td><code>--lg-glass-zoom</code></td><td>Over a picture, how much the glass magnifies it about its centre. 1 by default. Glass only.</td></tr><tr><td><code>--lg-rim-shine</code></td><td>How bright the light on the rim is, from 0 to 1.</td></tr><tr><td><code>--lg-press-stretch</code></td><td>Whether a drag stretches and squashes pressed glass: normal, the default, or none.</td></tr><tr><td><code>--lg-corner-shape</code></td><td>The shape of every corner: round, the default, or squircle.</td></tr><tr><td><code>--lg-fill</code></td><td>The accent colour of filled buttons and sliders.</td></tr><tr><td><code>--lg-on</code></td><td>A switch's track when on.</td></tr><tr><td><code>--lg-off</code></td><td>A switch's track when off.</td></tr><tr><td><code>--lg-destructive</code></td><td>The colour of destructive actions.</td></tr><tr><td><code>--lg-foreground</code></td><td>Text and icons on glass.</td></tr></tbody></table></div>
+<p>Glass turns opaque under <code>prefers-reduced-transparency</code> and <code>prefers-contrast: more</code>, and its springs settle at once under <code>prefers-reduced-motion</code>.</p>
+<h2 id="stretch-and-squash">Stretch and squash</h2>
+<p>Pressed and dragged, glass stretches along the drag, squashes across it and follows the pointer a little. To turn that off, set <code>--lg-press-stretch</code> to <code>none</code>: on <code>:root</code> for the whole app. The glass still lights up and grows under the press.</p>
+<div class="code"><pre><code>:root {
+  --lg-press-stretch: none;
+}</code></pre></div>
+<p><code>normal</code>, the default, turns it back on for what's inside. Press each of these, and drag.</p>
+<template class="example" data-scene="sonoma" data-height="240" data-without="">
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+  <button class="lg-glass lg-button">Normal</button>
+  <button class="lg-glass lg-button" style="--lg-press-stretch:none">None</button>
+</div>
+</template>
+<h2 id="corners">Corners</h2>
+<p>Corners are round. For squircles, set <code>--lg-corner-shape</code> to <code>squircle</code>: on <code>:root</code> for the whole app.</p>
+<div class="code"><pre><code>:root {
+  --lg-corner-shape: squircle;
+}</code></pre></div>
+<div data-widget="corners" data-height="400"></div>
+<p>For one piece of glass, set CSS's <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/corner-shape" target="_blank" rel="noreferrer"><code>corner-shape</code></a> on it instead. It works in Chrome and Edge 139 and Safari 27.3. Other browsers keep corners round.</p>
+<h2 id="refraction">Refraction</h2>
+<p>Glass bends what's behind it. To turn that off, put <code>data-glisse-refraction="off"</code> on any ancestor: <code>&lt;html&gt;</code> for the whole page. The glass keeps its frost, its tint and the light on its rim.</p>
+<div class="code"><pre><code>&lt;html data-glisse-refraction="off"&gt;</code></pre></div>
+<p>Remove it, or set it to <code>"on"</code>, to turn bending back on. The nearest one above the glass decides, so a part of the page can differ from the rest, and it can change at any time.</p>
+<template class="example" data-scene="sky" data-height="320" data-without="">
+<div data-glisse-refraction="on" style="display:grid;justify-items:center;gap:20px">
+  <div class="lg-glass" data-variant="clear" aria-hidden="true" style="width:240px;height:120px;border-radius:36px"></div>
+  <div class="lg-segmented" data-value="on" aria-label="Refraction"><button data-value="on">On</button><button data-value="off">Off</button></div>
+  <script>
+    const box = document.currentScript.parentElement;
+    box.addEventListener("lg:change", (e) => { box.dataset.glisseRefraction = e.detail; });
+  </script>
+</div>
+</template>
+<p>In Chrome, bending is most of what glass costs. A page with a lot of large glass runs smoother without it.</p>
+      </article>
+    </main>
+  </div>
+</div>
+</body>
+</html>

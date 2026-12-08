@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidebar · Glisse (vanilla)</title>
+<script>try{var t=localStorage.getItem("glisse-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>if(/[?&]errs/.test(location.search)){window.__errs=[];addEventListener("error",function(e){__errs.push(e.message)})}</script>
+<link rel="stylesheet" href="../../dist/glisse.css">
+<link rel="stylesheet" href="../site.css">
+<script src="../pages.js"></script>
+<script src="../site.js" defer></script>
+<script type="module" src="../../dist/glisse.js"></script>
+</head>
+<body>
+<div class="lg-sidebar-wrapper site" data-breakpoint="860" data-shortcut="/">
+  <div class="lg-sidebar" aria-label="Documentation" data-value="components/sidebar.html">
+    <div class="lg-sidebar-header">
+      <div class="site-brand"><a class="brand" href="../index.html">Glisse <small>vanilla</small></a><button class="lg-sidebar-trigger"></button></div>
+      <div class="lg-glass lg-input lg-search site-search"><input type="search" aria-label="Find a page" aria-keyshortcuts="/" placeholder="Search"><span class="lg-input-trailing"><kbd aria-hidden="true">/</kbd></span></div>
+    </div>
+    <div class="lg-scroll-area site-list" data-bar="var(--site-list-bar)" data-foot="var(--site-list-foot)">
+      <div class="lg-sidebar-content">
+          <div class="lg-sidebar-group">
+            <div class="lg-sidebar-group-label">Getting started</div>
+            <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../index.html" data-value="index.html"><span>Introduction</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../installation.html" data-value="installation.html"><span>Installation</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../theming.html" data-value="theming.html"><span>Theming</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../skill.html" data-value="skill.html"><span>Agent skill</span></a></li>
+            </ul></div>
+          </div>
+          <div class="lg-sidebar-group">
+            <div class="lg-sidebar-group-label">Components</div>
+            <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/glass.html" data-value="components/glass.html"><span>Glass</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/button.html" data-value="components/button.html"><span>Button</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/switch.html" data-value="components/switch.html"><span>Switch</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/slider.html" data-value="components/slider.html"><span>Slider</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/segmented-control.html" data-value="components/segmented-control.html"><span>Segmented Control</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/tab-bar.html" data-value="components/tab-bar.html"><span>Tab Bar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/menu.html" data-value="components/menu.html"><span>Menu</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/context-menu.html" data-value="components/context-menu.html"><span>Context Menu</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/sheet.html" data-value="components/sheet.html"><span>Sheet</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/dialog.html" data-value="components/dialog.html"><span>Dialog</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/modal.html" data-value="components/modal.html"><span>Modal</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/sidebar.html" data-value="components/sidebar.html"><span>Sidebar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/toolbar.html" data-value="components/toolbar.html"><span>Toolbar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/scroll-area.html" data-value="components/scroll-area.html"><span>Scroll Area</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/input.html" data-value="components/input.html"><span>Input</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/search-field.html" data-value="components/search-field.html"><span>Search Field</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/checkbox.html" data-value="components/checkbox.html"><span>Checkbox</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/combobox.html" data-value="components/combobox.html"><span>Combobox</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/radio-group.html" data-value="components/radio-group.html"><span>Radio Group</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/stepper.html" data-value="components/stepper.html"><span>Stepper</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/select.html" data-value="components/select.html"><span>Select</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/progress.html" data-value="components/progress.html"><span>Progress</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="../components/spinner.html" data-value="components/spinner.html"><span>Spinner</span></a></li>
+            </ul></div>
+          </div>
+        <p class="site-none" hidden>No page by that name.</p>
+      </div>
+    </div>
+    <div class="lg-sidebar-footer"><a class="site-credit" href="https://kelvinzhang.com" target="_blank" rel="noopener">Glisse by Kelvin Zhang</a></div>
+  </div>
+  <div class="lg-sidebar-inset">
+    <div class="lg-toolbar site-bar" id="bar" aria-label="Site">
+      <div class="lg-toolbar-title site-title" aria-hidden="true"><span class="lg-toolbar-title-text"></span></div>
+      <span class="lg-toolbar-spacer"></span>
+      <div class="lg-glass lg-toolbar-group">
+        <a class="lg-toolbar-item" href="https://github.com/0kzh/glisse" target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 13c-3 1-3-1.500-4-2m8 4v-2.500c0-.800.100-1.300-.400-1.800 1.800-.200 3.700-.900 3.700-4 0-.800-.300-1.600-.900-2.200.100-.600.100-1.500-.200-2.200 0 0-.700-.200-2.300.900a7.800 7.800 0 0 0-4 0C4.300 1.600 3.600 1.800 3.600 1.800c-.300.700-.300 1.600-.200 2.200A3.300 3.300 0 0 0 2.500 6.200c0 3.100 1.900 3.800 3.700 4-.400.400-.400 1-.300 1.800V15"/></svg></a>
+        <button class="lg-toolbar-item" id="theme" aria-label="Toggle theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+    <main class="site-page">
+      <article class="page">
+        <header><h1>Sidebar</h1><p class="lead">A collapsible column of glass beside a window's content, put together from parts.</p></header>
+<template class="example" data-scene="sonoma" data-height="600" data-without="" data-bleed>
+<div class="lg-sidebar-wrapper" data-breakpoint="480" data-shortcut="false">
+  <div class="lg-sidebar" aria-label="Music" data-value="home">
+    <div class="lg-sidebar-header">
+      <button class="lg-sidebar-trigger"></button>
+      <div class="lg-glass lg-input lg-search"><input aria-label="Search" placeholder="Search"></div>
+    </div>
+    <!-- The header is 102px deep. -->
+    <div class="lg-scroll-area" data-bar="102">
+      <div class="lg-sidebar-content">
+        <div class="lg-sidebar-group"><div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+          <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="home"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500 9 3.500l6 5v6h-4v-4H7v4H3z"/></svg><span>Home</span></button></li>
+          <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="radio"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 10.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM5.500 12.500a5 5 0 0 1 0-7M12.500 5.500a5 5 0 0 1 0 7M3.500 14.500a8 8 0 0 1 0-11M14.500 3.500a8 8 0 0 1 0 11"/></svg><span>Radio</span></button></li>
+        </ul></div></div>
+        <div class="lg-sidebar-group" data-collapsible>
+          <div class="lg-sidebar-group-label">Library</div>
+          <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+            <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="recent"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3a6 6 0 1 0 0 12A6 6 0 0 0 9 3zM9 6v3l2 1.5"/></svg><span>Recently Added</span></button></li>
+            <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="artists"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 15c.6-2.6 2.8-4 5.5-4s4.900 1.400 5.500 4"/></svg><span>Artists</span></button></li>
+            <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="albums"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 3.500h11v11h-11zM9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span>Albums</span></button><div class="lg-sidebar-menu-badge">128</div></li>
+            <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="songs"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13.500V4.500l7-1.500v9M7 13.500a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg><span>Songs</span></button><div class="lg-sidebar-menu-badge">1204</div></li>
+          </ul></div>
+        </div>
+        <div class="lg-sidebar-group" data-collapsible>
+          <div class="lg-sidebar-group-label">Playlists</div>
+          <button class="lg-sidebar-group-action" aria-label="New Playlist"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v10M4 9h10"/></svg></button>
+          <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+            <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="all"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 3.500h4v4h-4zM10.500 3.500h4v4h-4zM3.500 10.500h4v4h-4zM10.500 10.500h4v4h-4z"/></svg><span>All Playlists</span></button></li>
+            <li class="lg-sidebar-menu-item" data-collapsible data-default-open="false">
+              <button class="lg-sidebar-menu-button"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Focus</span></button>
+              <ul class="lg-sidebar-menu-sub">
+                <li class="lg-sidebar-menu-sub-item"><button class="lg-sidebar-menu-sub-button" data-value="Deep Work">Deep Work</button></li>
+                <li class="lg-sidebar-menu-sub-item"><button class="lg-sidebar-menu-sub-button" data-value="Late Night">Late Night</button></li>
+                <li class="lg-sidebar-menu-sub-item"><button class="lg-sidebar-menu-sub-button" data-value="Rainy Day">Rainy Day</button></li>
+              </ul>
+            </li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="lg-sidebar-footer"><ul class="lg-sidebar-menu"><li class="lg-sidebar-menu-item">
+      <button class="lg-sidebar-menu-button" data-size="lg"><span style="flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:15px;background:#ff375f;color:#fff;font-weight:600">K</span><span>Kelvin</span></button>
+    </li></ul></div>
+  </div>
+  <main class="lg-sidebar-inset demo-window">
+    <div class="demo">
+      <div class="lg-toolbar demo-bar" aria-label="Music">
+        <div class="lg-toolbar-group"><button class="lg-toolbar-item" aria-label="Back"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg></button><button class="lg-toolbar-item" aria-label="Forward" disabled><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button></div>
+        <div class="lg-toolbar-title"><span class="lg-toolbar-title-text">Home</span></div>
+        <span class="lg-toolbar-spacer"></span>
+        <div class="lg-toolbar-group"><button class="lg-toolbar-item" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h2.500c3 0 4 8 7 8h3.500M13.500 11l2 2-2 2M2.5 13h2.500c1 0 1.800-.9 2.500-2M10.500 7c.5-1.100 1.100-2 2-2h3M13.500 3l2 2-2 2"/></svg></button><button class="lg-toolbar-item" aria-label="Play"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.500 3.500v11l9-5.500z"/></svg></button></div>
+        <div class="lg-toolbar-group"><button class="lg-toolbar-item" aria-label="More"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="13" cy="8" r="1.4"/></svg></button></div>
+      </div>
+      <div class="lg-scroll-area" data-bar="60">
+        <div class="demo-scroll">
+          <div class="demo-hero" style="background:linear-gradient(135deg, #ff375f, #bf5af2 55%, #5e5ce6)"><span>Made for You</span><strong>Morning Mix</strong></div>
+          <h4>Recently Played</h4>
+          <div class="demo-shelf">
+            <figure><div style="background:linear-gradient(160deg, #0a84ff, #5ac8fa)"></div><figcaption>Blue Hour<span class="demo-muted">Nils Aster</span></figcaption></figure>
+            <figure><div style="background:linear-gradient(160deg, #ff9f0a, #ffd60a)"></div><figcaption>Paper Suns<span class="demo-muted">Mira Vale</span></figcaption></figure>
+            <figure><div style="background:linear-gradient(160deg, #30b0c7, #34c759)"></div><figcaption>Low Tide<span class="demo-muted">The Quiet Hours</span></figcaption></figure>
+            <figure><div style="background:linear-gradient(160deg, #1c1c1e, #5e5ce6)"></div><figcaption>Night Bus<span class="demo-muted">Okonkwo</span></figcaption></figure>
+            <figure><div style="background:linear-gradient(160deg, #34c759, #a2845e)"></div><figcaption>Field Notes<span class="demo-muted">Ansel Reed</span></figcaption></figure>
+            <figure><div style="background:linear-gradient(160deg, #ff453a, #ff9f0a)"></div><figcaption>Ember<span class="demo-muted">Saoirse Lund</span></figcaption></figure>
+            <figure><div style="background:linear-gradient(160deg, #64d2ff, #bf5af2)"></div><figcaption>Glasshouse<span class="demo-muted">Io Park</span></figcaption></figure>
+            <figure><div style="background:linear-gradient(160deg, #ff375f, #ffd60a)"></div><figcaption>Slow Motion<span class="demo-muted">Calder</span></figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const box = document.currentScript.parentElement;
+    const titles = {"home":"Home","radio":"Radio","recent":"Recently Added","artists":"Artists","albums":"Albums","songs":"Songs","all":"All Playlists"};
+    box.addEventListener("lg:change", (e) => {
+      if (e.target.classList.contains("lg-sidebar")) box.querySelector(".lg-toolbar-title-text").textContent = titles[e.detail] ?? e.detail;
+    });
+    box.querySelectorAll("[aria-pressed]").forEach((b) => b.addEventListener("click", () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true")));
+  </script>
+</div>
+</template>
+<h2>Usage</h2>
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/glisse.css"&gt;
+&lt;script type="module" src="dist/glisse.js"&gt;&lt;/script&gt;
+
+&lt;div class="lg-sidebar-wrapper"&gt;
+  &lt;div class="lg-sidebar" aria-label="Mail" data-value="inbox"&gt;
+    &lt;div class="lg-sidebar-header"&gt;
+      &lt;button class="lg-sidebar-trigger"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="lg-sidebar-content"&gt;
+      &lt;div class="lg-sidebar-group"&gt;
+        &lt;div class="lg-sidebar-group-label"&gt;Mailboxes&lt;/div&gt;
+        &lt;div class="lg-sidebar-group-content"&gt;
+          &lt;ul class="lg-sidebar-menu"&gt;
+            &lt;li class="lg-sidebar-menu-item"&gt;
+              &lt;button class="lg-sidebar-menu-button" data-value="inbox"&gt;&lt;svg viewBox="0 0 18 18" …&gt;&lt;/svg&gt;&lt;span&gt;Inbox&lt;/span&gt;&lt;/button&gt;
+            &lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;main class="lg-sidebar-inset"&gt;…&lt;/main&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.addEventListener("lg:change", (e) =&gt; console.log(e.detail)); // the chosen row's data-value
+  document.addEventListener("lg:open-change", (e) =&gt; console.log(e.detail)); // true / false
+&lt;/script&gt;</code></pre></div>
+<h2>Down to its icons</h2>
+<p>With <code>data-collapsible="icon"</code> it closes to a rail of its icons, and a row's <code>data-tooltip</code> names it there. It starts closed here (<code>data-state="collapsed"</code> on the wrapper).</p>
+<template class="example" data-scene="sonoma" data-height="420" data-without="" data-bleed>
+<div class="lg-sidebar-wrapper" data-state="collapsed" data-shortcut="false" data-breakpoint="0">
+  <div class="lg-sidebar" aria-label="Places" data-collapsible="icon" data-value="desktop">
+    <div class="lg-sidebar-header"><button class="lg-sidebar-trigger"></button></div>
+    <!-- The header is 54px deep. -->
+    <div class="lg-scroll-area" data-bar="54">
+      <div class="lg-sidebar-content">
+        <div class="lg-sidebar-group">
+          <div class="lg-sidebar-group-label">Favourites</div>
+          <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+            <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="recents" data-tooltip="Recents"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3a6 6 0 1 0 0 12A6 6 0 0 0 9 3zM9 6v3l2 1.5"/></svg><span>Recents</span></button></li>
+            <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="desktop" data-tooltip="Desktop"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h13v8h-13zM6.5 15h5M9 12v3"/></svg><span>Desktop</span></button></li>
+            <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="documents" data-tooltip="Documents"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h5.5L14 6v9.5H5zM10.5 2.5V6H14"/></svg><span>Documents</span></button></li>
+            <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="downloads" data-tooltip="Downloads"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3a6 6 0 1 0 0 12A6 6 0 0 0 9 3zM9 6v6M6.5 9.5 9 12l2.5-2.5"/></svg><span>Downloads</span></button></li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main class="lg-sidebar-inset demo-window">
+    <div class="demo">
+      <div class="lg-toolbar demo-bar" aria-label="Folder">
+        <div class="lg-toolbar-group"><button class="lg-toolbar-item" aria-label="Back"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg></button><button class="lg-toolbar-item" aria-label="Forward" disabled><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button></div>
+        <div class="lg-toolbar-title"><span class="lg-toolbar-title-text">Desktop</span><span class="lg-toolbar-subtitle">16 items</span></div>
+        <span class="lg-toolbar-spacer"></span>
+        <div class="lg-toolbar-group"><button class="lg-toolbar-item" aria-label="Icons" aria-pressed="false" data-view><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 3.500h4v4h-4zM10.500 3.500h4v4h-4zM3.500 10.500h4v4h-4zM10.500 10.500h4v4h-4z"/></svg></button><button class="lg-toolbar-item" aria-label="List" aria-pressed="true" data-view><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 5h8M6.500 9h8M6.500 13h8M3.500 5h.01M3.500 9h.01M3.500 13h.01"/></svg></button><button class="lg-toolbar-item" aria-label="Columns" aria-pressed="false" data-view><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.500h12v11H3zM7 3.500v11M11 3.500v11"/></svg></button></div>
+        <div class="lg-toolbar-group"><button class="lg-toolbar-item" aria-label="Share"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V2.500M6 5l3-3 3 3M4.500 8.500v6h9v-6"/></svg></button><button class="lg-toolbar-item" aria-label="Search"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13A5 5 0 1 0 8 3a5 5 0 0 0 0 10zM11.500 11.500 15 15"/></svg></button></div>
+      </div>
+      <div class="lg-scroll-area" data-bar="60">
+        <div class="demo-scroll">
+          <table class="demo-files">
+            <thead><tr><th>Name</th><th>Date Modified</th><th>Size</th><th>Kind</th></tr></thead>
+            <tbody>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg>Projects</td><td>Today, 9:41</td><td>--</td><td>Folder</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg>Screenshots</td><td>Yesterday, 18:02</td><td>--</td><td>Folder</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Invoice 2041.pdf</td><td>Yesterday, 11:15</td><td>184 KB</td><td>PDF Document</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Keynote Draft.key</td><td>21 Nov 2026</td><td>12.4 MB</td><td>Keynote</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Budget.numbers</td><td>19 Nov 2026</td><td>412 KB</td><td>Numbers</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Trip Notes.txt</td><td>14 Nov 2026</td><td>3 KB</td><td>Plain Text</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Floor Plan.png</td><td>9 Nov 2026</td><td>2.1 MB</td><td>PNG Image</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Recipe Book.pages</td><td>2 Nov 2026</td><td>880 KB</td><td>Pages</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Lease Agreement.pdf</td><td>28 Oct 2026</td><td>96 KB</td><td>PDF Document</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Harbour at Dusk.heic</td><td>24 Oct 2026</td><td>3.8 MB</td><td>HEIF Image</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Reading List.txt</td><td>17 Oct 2026</td><td>1 KB</td><td>Plain Text</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Workshop Slides.key</td><td>11 Oct 2026</td><td>28.6 MB</td><td>Keynote</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Expenses Q3.numbers</td><td>2 Oct 2026</td><td>256 KB</td><td>Numbers</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Cover Letter.pages</td><td>26 Sep 2026</td><td>140 KB</td><td>Pages</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Boarding Pass.pdf</td><td>19 Sep 2026</td><td>72 KB</td><td>PDF Document</td></tr>
+              <tr><td><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h5.500L14 6v9.500H5zM10.500 2.500V6H14"/></svg>Garden Sketch.png</td><td>8 Sep 2026</td><td>1.2 MB</td><td>PNG Image</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const box = document.currentScript.parentElement;
+    const names = {"recents":"Recents","desktop":"Desktop","documents":"Documents","downloads":"Downloads"};
+    box.addEventListener("lg:change", (e) => {
+      if (e.target.classList.contains("lg-sidebar")) box.querySelector(".lg-toolbar-title-text").textContent = names[e.detail];
+    });
+    box.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => box.querySelectorAll("[data-view]").forEach((o) => o.setAttribute("aria-pressed", o === b))));
+  </script>
+</div>
+</template>
+<h2>Rows that hold more</h2>
+<p>A <code>data-size="lg"</code> row holds anything, as a conversation in Messages or a city in Weather. The selection takes the accent colour from <code>--lg-sidebar-selection</code>, as in Settings.</p>
+<template class="example" data-scene="sonoma" data-height="520" data-without="" data-bleed>
+<div class="lg-sidebar-wrapper demo-messages" data-shortcut="false" data-breakpoint="480" style="--lg-sidebar-width:270px;--lg-sidebar-selection:var(--lg-fill);--lg-sidebar-selection-foreground:#fff">
+  <div class="lg-sidebar" aria-label="Conversations" data-value="Ada Lovelace">
+    <div class="lg-sidebar-header">
+      <button class="lg-sidebar-trigger"></button>
+      <div class="lg-glass lg-input lg-search"><input aria-label="Search" placeholder="Search"></div>
+    </div>
+    <!-- The header is 102px deep. -->
+    <div class="lg-scroll-area" data-bar="102">
+      <div class="lg-sidebar-content">
+        <ul class="lg-sidebar-menu">
+          <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-size="lg" data-value="Ada Lovelace">
+            <span style="flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#5e5ce6;color:#fff;font-weight:600">A</span>
+            <span style="display:grid;gap:1px"><span style="display:flex;gap:8px;justify-content:space-between"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">Ada Lovelace</span><span style="flex:none;opacity:.6;font-weight:400">9:41</span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.6;font-weight:400">The engine is running at last.</span></span>
+          </button></li>
+          <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-size="lg" data-value="Grace Hopper">
+            <span style="flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#30b0c7;color:#fff;font-weight:600">G</span>
+            <span style="display:grid;gap:1px"><span style="display:flex;gap:8px;justify-content:space-between"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">Grace Hopper</span><span style="flex:none;opacity:.6;font-weight:400">Yesterday</span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.6;font-weight:400">Found the bug. It was a moth.</span></span>
+          </button></li>
+          <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-size="lg" data-value="Alan Turing">
+            <span style="flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#ff9f0a;color:#fff;font-weight:600">A</span>
+            <span style="display:grid;gap:1px"><span style="display:flex;gap:8px;justify-content:space-between"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">Alan Turing</span><span style="flex:none;opacity:.6;font-weight:400">Tuesday</span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.6;font-weight:400">Can you prove you are not a machine?</span></span>
+          </button></li>
+          <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-size="lg" data-value="Katherine Johnson">
+            <span style="flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#34c759;color:#fff;font-weight:600">K</span>
+            <span style="display:grid;gap:1px"><span style="display:flex;gap:8px;justify-content:space-between"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">Katherine Johnson</span><span style="flex:none;opacity:.6;font-weight:400">Monday</span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.6;font-weight:400">The numbers check out.</span></span>
+          </button></li>
+          <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-size="lg" data-value="Margaret Hamilton">
+            <span style="flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#ff375f;color:#fff;font-weight:600">M</span>
+            <span style="display:grid;gap:1px"><span style="display:flex;gap:8px;justify-content:space-between"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">Margaret Hamilton</span><span style="flex:none;opacity:.6;font-weight:400">Sunday</span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.6;font-weight:400">Priority displays held. We landed.</span></span>
+          </button></li>
+          <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-size="lg" data-value="Edsger Dijkstra">
+            <span style="flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#bf5af2;color:#fff;font-weight:600">E</span>
+            <span style="display:grid;gap:1px"><span style="display:flex;gap:8px;justify-content:space-between"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">Edsger Dijkstra</span><span style="flex:none;opacity:.6;font-weight:400">Saturday</span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.6;font-weight:400">Shortest path, as promised.</span></span>
+          </button></li>
+          <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-size="lg" data-value="Barbara Liskov">
+            <span style="flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#0a84ff;color:#fff;font-weight:600">B</span>
+            <span style="display:grid;gap:1px"><span style="display:flex;gap:8px;justify-content:space-between"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">Barbara Liskov</span><span style="flex:none;opacity:.6;font-weight:400">Friday</span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.6;font-weight:400">It substitutes cleanly.</span></span>
+          </button></li>
+          <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-size="lg" data-value="Donald Knuth">
+            <span style="flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#ff9f0a;color:#fff;font-weight:600">D</span>
+            <span style="display:grid;gap:1px"><span style="display:flex;gap:8px;justify-content:space-between"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">Donald Knuth</span><span style="flex:none;opacity:.6;font-weight:400">21 Nov</span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.6;font-weight:400">Only proved it correct, not tried it.</span></span>
+          </button></li>
+          <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-size="lg" data-value="Hedy Lamarr">
+            <span style="flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#30b0c7;color:#fff;font-weight:600">H</span>
+            <span style="display:grid;gap:1px"><span style="display:flex;gap:8px;justify-content:space-between"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">Hedy Lamarr</span><span style="flex:none;opacity:.6;font-weight:400">20 Nov</span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.6;font-weight:400">Hopping frequencies again.</span></span>
+          </button></li>
+          <li class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-size="lg" data-value="Claude Shannon">
+            <span style="flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#34c759;color:#fff;font-weight:600">C</span>
+            <span style="display:grid;gap:1px"><span style="display:flex;gap:8px;justify-content:space-between"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">Claude Shannon</span><span style="flex:none;opacity:.6;font-weight:400">18 Nov</span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.6;font-weight:400">One bit at a time.</span></span>
+          </button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <main class="lg-sidebar-inset demo-window">
+    <div class="demo">
+      <div class="lg-toolbar demo-bar" aria-label="Conversation">
+        <div class="lg-toolbar-title"><span class="lg-toolbar-title-text">Ada Lovelace</span></div>
+        <span class="lg-toolbar-spacer"></span>
+        <div class="lg-toolbar-group"><button class="lg-toolbar-item" aria-label="Video Call"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1zM11.500 8l4-2.500v7l-4-2.500"/></svg></button></div>
+        <div class="lg-toolbar-group"><button class="lg-toolbar-item" aria-label="Details"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15.500a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM9 8.500v4M9 5.500h.01"/></svg></button></div>
+      </div>
+      <div class="lg-scroll-area" data-bar="60">
+        <div class="demo-scroll demo-thread">
+          <time>Yesterday 18:12</time>
+          <p>Did the cards arrive?</p>
+          <p data-from="me">All four boxes. Two got wet on the way, so I am copying those out again tonight.</p>
+          <p>Leave the copying to me. You should check the gearing on the mill before anything runs through it.</p>
+          <p data-from="me">Already done. The third column was sticking.</p>
+          <p data-from="me">A drop of oil and it carries cleanly now.</p>
+          <p>Then tomorrow we find out whether any of this works.</p>
+          <p data-from="me">It will work.</p>
+          <time>Today 9:38</time>
+          <p>Are you still at the workshop?</p>
+          <p data-from="me">Yes. We fed it the first set of cards an hour ago.</p>
+          <p data-from="me">It has not stopped since.</p>
+          <p data-says>The engine is running at last.</p>
+          <p data-from="me">I will be there in ten minutes.</p>
+        </div>
+      </div>
+      <footer class="demo-compose"><div class="lg-glass lg-input"><input aria-label="Message" placeholder="Message"></div></footer>
+    </div>
+  </main>
+  <script>
+    const box = document.currentScript.parentElement;
+    const says = {"Ada Lovelace":"The engine is running at last.","Grace Hopper":"Found the bug. It was a moth.","Alan Turing":"Can you prove you are not a machine?","Katherine Johnson":"The numbers check out.","Margaret Hamilton":"Priority displays held. We landed.","Edsger Dijkstra":"Shortest path, as promised.","Barbara Liskov":"It substitutes cleanly.","Donald Knuth":"Only proved it correct, not tried it.","Hedy Lamarr":"Hopping frequencies again.","Claude Shannon":"One bit at a time."};
+    box.addEventListener("lg:change", (e) => {
+      if (!e.target.classList.contains("lg-sidebar")) return;
+      box.querySelector(".lg-toolbar-title-text").textContent = e.detail;
+      box.querySelector("[data-says]").textContent = says[e.detail];
+    });
+  </script>
+</div>
+</template>
+<h2>A list that scrolls under the header</h2>
+<p>Wrap <code>.lg-sidebar-content</code> in a <code>.lg-scroll-area</code> and give it the header's depth as <code>data-bar</code>. The header then lies over the list, and the rows blur and fade as they pass up behind it, as under a window's toolbar.</p>
+<template class="example" data-scene="sonoma" data-height="420" data-without="" data-bleed>
+<div class="lg-sidebar-wrapper" data-breakpoint="480" data-shortcut="false">
+  <div class="lg-sidebar" aria-label="Folders" data-value="Notes">
+    <div class="lg-sidebar-header">
+      <button class="lg-sidebar-trigger"></button>
+      <div class="lg-glass lg-input lg-search"><input aria-label="Find a folder" placeholder="Search" data-find></div>
+    </div>
+    <!-- The header is 102px deep. -->
+    <div class="lg-scroll-area" data-bar="102">
+      <div class="lg-sidebar-content">
+        <div class="lg-sidebar-group" data-folders>
+          <div class="lg-sidebar-group-label">iCloud</div>
+          <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="All iCloud"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>All iCloud</span></button><div class="lg-sidebar-menu-badge">13</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Notes"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Notes</span></button><div class="lg-sidebar-menu-badge">15</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Recipes"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Recipes</span></button><div class="lg-sidebar-menu-badge">24</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Travel"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Travel</span></button><div class="lg-sidebar-menu-badge">6</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Reading"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Reading</span></button><div class="lg-sidebar-menu-badge">14</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Work"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Work</span></button><div class="lg-sidebar-menu-badge">18</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Garden"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Garden</span></button><div class="lg-sidebar-menu-badge">3</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="House"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>House</span></button><div class="lg-sidebar-menu-badge">9</div></li>
+          </ul></div>
+        </div>
+        <div class="lg-sidebar-group" data-folders>
+          <div class="lg-sidebar-group-label">On My Mac</div>
+          <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Drafts"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Drafts</span></button><div class="lg-sidebar-menu-badge">9</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Receipts"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Receipts</span></button><div class="lg-sidebar-menu-badge">18</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Sketches"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Sketches</span></button><div class="lg-sidebar-menu-badge">25</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Meeting Notes"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Meeting Notes</span></button><div class="lg-sidebar-menu-badge">13</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Lists"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Lists</span></button><div class="lg-sidebar-menu-badge">12</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Journal"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Journal</span></button><div class="lg-sidebar-menu-badge">21</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Archive"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Archive</span></button><div class="lg-sidebar-menu-badge">4</div></li>
+          </ul></div>
+        </div>
+        <div class="lg-sidebar-group" data-folders>
+          <div class="lg-sidebar-group-label">Shared</div>
+          <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Family"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Family</span></button><div class="lg-sidebar-menu-badge">9</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Book Club"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Book Club</span></button><div class="lg-sidebar-menu-badge">19</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Allotment"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Allotment</span></button><div class="lg-sidebar-menu-badge">26</div></li>
+            <li data-name class="lg-sidebar-menu-item"><button class="lg-sidebar-menu-button" data-value="Road Trip"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500a1 1 0 0 1 1-1h3.500l1.500 1.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Road Trip</span></button><div class="lg-sidebar-menu-badge">9</div></li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main class="lg-sidebar-inset demo-window">
+    <div class="demo">
+      <div class="lg-toolbar demo-bar" aria-label="Folder">
+        <div class="lg-toolbar-title"><span class="lg-toolbar-title-text">Notes</span><span class="lg-toolbar-subtitle">iCloud</span></div>
+        <span class="lg-toolbar-spacer"></span>
+        <div class="lg-toolbar-group"><button class="lg-toolbar-item" aria-label="New Note"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.500v11M3.500 9h11"/></svg></button></div>
+      </div>
+      <div class="lg-scroll-area" data-bar="60">
+        <div class="demo-scroll"><p class="demo-muted">Scroll the folders: they pass up behind the search field and go out of focus there.</p></div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const box = document.currentScript.parentElement;
+    box.addEventListener("lg:change", (e) => {
+      if (e.target.classList.contains("lg-sidebar")) box.querySelector(".lg-toolbar-title-text").textContent = e.detail;
+    });
+    // Find a folder: hide the rows that don't match, and a group left with none.
+    box.querySelector("[data-find]").addEventListener("input", (e) => {
+      const sought = e.target.value.trim().toLowerCase();
+      box.querySelectorAll("[data-name]").forEach((li) => (li.hidden = !li.textContent.toLowerCase().includes(sought)));
+      box.querySelectorAll("[data-folders]").forEach((g) => (g.hidden = !g.querySelector("[data-name]:not([hidden])")));
+    });
+  </script>
+</div>
+</template>
+<h2>Parts</h2>
+<div class="props"><table><thead><tr><th>Class</th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>.lg-sidebar-wrapper</code></td><td>Holds the sidebar and the content beside it, and whether the sidebar is open (<code>data-state</code>). The page sizes it: it's as tall as the window unless told otherwise.</td></tr>
+<tr><td><code>.lg-sidebar</code></td><td>The sidebar. Setup gives it a <code>.lg-sidebar-bar</code> (where a trigger written in the header rides) and a glass <code>nav.lg-sidebar-panel</code>, which takes your children and your <code>id</code>, <code>style</code> and <code>aria-label</code>. Put it after <code>.lg-sidebar-inset</code> with <code>data-side="end"</code> for the other edge.</td></tr>
+<tr><td><code>.lg-sidebar-inset</code></td><td>The content beside the sidebar (a <code>&lt;main&gt;</code>), which takes the room it leaves.</td></tr>
+<tr><td><code>.lg-sidebar-trigger</code></td><td>A button that shows and hides the sidebar; it's made a glass button with an icon and the label “Toggle Sidebar”. In the sidebar's header it rides the panel's corner as that slides away; in the content's toolbar it stays where it is.</td></tr>
+<tr><td><code>.lg-sidebar-header</code>, <code>-content</code>, <code>-footer</code></td><td>The panel's top and foot, and the groups that scroll between them. Wrap the content in a <code>.lg-scroll-area</code> with <code>data-bar</code> set to the header's depth for the rows to pass up behind it.</td></tr>
+<tr><td><code>.lg-sidebar-separator</code></td><td>An <code>&lt;hr&gt;</code>: a line between two parts.</td></tr>
+<tr><td><code>.lg-sidebar-group</code></td><td>A section: a <code>.lg-sidebar-group-label</code>, a <code>.lg-sidebar-group-action</code> (a small button at the label's far end; give it an <code>aria-label</code>) and a <code>.lg-sidebar-group-content</code>. With <code>data-collapsible</code>, the label shows and hides the content.</td></tr>
+<tr><td><code>.lg-sidebar-menu</code></td><td>A <code>&lt;ul&gt;</code> of rows.</td></tr>
+<tr><td><code>.lg-sidebar-menu-item</code></td><td>An <code>&lt;li&gt;</code>: a <code>.lg-sidebar-menu-button</code> and beside it a <code>.lg-sidebar-menu-badge</code> (a count) or a <code>.lg-sidebar-menu-action</code> (a button apart from the row's own). With <code>data-collapsible</code> it gets a chevron that shows and hides the <code>.lg-sidebar-menu-sub</code> under it.</td></tr>
+<tr><td><code>.lg-sidebar-menu-button</code></td><td>A row: write it as a <code>&lt;button&gt;</code> or an <code>&lt;a href&gt;</code> yourself (there's no <code>render</code> prop). An icon and a <code>&lt;span&gt;</code> label, or anything else.</td></tr>
+<tr><td><code>.lg-sidebar-menu-sub</code>, <code>-sub-item</code>, <code>-sub-button</code></td><td>The rows under a row, set in from it: a <code>&lt;ul&gt;</code>, its <code>&lt;li&gt;</code>s and their buttons.</td></tr>
+</tbody></table></div>
+<p>The sidebar's <code>data-value</code> is the open row and <code>.lg-sidebar-wrapper</code>'s <code>data-state</code> is whether it's open: read or set them from script. The React <code>useSidebar()</code> is those two attributes and the <code>lg:open-change</code> event; <code>toggleSidebar()</code> is a click on a trigger.</p>
+<p><code>--lg-sidebar-width</code> (240px), <code>--lg-sidebar-width-icon</code> (50px) and <code>--lg-sidebar-glass</code> set its width and colour.</p>
+<h2>Attributes</h2>
+<div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>data-state</code><p>On the <code>.lg-sidebar-wrapper</code>: whether the sidebar is open. Write <code>collapsed</code> to start closed; set it from script to open or close it. Below the breakpoint the overlay's own state is separate (the trigger, the shortcut and Escape work it).</p></td><td><code>"expanded" | "collapsed"</code></td><td><code>"expanded"</code></td></tr><tr><td><code>data-shortcut</code><p>On the wrapper: the key that, held with ⌘ or Ctrl, shows and hides it. <code>"false"</code> for none.</p></td><td><code>a key | "false"</code></td><td><code>"b"</code></td></tr><tr><td><code>data-breakpoint</code><p>On the wrapper: narrower than this many px (its own width, not the window's) the sidebar lies over the content, closed, rather than beside it. 0 never does.</p></td><td><code>number</code></td><td><code>768</code></td></tr><tr><td><code>data-collapsible</code><p>On the <code>.lg-sidebar</code>: how it collapses: off the edge, down to a rail of its icons, or not at all. Outside a wrapper it's always <code>none</code>. Read as it's set up.</p></td><td><code>"offcanvas" | "icon" | "none"</code></td><td><code>"offcanvas"</code></td></tr><tr><td><code>data-side</code><p>On the <code>.lg-sidebar</code>: the edge of the content it's on. Put it after the content for <code>end</code>.</p></td><td><code>"start" | "end"</code></td><td><code>"start"</code></td></tr><tr><td><code>data-value</code><p>On the <code>.lg-sidebar</code>: the open row's <code>data-value</code>. Set it from script to move the mark.</p></td><td><code>string</code></td><td>—</td></tr><tr><td><code>lg:change</code><p>Bubbles from the element when a row is pressed that isn't the open one (from the <code>.lg-sidebar</code>, with its <code>data-value</code> as the detail); <code>event.detail</code> is the new value.</p></td><td><code>CustomEvent</code></td><td>—</td></tr><tr><td><code>lg:open-change</code><p>Bubbles from the wrapper as the sidebar is shown or hidden (the overlay too); <code>event.detail</code> is a boolean. A group or row that opens and closes fires it too, from itself: check <code>event.target</code>.</p></td><td><code>CustomEvent</code></td><td>—</td></tr><tr><td><code>data-value (on a row)</code><p>On a <code>.lg-sidebar-menu-button</code> or <code>.lg-sidebar-menu-sub-button</code>: what the row is known by. It's open when it's the sidebar's <code>data-value</code>, and a press on it sets that.</p></td><td><code>string</code></td><td>—</td></tr><tr><td><code>data-active</code><p>On a row with no <code>data-value</code>: marks it open yourself. <code>aria-current="page"</code> follows it.</p></td><td><code>boolean attribute</code></td><td>—</td></tr><tr><td><code>data-size</code><p>On a menu button: <code>lg</code> is a taller row that holds anything: a picture beside two lines.</p></td><td><code>"sm" | "lg"</code></td><td>—</td></tr><tr><td><code>data-tooltip</code><p>On a menu button: its label, shown beside it once the sidebar is down to its icons.</p></td><td><code>string</code></td><td>—</td></tr><tr><td><code>data-collapsible</code><p>On a <code>.lg-sidebar-group</code>: its label (made a button) shows and hides its content. On a <code>.lg-sidebar-menu-item</code>: it gets a chevron that shows and hides the <code>.lg-sidebar-menu-sub</code> under it.</p></td><td><code>boolean attribute</code></td><td>—</td></tr><tr><td><code>data-default-open</code><p>On a collapsible group or row: starts it closed. After setup <code>data-open</code> is the state: set or remove it from script.</p></td><td><code>"false"</code></td><td><code>true</code></td></tr><tr><td><code>data-hover</code><p>On a <code>.lg-sidebar-menu-action</code>: shows it only while the pointer or the keyboard is on its row.</p></td><td><code>boolean attribute</code></td><td>—</td></tr><tr><td><code>--lg-sidebar-width, --lg-sidebar-width-icon, --lg-sidebar-width-mobile, --lg-sidebar-glass, --lg-sidebar-selection</code><p>The panel's width open, down to its icons and over the content, its colour, and the open row's.</p></td><td><code>CSS (in style)</code></td><td><code>240px, 50px, 280px</code></td></tr><tr><td><code>arrow keys, Home, End</code><p>Move between rows, across groups, past closed ones. → opens and ← closes a row that holds others; ← from one of those goes back to it. ⌘B or Ctrl+B shows and hides it; Escape closes the overlay.</p></td><td><code>keyboard</code></td><td>—</td></tr></tbody></table></div>
+<h3>Not yet supported</h3><ul><li>the overlay stays in place under the wrapper (the React one does too) rather than moving to <code>&lt;body&gt;</code>; it sizes by the wrapper's own width, not <code>matchMedia</code></li><li><code>data-collapsible</code>, <code>data-side</code> and <code>data-breakpoint</code> changed after setup (read as it's set up; <code>data-breakpoint</code> is read on every resize)</li><li>a row's <code>tooltip</code> as markup (<code>data-tooltip</code> is text)</li><li>a <code>render</code> prop (write the <code>&lt;a&gt;</code> or <code>&lt;button&gt;</code> with the class)</li><li>a row's click listener cancelling its selection with <code>preventDefault()</code> (ours runs first)</li><li>a collapsible label written as a <code>&lt;div&gt;</code> is replaced by a <code>&lt;button&gt;</code> that setup makes (it isn't put back)</li></ul>
+
+      </article>
+    </main>
+  </div>
+</div>
+</body>
+</html>
