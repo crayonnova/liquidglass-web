@@ -4,7 +4,7 @@
 
 # PLAN: Glisse → vanilla CSS + JS (for barebones `.html`)
 
-> ~~On approval, first copy this file to `/home/nova/pjs/liquidglass/PLAN.md` so the implementing agent has it there.~~ (done)
+> ~~On approval, first copy this file to `PLAN.md` so the implementing agent has it there.~~ (done)
 
 ## Context
 
@@ -30,7 +30,7 @@
 
 Port the TS source, not the bundled dist: it's typed and split into modules. Bundle once with esbuild to make a single `glisse.js`. The user never runs a build; the output files are committed.
 
-### Output layout (`/home/nova/pjs/liquidglass/`)
+### Output layout (`/liquidglass/`)
 ```
 vendor/glisse/        # git clone --depth 1 --branch v1.0.2 (reference only, untouched)
 src/
@@ -102,7 +102,7 @@ Menu, Modal, Sheet, Sidebar, Combobox, ContextMenu, TabBar, Toolbar, ScrollArea,
 
 # Phase 2: Docs site (vanilla replica of glisse.kelvinzhang.com)
 
-> ~~On approval, append this section to `/home/nova/pjs/liquidglass/PLAN.md`.~~ (done)
+> ~~On approval, append this section to `PLAN.md`.~~ (done)
 
 ## Context
 Phase 1 is done: `dist/glisse.{js,css}` ships Glass, Button, Spinner, Progress, Checkbox, RadioGroup, Input, SearchField, Switch, Slider, SegmentedControl and Dialog.

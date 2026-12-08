@@ -2,7 +2,6 @@
 // data-liquidglass-refraction="off" turns bending off (flat), and the old data-glisse-* names are no longer recognised.
 // The engine is imported from src/ (it is what the bundle is built from); jsdom has no layout, so boxes come from inline styles.
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
 
 export default async (w, h) => {
   const box = (el) => {
@@ -20,8 +19,8 @@ export default async (w, h) => {
     Object.defineProperty(globalThis, k, { configurable: true, writable: true, value: w[k] });
   }
   Object.defineProperty(globalThis, "navigator", { configurable: true, value: w.navigator });
-  const { findBackdrop } = await import("/home/nova/pjs/liquidglass/src/engine/refraction.ts");
-  const { flat } = await import("/home/nova/pjs/liquidglass/src/engine/lens.ts");
+  const { findBackdrop } = await import(new URL("../../src/engine/refraction.ts", import.meta.url).href);
+  const { flat } = await import(new URL("../../src/engine/lens.ts", import.meta.url).href);
 
   const scene = (backdropAttr, refractionAttr = "") => `<div ${refractionAttr} style="position:absolute;left:0;top:0;width:400px;height:300px">
     <img ${backdropAttr} src="PHOTO" style="position:absolute;left:0;top:0;width:400px;height:300px">
@@ -51,7 +50,7 @@ export default async (w, h) => {
   root.remove();
 
   // the built bundle carries no old engine names
-  const bundle = readFileSync(join("/home/nova/pjs/liquidglass", "dist/liquidglass.iife.js"), "utf8");
+  const bundle = readFileSync(new URL("../../dist/liquidglass.iife.js", import.meta.url), "utf8");
   h.assert(!/data-glisse|glisse-(lens|bend|backdrop|selection)-/.test(bundle), "old engine names in the bundle");
   h.assert(/data-liquidglass-backdrop/.test(bundle) && /liquidglass-lens-/.test(bundle), "new engine names missing from the bundle");
 };
