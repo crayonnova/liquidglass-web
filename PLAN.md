@@ -511,3 +511,57 @@ Commit 1 must be pushed together with commit 2, since `docs/index.html` inlines 
 - `concurrency: cancel-in-progress: false`: pushing again while a run is going queues it, it doesn't cancel it.
 
 **Browser checks for the user:** the Phase 4 list above, on the live URL after the run is green.
+
+---
+
+# Phase 5: Two-tier JS build (2026-12-09)
+
+## Context
+The one bundle carries every component (about 161 KB min, 54 KB gzip). A page that only uses buttons, a switch or a slider still ships the menus, dialogs, sidebar and scroll code. The CSS is one file and stays one file. The user approved splitting the JS only, into two tiers.
+
+## Decisions (settled)
+- **JS only.** One stylesheet, `dist/liquidglass(.min).css`, shared by both tiers. No CSS split.
+- **Two tiers.** `full` is today's bundle: same components, same names, same behaviour. `core` is the common controls: segmented control, tab bar, select, stepper, slider, switch, button, input, spinner, progress, checkbox, glass. Full adds dialog, modal, sheet, menu, context menu, combobox, toolbar(+group), scroll area and sidebar.
+- **Standalone bundles.** Each tier is one file per format (ESM and classic, readable and min). No code splitting and no shared chunks. Hashed chunk names would break jsDelivr `@0` caching, and "one file = one engine" is simpler to reason about.
+- **Delivery is deferred.** No loader. A page picks its tier by its script tag. Manual import versus an auto-loader is a later decision.
+- **One tier per page, never both.** The engine holds page-wide state (WebGL stage, press listeners, scroll-lock counter), and a second copy would overwrite `window.Liquidglass`. Documented in README (Tiers).
+- **Shared engine.** `src/auto.ts` holds `install(registry)`: enhance, destroy, refit, auto-start, the MutationObserver and `window.Liquidglass`. `src/index.ts` (full registry) and `src/core.ts` (core registry) each call it. The public API is the same from both.
+- **Registry order kept.** Core is the full list minus the full-only entries, in the same order, with the same generic-glass `:not(...)` selector.
+
+## Steps
+1. `src/auto.ts`: move the engine code out of `src/index.ts`, unchanged except that it takes the registry.
+2. `src/index.ts`: full registry, `export const { enhance, destroy, refit } = install(REGISTRY)`.
+3. `src/core.ts`: core registry, same exports.
+4. `build.ts`: loop over both entries. Ten files in `dist/`.
+5. `tools/smoke.mjs`: a core bundle (`*.core.iife*.js`) reads the core registry. Its `--examples` run skips any example that uses a full-only component (printed as `SKIP`). Every shipped IIFE is checked for freshness.
+6. Workflows: release attaches and purges the ten files. Pages runs the full suite as before, then the core modules (`segmented select stepper tab-bar rename`) and all slugs' examples against both core IIFEs.
+7. README "Tiers" (sizes, lists, one-tier rule, CDN links). PLAN (this section).
+
+## Measured (after the change)
+| File | Raw | gzip -9 |
+|---|---|---|
+| `liquidglass.min.js` (full ESM) | 160,853 | 54,428 |
+| `liquidglass.iife.min.js` (full classic) | 161,448 | 54,720 |
+| `liquidglass.core.min.js` (core ESM) | 102,797 | 36,718 |
+| `liquidglass.core.iife.min.js` (core classic) | 103,392 | 37,023 |
+| `liquidglass.min.css` (both tiers) | 71,575 | 12,875 |
+
+Before this phase the full min ESM was 160,781 raw (54,387 gz). The +72 B raw / +33 B gz is the `install()` wrapper (closure, returned object, destructuring). It is not a behaviour change, and the code was not contorted to save those bytes.
+
+## Verification
+- `bunx -p typescript@5.9.3 tsc -p .`: clean.
+- `bun run build`: exits 0, lists ten files.
+- Full: all 16 smoke modules and all 40 examples pass on both `liquidglass.iife.js` and `liquidglass.iife.min.js`.
+- Core: `segmented select stepper tab-bar rename` pass, and all examples pass or skip (20 pass, 20 skipped as needing the full tier), on both core IIFEs.
+- Negative: the core bundle fails `dialog` (it isn't registered there), so the modules really test the tiers apart.
+- `node docs/build.mjs`: `sections: 26`, no `WARNING`, `docs/` unchanged. Docs keep the full bundle.
+- Browser checks: the user's (see the list below).
+
+## Status
+Done in the working tree, uncommitted. Nothing committed or pushed.
+
+**Browser checks for the user** (serve with `npx http-server -c-1 .`):
+- Docs page (`docs/index.html?errs`, full bundle): `window.__errs` is `[]`. `demo/index.html` has no `?errs` hook: check its console for errors instead.
+- A core test page with only core markup (buttons, switch, slider, segmented control, tab bar, select, stepper, input, checkbox, spinner, progress, glass) loading `dist/liquidglass.core.iife.min.js`: everything behaves as on full, and `window.__errs` is `[]`.
+- The same core page with a dialog or menu in it: those stay plain markup (not set up), with no errors. This is expected.
+- Try click, drag on slider and switch, keyboard arrows on segmented control and tab bar, and Escape on the select.

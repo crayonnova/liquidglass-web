@@ -33,7 +33,8 @@ jobs:
         run: nix develop --command bash -c 'set -o pipefail; node docs/build.mjs | tee docs.log && ! grep -q WARNING docs.log'
 
       # The whole smoke suite, once against the readable classic bundle and once against the minified one
-      # (the one the site ships). The modules and the slugs are read from the repo, so new ones are picked up.
+      # (the one the site ships), for the full tier. Then the core tier: its own modules, and every slug's examples
+      # (examples that need the full tier are skipped there). The modules and the slugs are read from the repo.
       - name: Smoke tests
         run: |
           nix develop --command bash -c '
@@ -43,6 +44,12 @@ jobs:
             for iife in dist/liquidglass.iife.js dist/liquidglass.iife.min.js; do
               echo "== $iife: modules"
               LG_IIFE=$iife bun tools/smoke.mjs $mods
+              echo "== $iife: examples"
+              LG_IIFE=$iife bun tools/smoke.mjs --examples $slugs
+            done
+            for iife in dist/liquidglass.core.iife.js dist/liquidglass.core.iife.min.js; do
+              echo "== $iife: modules"
+              LG_IIFE=$iife bun tools/smoke.mjs segmented select stepper tab-bar rename
               echo "== $iife: examples"
               LG_IIFE=$iife bun tools/smoke.mjs --examples $slugs
             done

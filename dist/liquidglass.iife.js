@@ -7556,6 +7556,56 @@ void main() {
     };
   };
 
+  // src/auto.ts
+  function install(REGISTRY) {
+    const ALL = REGISTRY.map(([s]) => s).join(",");
+    const parked = (el) => {
+      const top = el.getRootNode();
+      return top instanceof DocumentFragment && !(top instanceof ShadowRoot);
+    };
+    const live = new WeakMap;
+    function enhance(root = document) {
+      const els = [...root instanceof Element && root.matches(ALL) ? [root] : [], ...root.querySelectorAll(ALL)];
+      let ran = false;
+      for (const el of els) {
+        if (live.has(el) || el.closest("[inert]") || parked(el))
+          continue;
+        const fn = REGISTRY.find(([s]) => el.matches(s))[1];
+        live.set(el, () => {});
+        el.setAttribute("data-lg-ready", "");
+        live.set(el, fn(el));
+        ran = true;
+      }
+      if (ran)
+        enhance(root);
+    }
+    function destroy(el) {
+      for (const n of [el, ...el.querySelectorAll("[data-lg-ready]")]) {
+        live.get(n)?.();
+        live.delete(n);
+        n.removeAttribute("data-lg-ready");
+      }
+    }
+    function refit(el) {
+      refits.get(el)?.();
+    }
+    if (typeof window !== "undefined")
+      window.Liquidglass = { enhance, destroy, refit };
+    if (typeof document !== "undefined") {
+      const start = () => {
+        enhance();
+        new MutationObserver((records) => {
+          for (const r of records) {
+            r.removedNodes.forEach((n) => n instanceof Element && !n.isConnected && destroy(n));
+            r.addedNodes.forEach((n) => n instanceof Element && n.isConnected && enhance(n));
+          }
+        }).observe(document.documentElement, { childList: true, subtree: true });
+      };
+      document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
+    }
+    return { enhance, destroy, refit };
+  }
+
   // src/index.ts
   var REGISTRY = [
     ["dialog.lg-modal", modal],
@@ -7587,49 +7637,5 @@ void main() {
     ["input.lg-checkbox", checkbox],
     [".lg-glass:not(.lg-tab-bar-glass):not(.lg-tab-lens):not(.lg-dialog-card):not(.lg-sheet-panel):not(.lg-menu-surface):not(.lg-sidebar-panel):not(.lg-sidebar-tooltip)", glass]
   ];
-  var ALL = REGISTRY.map(([s]) => s).join(",");
-  var parked = (el) => {
-    const top = el.getRootNode();
-    return top instanceof DocumentFragment && !(top instanceof ShadowRoot);
-  };
-  var live = new WeakMap;
-  function enhance(root = document) {
-    const els = [...root instanceof Element && root.matches(ALL) ? [root] : [], ...root.querySelectorAll(ALL)];
-    let ran = false;
-    for (const el of els) {
-      if (live.has(el) || el.closest("[inert]") || parked(el))
-        continue;
-      const fn = REGISTRY.find(([s]) => el.matches(s))[1];
-      live.set(el, () => {});
-      el.setAttribute("data-lg-ready", "");
-      live.set(el, fn(el));
-      ran = true;
-    }
-    if (ran)
-      enhance(root);
-  }
-  function destroy(el) {
-    for (const n of [el, ...el.querySelectorAll("[data-lg-ready]")]) {
-      live.get(n)?.();
-      live.delete(n);
-      n.removeAttribute("data-lg-ready");
-    }
-  }
-  function refit(el) {
-    refits.get(el)?.();
-  }
-  if (typeof window !== "undefined")
-    window.Liquidglass = { enhance, destroy, refit };
-  if (typeof document !== "undefined") {
-    const start = () => {
-      enhance();
-      new MutationObserver((records) => {
-        for (const r of records) {
-          r.removedNodes.forEach((n) => n instanceof Element && !n.isConnected && destroy(n));
-          r.addedNodes.forEach((n) => n instanceof Element && n.isConnected && enhance(n));
-        }
-      }).observe(document.documentElement, { childList: true, subtree: true });
-    };
-    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
-  }
+  var { enhance, destroy, refit } = install(REGISTRY);
 })();

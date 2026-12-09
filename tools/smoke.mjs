@@ -3,6 +3,8 @@
 //   bun tools/smoke.mjs --examples <slug|name…> mount docs examples, check every component set up
 // LG_IIFE (default dist/liquidglass.iife.js) picks the classic bundle the tests load, e.g.
 //   LG_IIFE=dist/liquidglass.iife.min.js bun tools/smoke.mjs --examples button
+// A core bundle (dist/liquidglass.core.iife*.js) checks the core registry (src/core.ts), and its --examples run skips
+// examples that use a full-only component (dialog, menu, toolbar, sidebar, scroll area, combobox). Core modules: segmented, select, stepper, tab-bar, rename.
 import { JSDOM, VirtualConsole } from "jsdom";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -19,8 +21,8 @@ if (!targets.length) (console.error("usage: smoke.mjs <module…> | --examples <
 // ---- freshness: the bundle must not be older than the sources
 const bundle = resolve(REPO, process.env.LG_IIFE || "dist/liquidglass.iife.js");
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
-// Both shipped classic bundles, and the one under test, must be no older than src/
-const bundles = [...new Set([...["dist/liquidglass.iife.js", "dist/liquidglass.iife.min.js"].map((p) => join(REPO, p)), bundle])];
+// All four shipped classic bundles, and the one under test, must be no older than src/
+const bundles = [...new Set([...["dist/liquidglass.iife.js", "dist/liquidglass.iife.min.js", "dist/liquidglass.core.iife.js", "dist/liquidglass.core.iife.min.js"].map((p) => join(REPO, p)), bundle])];
 const sources = walk(join(REPO, "src"));
 for (const b of bundles) {
   if (!existsSync(b)) (console.error(`${b} is missing: run bun run build`), process.exit(2));
@@ -127,11 +129,20 @@ async function leakCheck(w, roots, stats) {
   if (grew > 0) throw new Error(`leak: ${grew} requestAnimationFrame calls in 500ms after the root was removed`);
 }
 
-// ---- REGISTRY selectors, read from src/index.ts
-const indexSrc = readFileSync(join(REPO, "src/index.ts"), "utf8");
-const block = /const REGISTRY[^=]*=\s*\[([\s\S]*?)\n\];/.exec(indexSrc)?.[1] ?? "";
-const SELECTORS = [...block.matchAll(/^\s*\[\s*"([^"]+)"\s*,/gm)].map((m) => m[1]);
-if (!SELECTORS.length) (console.error("could not read REGISTRY from src/index.ts"), process.exit(2));
+// ---- REGISTRY selectors, read from src/index.ts (full) and src/core.ts (core)
+const registryOf = (file) => {
+  const src = readFileSync(join(REPO, file), "utf8");
+  const block = /const REGISTRY[^=]*=\s*\[([\s\S]*?)\n\];/.exec(src)?.[1] ?? "";
+  const sels = [...block.matchAll(/^\s*\[\s*"([^"]+)"\s*,/gm)].map((m) => m[1]);
+  if (!sels.length) (console.error(`could not read REGISTRY from ${file}`), process.exit(2));
+  return sels;
+};
+const FULL = registryOf("src/index.ts");
+const CORE = registryOf("src/core.ts");
+const CORE_TIER = /\.core\.iife/.test(bundle);
+const SELECTORS = CORE_TIER ? CORE : FULL;
+// selectors only the full tier sets up: an example that has one is not expected to work on a core bundle
+const FULL_ONLY = FULL.filter((s) => !CORE.includes(s));
 
 let failed = 0;
 const report = (name, err) => {
@@ -171,6 +182,11 @@ if (!examplesMode) {
         const h = helpers(w, roots);
         const root = await h.mount(EXAMPLES[name]);
         await h.frames(3);
+        if (CORE_TIER && root.querySelector(FULL_ONLY.join(","))) {
+          console.log(`SKIP example ${name}: needs the full tier`);
+          w.close();
+          continue;
+        }
         const missing = [...root.querySelectorAll(SELECTORS.join(","))].filter(
           (el) => !el.closest("[inert],template") && !el.hasAttribute("data-lg-ready"),
         );

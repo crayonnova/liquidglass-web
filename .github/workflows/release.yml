@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag like v0.1.0 to cut a release. jsDelivr serves the committed dist/ at @<tag> and @<major>.
+# Push a tag like v0.2.0 to cut a release. jsDelivr serves the committed dist/ at @<tag> and @<major>.
 
 on:
   push:
@@ -37,6 +37,8 @@ jobs:
             dist/liquidglass.min.css dist/liquidglass.css \
             dist/liquidglass.min.js dist/liquidglass.js \
             dist/liquidglass.iife.min.js dist/liquidglass.iife.js \
+            dist/liquidglass.core.min.js dist/liquidglass.core.js \
+            dist/liquidglass.core.iife.min.js dist/liquidglass.core.iife.js \
             --generate-notes
 
       # jsDelivr caches @<major> URLs; purge them so the new release shows up. Failure never fails the job.
@@ -45,6 +47,6 @@ jobs:
         run: |
           major="${GITHUB_REF_NAME#v}"
           major="${major%%.*}"
-          for f in liquidglass.min.css liquidglass.css liquidglass.min.js liquidglass.js liquidglass.iife.min.js liquidglass.iife.js; do
+          for f in liquidglass.min.css liquidglass.css liquidglass.min.js liquidglass.js liquidglass.iife.min.js liquidglass.iife.js liquidglass.core.min.js liquidglass.core.js liquidglass.core.iife.min.js liquidglass.core.iife.js; do
             curl -s "https://purge.jsdelivr.net/gh/crayonnova/liquidglass-web@${major}/dist/${f}" || true
           done

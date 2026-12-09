@@ -11,9 +11,33 @@ Liquidglass-web is inspired by and forked from [Glisse](https://github.com/0kzh/
 ```
 `liquidglass.min.js` sets up every `.lg-*` element on load and any added later (a MutationObserver). Classic script: `https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.iife.min.js` exposes `window.Liquidglass`.
 
-`@0` follows the latest 0.x release. To pin an exact version, use a tag, e.g. `@v0.1.0`. Releases are cut by pushing a `v*` tag; the workflow attaches the six `dist/` files to a GitHub Release and purges the jsDelivr cache.
+`@0` follows the latest 0.x release. To pin an exact version, use a tag, e.g. `@v0.2.0`. Releases are cut by pushing a `v*` tag; the workflow attaches the ten `dist/` files to a GitHub Release and purges the jsDelivr cache.
 
-Use the `.min` files on a site. `dist/` in the repo also has the readable `liquidglass.js`, `liquidglass.iife.js` and `liquidglass.css`: the same code with whitespace and names kept, for debugging.
+Use the `.min` files on a site. `dist/` in the repo also has the readable `liquidglass.js`, `liquidglass.iife.js`, `liquidglass.core.js`, `liquidglass.core.iife.js` and `liquidglass.css`: the same code with whitespace and names kept, for debugging.
+
+## Tiers
+Two JS bundles share one stylesheet (`liquidglass.min.css`). Each tier is standalone: no shared chunks, so each file works alone.
+
+| Tier | ESM (min) | Classic (min) | Min | Min + gzip |
+|---|---|---|---|---|
+| full | `liquidglass.min.js` | `liquidglass.iife.min.js` | 160,853 B | 54,428 B |
+| core | `liquidglass.core.min.js` | `liquidglass.core.iife.min.js` | 102,797 B | 36,718 B |
+
+Classic min sizes: full 161,448 B (54,720 B gz), core 103,392 B (37,023 B gz). Stylesheet: 71,575 B (12,875 B gz). Sizes are `gzip -9` of the build output.
+
+- **Full** has every component.
+- **Core** has segmented control, tab bar, select, stepper, slider, switch, button, input, spinner, progress, checkbox and glass. It has no dialog, modal, sheet, menu, context menu, combobox, toolbar, scroll area or sidebar.
+
+**Load one tier per page, never both.** The engine keeps page-wide state (the WebGL stage, press listeners, the scroll-lock counter), and a second copy would overwrite `window.Liquidglass`. The docs use the full tier.
+
+CDN, the same `@0` pattern as above:
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.core.min.js"></script>
+<!-- or classic: -->
+<script src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.core.iife.min.js"></script>
+```
+How a page picks its tier (manual import or an auto-loader) is not decided yet; for now the page chooses by its script tag.
 Serve over http (not `file://`): the engine reads image pixels. Backdrop images must be same-origin or CORS-enabled.
 
 **Live docs:** https://crayonnova.github.io/liquidglass-web/
@@ -45,13 +69,13 @@ Serve over http (not `file://`): the engine reads image pixels. Backdrop images 
 Theme with the `--lg-*` variables and `data-theme="light|dark"` (see the docs' Theming page). Browsers: Chromium bends the live page; elsewhere only `data-liquidglass-backdrop` content is bent, other glass just frosts.
 
 ## Dev
-`dist/` has six files: `liquidglass.js` and `liquidglass.min.js` (ESM), `liquidglass.iife.js` and `liquidglass.iife.min.js` (classic script, `window.Liquidglass`), and `liquidglass.css` and `liquidglass.min.css`. The stylesheet's minified copy comes from lightningcss, the engine upstream uses, and `tools/css/check.mjs` checks it against the readable one on every build (rules, custom properties, class names, prefixes, declarations).
+`dist/` has ten files. Full tier: `liquidglass.js` and `liquidglass.min.js` (ESM), `liquidglass.iife.js` and `liquidglass.iife.min.js` (classic script, `window.Liquidglass`). Core tier: the same four names with `.core` added (`liquidglass.core.js`, `liquidglass.core.min.js`, `liquidglass.core.iife.js`, `liquidglass.core.iife.min.js`). Both tiers use `liquidglass.css` and `liquidglass.min.css`. Tier sources: `src/index.ts` (full) and `src/core.ts` (core); `src/auto.ts` is the shared engine. The stylesheet's minified copy comes from lightningcss, the engine upstream uses, and `tools/css/check.mjs` checks it against the readable one on every build (rules, custom properties, class names, prefixes, declarations).
 
 **With Nix** (flakes on): `nix develop` gives bun, node 26, typescript, act and the rest, and runs `bun install` on first entry. The flake is only a dev environment; `nix fmt` formats it.
 
 **Without Nix**: `bun install` and `bun run build` (`build.ts`), `bunx --bun tsc -p .` and `node docs/build.mjs`.
 
-Smoke tests (jsdom): `bun tools/smoke.mjs <module>` or `--examples <slug>`. `LG_IIFE=dist/liquidglass.iife.min.js` tests the minified bundle instead of the readable one.
+Smoke tests (jsdom): `bun tools/smoke.mjs <module>` or `--examples <slug>`. `LG_IIFE=dist/liquidglass.iife.min.js` tests the minified bundle instead of the readable one. A core bundle (`LG_IIFE=dist/liquidglass.core.iife.min.js`) checks the core registry, runs the core modules (`segmented select stepper tab-bar rename`) and skips the examples that need the full tier.
 
 Demo: serve this folder (e.g. `npx http-server -c-1 .`) and open `/demo/index.html`.
 `src/engine/` is Glisse's DOM engine with React removed (`useRefraction`→`refract`, `usePress`→`press`); `src/components/` are the ports; `src/styles.css` started as Glisse v1.0.2's stylesheet. The project no longer reads anything from upstream: `src/` is the source.
@@ -72,7 +96,7 @@ All 23 components are ported. What was skipped is marked `// ponytail:` in `src/
 Different by design, not a gap: arrays of items (Toolbar, Menu, Context Menu) are child markup or a `<template>`, callbacks are `lg:*` events, and there is no `render` prop (write the `<a>` or `<button>` with the class).
 
 ## CI
-`.github/workflows/pages.yml` runs on every push and pull request, inside `nix develop`: `tsc -p .`, `bun run build`, `node docs/build.mjs` (fails on a warning), then the smoke suite in `tools/smoke` against both classic bundles (readable and minified). A push to `main` also assembles `_site/` and deploys it to GitHub Pages.
+`.github/workflows/pages.yml` runs on every push and pull request, inside `nix develop`: `tsc -p .`, `bun run build`, `node docs/build.mjs` (fails on a warning), then the smoke suite in `tools/smoke` against both full classic bundles (readable and minified) and both core ones. A push to `main` also assembles `_site/` and deploys it to GitHub Pages.
 
 ## Docs site
 `docs/` is a static replica of the Glisse docs using only `dist/`: open `docs/index.html` over http (e.g. `npx http-server -c-1 .` then `/docs/index.html`).
