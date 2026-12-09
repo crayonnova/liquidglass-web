@@ -11,7 +11,7 @@ Liquidglass-web is inspired by and forked from [Glisse](https://github.com/0kzh/
 ```
 `liquidglass.min.js` sets up every `.lg-*` element on load and any added later (a MutationObserver). Classic script: `https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.iife.min.js` exposes `window.Liquidglass`.
 
-`@0` follows the latest 0.x release. To pin an exact version, use a tag, e.g. `@v0.3.1`. Releases are cut by pushing a `v*` tag; the workflow attaches the six `dist/` files to a GitHub Release and purges the jsDelivr cache.
+`@0` follows the latest 0.x release. To pin an exact version, use a tag, e.g. `@v0.1.0`. Releases are cut by pushing a `v*` tag; the workflow attaches the six `dist/` files to a GitHub Release and purges the jsDelivr cache.
 
 Use the `.min` files on a site. `dist/` in the repo also has the readable `liquidglass.js`, `liquidglass.iife.js` and `liquidglass.css`: the same code with whitespace and names kept, for debugging.
 Serve over http (not `file://`): the engine reads image pixels. Backdrop images must be same-origin or CORS-enabled.
@@ -47,7 +47,7 @@ Theme with the `--lg-*` variables and `data-theme="light|dark"` (see the docs' T
 ## Dev
 `dist/` has six files: `liquidglass.js` and `liquidglass.min.js` (ESM), `liquidglass.iife.js` and `liquidglass.iife.min.js` (classic script, `window.Liquidglass`), and `liquidglass.css` and `liquidglass.min.css`. The stylesheet's minified copy comes from lightningcss, the engine upstream uses, and `tools/css/check.mjs` checks it against the readable one on every build (rules, custom properties, class names, prefixes, declarations).
 
-**With Nix** (flakes on): `nix develop` gives bun, node 22, typescript, act and the rest, and runs `bun install` on first entry. The flake is only a dev environment; `nix fmt` formats it.
+**With Nix** (flakes on): `nix develop` gives bun, node 26, typescript, act and the rest, and runs `bun install` on first entry. The flake is only a dev environment; `nix fmt` formats it.
 
 **Without Nix**: `bun install` and `bun run build` (`build.ts`), `bunx --bun tsc -p .` and `node docs/build.mjs`.
 
