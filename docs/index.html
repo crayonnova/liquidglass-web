@@ -519,57 +519,70 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
   text-shadow: 0 1px 8px rgb(0 0 0 / 0.35);
 }
 
-/* One page holds every section: the browser lays out and paints only those near the screen.
+/* The page holds one section at a time (site.js clones it in): the browser lays out and paints only those near the screen.
    `auto` keeps a section's last real height once it has been seen, so the scrollbar settles as you read. */
 .site-page > .page { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
+
+/* Prev and Next at the foot of a section */
+.page-pager { display: flex; justify-content: space-between; gap: 16px; max-width: 824px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); }
+.page-pager a { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+.page-pager a:hover { background: var(--subtle); }
+.page-pager a.next { margin-inline-start: auto; text-align: end; }
+.page-pager a span { color: var(--muted); font-size: 13px; font-weight: 500; }
+/* The heading a route moves focus to is not outlined: it is the page, not a control */
+.section-title:focus { outline: none; }
+/* Only for screen readers: the route change is announced here */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 </style>
 <link rel="preload" as="image" href="backdrops/glow.webp" fetchpriority="high"><!-- the first preview's backdrop: site.js sets it late, so the browser would find it late -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
 <script src="site.js" defer></script>
 <script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"></script>
 </head>
 <body>
 <div class="lg-sidebar-wrapper site" data-breakpoint="860" data-shortcut="/">
-  <div class="lg-sidebar" aria-label="Documentation" data-value="introduction">
+  <div class="lg-sidebar" aria-label="Documentation">
     <div class="lg-sidebar-header">
-      <div class="site-brand"><a class="brand" href="#introduction">Liquidglass-web</a><button class="lg-sidebar-trigger"></button></div>
+      <div class="site-brand"><a class="brand" href="#/introduction">Liquidglass-web</a><button class="lg-sidebar-trigger"></button></div>
       <div class="lg-glass lg-input lg-search site-search"><input type="search" aria-label="Find a section" aria-keyshortcuts="/" placeholder="Search"><span class="lg-input-trailing"><kbd aria-hidden="true">/</kbd></span></div>
     </div>
-    <div class="lg-scroll-area site-list" data-bar="var(--site-list-bar)" data-foot="var(--site-list-foot)">
+    <div class="lg-scroll-area site-list" data-lenis-prevent data-bar="var(--site-list-bar)" data-foot="var(--site-list-foot)">
       <div class="lg-sidebar-content">
           <div class="lg-sidebar-group">
             <div class="lg-sidebar-group-label">Getting started</div>
             <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#introduction" data-value="introduction"><span>Introduction</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#installation" data-value="installation"><span>Installation</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#theming" data-value="theming"><span>Theming</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/introduction" data-value="introduction"><span>Introduction</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/installation" data-value="installation"><span>Installation</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/theming" data-value="theming"><span>Theming</span></a></li>
             </ul></div>
           </div>
           <div class="lg-sidebar-group">
             <div class="lg-sidebar-group-label">Components</div>
             <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#glass" data-value="glass"><span>Glass</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#button" data-value="button"><span>Button</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#switch" data-value="switch"><span>Switch</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#slider" data-value="slider"><span>Slider</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#segmented-control" data-value="segmented-control"><span>Segmented Control</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#tab-bar" data-value="tab-bar"><span>Tab Bar</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#menu" data-value="menu"><span>Menu</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#context-menu" data-value="context-menu"><span>Context Menu</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#sheet" data-value="sheet"><span>Sheet</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#dialog" data-value="dialog"><span>Dialog</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#modal" data-value="modal"><span>Modal</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#sidebar" data-value="sidebar"><span>Sidebar</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#toolbar" data-value="toolbar"><span>Toolbar</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#scroll-area" data-value="scroll-area"><span>Scroll Area</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#input" data-value="input"><span>Input</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#search-field" data-value="search-field"><span>Search Field</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#checkbox" data-value="checkbox"><span>Checkbox</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#combobox" data-value="combobox"><span>Combobox</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#radio-group" data-value="radio-group"><span>Radio Group</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#stepper" data-value="stepper"><span>Stepper</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#select" data-value="select"><span>Select</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#progress" data-value="progress"><span>Progress</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#spinner" data-value="spinner"><span>Spinner</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/glass" data-value="glass"><span>Glass</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/button" data-value="button"><span>Button</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/switch" data-value="switch"><span>Switch</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/slider" data-value="slider"><span>Slider</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/segmented-control" data-value="segmented-control"><span>Segmented Control</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/tab-bar" data-value="tab-bar"><span>Tab Bar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/menu" data-value="menu"><span>Menu</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/context-menu" data-value="context-menu"><span>Context Menu</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/sheet" data-value="sheet"><span>Sheet</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/dialog" data-value="dialog"><span>Dialog</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/modal" data-value="modal"><span>Modal</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/sidebar" data-value="sidebar"><span>Sidebar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/toolbar" data-value="toolbar"><span>Toolbar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/scroll-area" data-value="scroll-area"><span>Scroll Area</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/input" data-value="input"><span>Input</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/search-field" data-value="search-field"><span>Search Field</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/checkbox" data-value="checkbox"><span>Checkbox</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/combobox" data-value="combobox"><span>Combobox</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/radio-group" data-value="radio-group"><span>Radio Group</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/stepper" data-value="stepper"><span>Stepper</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/select" data-value="select"><span>Select</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/progress" data-value="progress"><span>Progress</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/spinner" data-value="spinner"><span>Spinner</span></a></li>
             </ul></div>
           </div>
         <p class="site-none" hidden>No section by that name.</p>
@@ -586,9 +599,13 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
         <button class="lg-toolbar-item" id="theme" aria-label="Toggle theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor"/></svg></button>
       </div>
     </div>
-    <main class="site-page">
-      <section class="page" id="introduction">
-        <header><h1 class="section-title">Introduction</h1><p class="lead">Liquidglass-web is Apple's Liquid Glass for the web: plain CSS and JavaScript whose glass bends, frosts and lights what's behind it, in Chrome and Safari. One stylesheet, one script, no React.</p></header>
+    <main class="site-page"></main>
+  </div>
+</div>
+<div class="sr-only" id="announce" aria-live="polite"></div>
+<template data-route="introduction" data-title="Introduction">
+<section class="page" id="introduction">
+        <header><h1 class="section-title" tabindex="-1">Introduction</h1><p class="lead">Liquidglass-web is Apple's Liquid Glass for the web: plain CSS and JavaScript whose glass bends, frosts and lights what's behind it, in Chrome and Safari. One stylesheet, one script, no React.</p></header>
 <p>Liquidglass-web is inspired by and forked from <a href="https://github.com/0kzh/glisse" target="_blank" rel="noreferrer">Glisse</a> by <a href="https://kelvinzhang.com" target="_blank" rel="noreferrer">Kelvin Zhang</a> (MIT), Apple's Liquid Glass as React components. This project ports it to plain CSS and JavaScript: one stylesheet, one script, no React.</p>
 <template class="example" data-scene="glow" data-height="300" data-without="" style="--h:300px">
 <div class="lg-tab-bar" data-value="home" aria-label="Sections">
@@ -599,8 +616,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </template>
 <div data-widget="lens" data-height="420"></div>
       </section>
+</template>
+<template data-route="installation" data-title="Installation">
 <section class="page" id="installation">
-        <header><h2 class="section-title">Installation</h2><p class="lead">Copy two files and add two tags. The glass is set up by itself, including elements you add later.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Installation</h1><p class="lead">Copy two files and add two tags. The glass is set up by itself, including elements you add later.</p></header>
 <div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
 &lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;</code></pre></div>
 <div class="code"><pre><code>&lt;img data-liquidglass-backdrop src="photo.jpg" alt=""&gt;
@@ -613,8 +632,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <p>Glass follows the system's appearance. To set it yourself, put <code>data-theme="light"</code> or <code>data-theme="dark"</code> on any ancestor.</p>
 <div class="code"><pre><code>&lt;html data-theme="dark"&gt;</code></pre></div>
       </section>
+</template>
+<template data-route="theming" data-title="Theming">
 <section class="page" id="theming">
-        <header><h2 class="section-title">Theming</h2><p class="lead">Every colour and every property of the glass is a CSS custom property. Set them on any ancestor.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Theming</h1><p class="lead">Every colour and every property of the glass is a CSS custom property. Set them on any ancestor.</p></header>
 <div class="code"><pre><code>.toolbar {
   --lg-fill: #ff2d55;
   --lg-glass: rgb(255 255 255 / 0.2);
@@ -657,8 +678,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </template>
 <p>In Chrome, bending is most of what glass costs. A page with a lot of large glass runs smoother without it.</p>
       </section>
+</template>
+<template data-route="glass" data-title="Glass">
 <section class="page" id="glass">
-        <header><h2 class="section-title">Glass</h2><p class="lead">The material itself. Every other component is built on it.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Glass</h1><p class="lead">The material itself. Every other component is built on it.</p></header>
 <p>Regular frosts what's behind it. Clear lets it through, for over pictures and video. With no variant, it's the glass the controls are made of. Press one, and drag.</p>
 <template class="example" data-scene="prism" data-height="260" data-without="" style="--h:260px">
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
@@ -700,8 +723,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </template>
 <p>Without it, the glass still frosts there but doesn't bend. Images from another site need CORS headers and <code>crossorigin="anonymous"</code>.</p>
       </section>
+</template>
+<template data-route="button" data-title="Button">
 <section class="page" id="button">
-        <header><h2 class="section-title">Button</h2><p class="lead">A button of glass, or filled with the accent colour for the primary action.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Button</h1><p class="lead">A button of glass, or filled with the accent colour for the primary action.</p></header>
 <template class="example" data-scene="ribbons" data-height="260" data-without="" style="--h:260px">
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
   <button class="lg-glass lg-button">Cancel</button>
@@ -728,8 +753,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <h4>Not yet supported</h4><ul><li><code>icon</code> as a prop (use an <code>&lt;svg&gt;</code> child)</li><li>width animation when the label changes</li></ul>
 
       </section>
+</template>
+<template data-route="switch" data-title="Switch">
 <section class="page" id="switch">
-        <header><h2 class="section-title">Switch</h2><p class="lead">A toggle whose thumb lifts into a lens of clear glass while it's held.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Switch</h1><p class="lead">A toggle whose thumb lifts into a lens of clear glass while it's held.</p></header>
 <template class="example" data-scene="prism" data-height="260" data-without="" style="--h:260px">
 <div>
   <button class="lg-switch" role="switch" aria-checked="true" aria-label="Wi-Fi"></button>
@@ -748,8 +775,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>aria-checked</code><p>Whether it's on. Set it from script to move the switch.</p></td><td><code>"true" | "false"</code></td><td><code>"false"</code></td></tr><tr><td><code>lg:change</code><p>Bubbles from the element when it's toggled or dragged over; <code>event.detail</code> is the new value.</p></td><td><code>CustomEvent</code></td><td>—</td></tr><tr><td><code>disabled</code><p>Takes no presses.</p></td><td><code>boolean attribute</code></td><td><code>off</code></td></tr></tbody></table></div>
 
       </section>
+</template>
+<template data-route="slider" data-title="Slider">
 <section class="page" id="slider">
-        <header><h2 class="section-title">Slider</h2><p class="lead">A value on a track. Held, the thumb becomes a lens that magnifies the track beneath it.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Slider</h1><p class="lead">A value on a track. Held, the thumb becomes a lens that magnifies the track beneath it.</p></header>
 <template class="example" data-scene="glow" data-height="260" data-without="" style="--h:260px">
 <div>
   <div class="lg-slider" style="width:260px"><input type="range" min="0" max="100" value="40" aria-label="Volume"></div>
@@ -764,8 +793,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>min / max / step / value</code><p>The range and the value, on the <code>&lt;input type="range"&gt;</code> inside.</p></td><td><code>native attributes of the input</code></td><td><code>0 / 100 / 1 / min</code></td></tr><tr><td><code>input, change</code><p>Fired by the input as the value changes. Set <code>input.value</code> from script, then dispatch <code>input</code>.</p></td><td><code>native events</code></td><td>—</td></tr><tr><td><code>disabled</code><p>On the input.</p></td><td><code>boolean attribute</code></td><td><code>off</code></td></tr></tbody></table></div>
 
       </section>
+</template>
+<template data-route="segmented-control" data-title="Segmented Control">
 <section class="page" id="segmented-control">
-        <header><h2 class="section-title">Segmented Control</h2><p class="lead">A choice between a few options, under a thumb that lifts into a lens over the labels.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Segmented Control</h1><p class="lead">A choice between a few options, under a thumb that lifts into a lens over the labels.</p></header>
 <template class="example" data-scene="plain" data-height="260" data-without="" style="--h:260px">
 <div>
   <div class="lg-segmented" data-value="week" aria-label="Range">
@@ -788,8 +819,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <h4>Not yet supported</h4><ul><li>changing the segments after setup (rebuild the element: <code>Liquidglass.destroy</code>, then <code>Liquidglass.enhance</code>)</li></ul>
 
       </section>
+</template>
+<template data-route="tab-bar" data-title="Tab Bar">
 <section class="page" id="tab-bar">
-        <header><h2 class="section-title">Tab Bar</h2><p class="lead">A row of tabs on glass whose selection lifts into a lens while held.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Tab Bar</h1><p class="lead">A row of tabs on glass whose selection lifts into a lens while held.</p></header>
 <template class="example" data-scene="glow" data-height="260" data-without="" style="--h:260px">
 <div class="lg-tab-bar" data-value="home" aria-label="Sections">
   <button data-value="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
@@ -814,8 +847,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <h4>Not yet supported</h4><ul><li>changing the tabs after setup (rebuild the element: <code>Liquidglass.destroy</code>, then <code>Liquidglass.enhance</code>)</li></ul>
 
       </section>
+</template>
+<template data-route="menu" data-title="Menu">
 <section class="page" id="menu">
-        <header><h2 class="section-title">Menu</h2><p class="lead">A button that opens a menu of actions, growing out of the button as it does on iOS.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Menu</h1><p class="lead">A button that opens a menu of actions, growing out of the button as it does on iOS.</p></header>
 <template class="example" data-scene="prism" data-height="360" data-without="" style="--h:360px">
 <div>
   <div class="lg-menu" aria-label="More">
@@ -864,8 +899,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <h4>Not yet supported</h4><ul><li>drawing the first opening ahead of time (the very first open may hitch)</li><li>an <code>items</code> array and <code>onSelect</code> callbacks (write the rows as a <code>&lt;template&gt;</code>, listen for <code>lg:select</code>)</li><li>changing the <code>&lt;template&gt;</code> while open (it's read as the menu opens)</li></ul>
 
       </section>
+</template>
+<template data-route="context-menu" data-title="Context Menu">
 <section class="page" id="context-menu">
-        <header><h2 class="section-title">Context Menu</h2><p class="lead">A menu of glass that opens where an area is right-clicked.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Context Menu</h1><p class="lead">A menu of glass that opens where an area is right-clicked.</p></header>
 <template class="example" data-scene="glow" data-height="360" data-without="" style="--h:360px">
 <div>
   <div class="lg-context-menu context-area" aria-label="Photo">
@@ -900,8 +937,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <h4>Not yet supported</h4><ul><li>drawing the first opening ahead of time (the very first open may hitch)</li><li>an <code>items</code> array and <code>onSelect</code>/<code>onOpenChange</code> callbacks (a <code>&lt;template&gt;</code> and the <code>lg:select</code> / <code>lg:open-change</code> events)</li></ul>
 
       </section>
+</template>
+<template data-route="sheet" data-title="Sheet">
 <section class="page" id="sheet">
-        <header><h2 class="section-title">Sheet</h2><p class="lead">A sheet of glass that slides up from the bottom edge. Drag it between heights, or down to close it.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Sheet</h1><p class="lead">A sheet of glass that slides up from the bottom edge. Drag it between heights, or down to close it.</p></header>
 <template class="example" data-scene="plain" data-height="220" data-without="" style="--h:220px">
 <div>
   <button class="lg-glass lg-button">Open sheet</button>
@@ -1019,8 +1058,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <h4>Not yet supported</h4><ul><li>changing <code>data-handle</code>, or how many snap points there are, while it's open (read as it opens)</li><li>a bar of your own (use <code>data-title</code>, <code>data-close-button</code> and <code>.lg-sheet-action</code>)</li></ul>
 
       </section>
+</template>
+<template data-route="dialog" data-title="Dialog">
 <section class="page" id="dialog">
-        <header><h2 class="section-title">Dialog</h2><p class="lead">A card of glass that asks or says one thing, and holds the page until it's answered.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Dialog</h1><p class="lead">A card of glass that asks or says one thing, and holds the page until it's answered.</p></header>
 <template class="example" data-scene="plain" data-height="220" data-without="" style="--h:220px">
 <div>
   <button class="lg-glass lg-button" data-destructive>Delete…</button>
@@ -1055,8 +1096,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>showModal() / close()</code><p>Open and close it, with the animation. <code>close(value)</code> sets <code>returnValue</code>.</p></td><td><code>methods</code></td><td>—</td></tr><tr><td><code>[data-close]</code><p>Closes the dialog when pressed; its <code>value</code> becomes <code>returnValue</code>.</p></td><td><code>attribute on a button inside</code></td><td>—</td></tr><tr><td><code>data-dismissible</code><p>An alert that needs an answer: Escape and a press outside don't close it.</p></td><td><code>"false"</code></td><td><code>true</code></td></tr><tr><td><code>close</code><p>Fired once it has closed.</p></td><td><code>native event</code></td><td>—</td></tr><tr><td><code>lg:open-change</code><p>Bubbles from the dialog as it opens and closes, whichever way (<code>showModal()</code>, <code>close()</code>, Escape, a press outside, a button); <code>event.detail</code> is a boolean.</p></td><td><code>CustomEvent</code></td><td>—</td></tr><tr><td><code>what it holds</code><p>Closed, it holds nothing in the page: what's written inside waits, and comes into the card as the dialog opens (and is set up then). Its first opening is drawn ahead while the page is idle, so it doesn't hitch.</p></td><td><code>markup</code></td><td>—</td></tr></tbody></table></div>
 
       </section>
+</template>
+<template data-route="modal" data-title="Modal">
 <section class="page" id="modal">
-        <header><h2 class="section-title">Modal</h2><p class="lead">A panel of glass in the middle of the window: a title bar, a footer, and content that scrolls between them.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Modal</h1><p class="lead">A panel of glass in the middle of the window: a title bar, a footer, and content that scrolls between them.</p></header>
 <template class="example" data-scene="plain" data-height="220" data-without="" style="--h:220px">
 <div>
   <button class="lg-glass lg-button">New project…</button>
@@ -1171,8 +1214,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <h4>Not yet supported</h4><ul><li>"open" set from script after setup (call <code>showModal()</code>)</li><li>changing <code>data-title</code>, <code>data-close-button</code> or the parts while it's open (they're read as it opens)</li></ul>
 
       </section>
+</template>
+<template data-route="sidebar" data-title="Sidebar">
 <section class="page" id="sidebar">
-        <header><h2 class="section-title">Sidebar</h2><p class="lead">A collapsible column of glass beside a window's content, put together from parts.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Sidebar</h1><p class="lead">A collapsible column of glass beside a window's content, put together from parts.</p></header>
 <template class="example" data-scene="prism" data-height="600" data-without="" data-bleed style="--h:600px">
 <div class="lg-sidebar-wrapper" data-breakpoint="480" data-shortcut="false">
   <div class="lg-sidebar" aria-label="Music" data-value="home">
@@ -1543,8 +1588,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <h4>Not yet supported</h4><ul><li>the overlay stays in place under the wrapper (the React one does too) rather than moving to <code>&lt;body&gt;</code>; it sizes by the wrapper's own width, not <code>matchMedia</code></li><li><code>data-collapsible</code>, <code>data-side</code> and <code>data-breakpoint</code> changed after setup (read as it's set up; <code>data-breakpoint</code> is read on every resize)</li><li>a row's <code>tooltip</code> as markup (<code>data-tooltip</code> is text)</li><li>a <code>render</code> prop (write the <code>&lt;a&gt;</code> or <code>&lt;button&gt;</code> with the class)</li><li>a row's click listener cancelling its selection with <code>preventDefault()</code> (ours runs first)</li><li>a collapsible label written as a <code>&lt;div&gt;</code> is replaced by a <code>&lt;button&gt;</code> that setup makes (it isn't put back)</li></ul>
 
       </section>
+</template>
+<template data-route="toolbar" data-title="Toolbar">
 <section class="page" id="toolbar">
-        <header><h2 class="section-title">Toolbar</h2><p class="lead">The bar across the top of a window, its buttons gathered into groups of glass.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Toolbar</h1><p class="lead">The bar across the top of a window, its buttons gathered into groups of glass.</p></header>
 <template class="example" data-scene="plain" data-height="200" data-without="" style="--h:200px">
 <div class="lg-toolbar" aria-label="Library" style="width:min(100%, 560px)">
   <div class="lg-glass lg-toolbar-group">
@@ -1673,8 +1720,10 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <h4>Not yet supported</h4><ul><li>an <code>items</code> array (write the groups as markup)</li></ul>
 
       </section>
+</template>
+<template data-route="scroll-area" data-title="Scroll Area">
 <section class="page" id="scroll-area">
-        <header><h2 class="section-title">Scroll Area</h2><p class="lead">A view that scrolls under a bar: what passes behind the bar blurs and fades.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Scroll Area</h1><p class="lead">A view that scrolls under a bar: what passes behind the bar blurs and fades.</p></header>
 <template class="example" data-scene="plain" data-height="400" data-without="" style="--h:400px">
 <div style="position:relative;display:flex;flex-direction:column;width:420px;max-width:100%;height:320px;border-radius:14px;overflow:hidden;background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 12px 40px rgb(0 0 0 / 0.12);font-size:14px;text-align:start">
   <div class="lg-toolbar" aria-label="Notes" style="position:absolute;inset:0 0 auto;z-index:1;padding:12px 12px 8px">
@@ -1725,14 +1774,16 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <p>The element you write is the frame: size it with a <code>height</code>, or let it flex inside a column as above. Its content is moved into a child, <code>.lg-scroll-view</code>, which is what scrolls. Read <code>scrollTop</code> from it, listen for <code>scroll</code> on it, and add content to it later.</p><div class="code"><pre><code>const view = document.querySelector(".lg-scroll-area &gt; .lg-scroll-view");
 view.scrollTo({ top: 0 });</code></pre></div>
 <h3>In a sidebar</h3>
-<p>In a Sidebar, wrap <code>.lg-sidebar-content</code> in the area and give <code>data-bar</code> the header's depth (102 in the Sidebar's examples; <code>data-foot</code> likewise for a footer), as in the <a href="#sidebar">Sidebar's</a> examples.</p>
+<p>In a Sidebar, wrap <code>.lg-sidebar-content</code> in the area and give <code>data-bar</code> the header's depth (102 in the Sidebar's examples; <code>data-foot</code> likewise for a footer), as in the <a href="#/sidebar">Sidebar's</a> examples.</p>
 <h3>Attributes</h3>
 <div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>data-bar</code><p>How deep the bar that lies over its top is: a number is px, anything else a CSS length (<code>calc(44px + 1rem)</code>). What it holds starts under the bar and softens as it scrolls up behind it. Written bare, it takes the stylesheet's 24px. With no <code>data-bar</code>, it softens at its top edge alone.</p></td><td><code>number | CSS length</code></td><td>—</td></tr><tr><td><code>data-foot</code><p>How deep what lies over its bottom is, such as a sidebar's footer. What it holds ends above it, and softens as it scrolls down behind it.</p></td><td><code>number | CSS length</code></td><td>—</td></tr><tr><td><code>.lg-scroll-view</code><p>What scrolls. The element you write is the frame that you size (give it a <code>height</code>, or let it flex); its content is moved into this child. Read <code>scrollTop</code> and listen for <code>scroll</code> on it, and add content to it, not to the frame. React forwards the ref and the props to it; here nothing is forwarded.</p></td><td><code>element made by the setup</code></td><td>—</td></tr></tbody></table></div>
 <h4>Not yet supported</h4><ul><li>forwarding <code>aria-label</code>, <code>tabindex</code> and the like to the view (the React component passes its props to it)</li></ul>
 
       </section>
+</template>
+<template data-route="input" data-title="Input">
 <section class="page" id="input">
-        <header><h2 class="section-title">Input</h2><p class="lead">A text field on glass.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Input</h1><p class="lead">A text field on glass.</p></header>
 <template class="example" data-scene="prism" data-height="260" data-without="" style="--h:260px">
 <div>
   <div class="lg-glass lg-input" style="width:240px"><input aria-label="Name" placeholder="Name"></div>
@@ -1755,8 +1806,10 @@ view.scrollTo({ top: 0 });</code></pre></div>
 <div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>&lt;input&gt;</code><p>Everything on the inner input works as usual: value, placeholder, type, disabled, events.</p></td><td><code>native element</code></td><td>—</td></tr><tr><td><code>.lg-input-icon / .lg-input-trailing</code><p>A span before or after the input, for an icon, a unit or a key.</p></td><td><code>elements</code></td><td>—</td></tr><tr><td><code>data-clearable</code><p>Adds the button that empties it, once it has text. <code>lg-search</code> has it on.</p></td><td><code>boolean attribute</code></td><td><code>off</code></td></tr><tr><td><code>data-size</code><p>Its height: 28, 32 or 40 px. With none, its own, or the size of the Modal it's in.</p></td><td><code>"sm" | "md" | "lg"</code></td><td>—</td></tr></tbody></table></div>
 
       </section>
+</template>
+<template data-route="search-field" data-title="Search Field">
 <section class="page" id="search-field">
-        <header><h2 class="section-title">Search Field</h2><p class="lead">An input for searching: a magnifier, a placeholder and a clear button.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Search Field</h1><p class="lead">An input for searching: a magnifier, a placeholder and a clear button.</p></header>
 <template class="example" data-scene="prism" data-height="260" data-without="" style="--h:260px">
 <div>
   <div class="lg-glass lg-input lg-search" style="width:260px"><input aria-label="Search"></div>
@@ -1787,8 +1840,10 @@ view.scrollTo({ top: 0 });</code></pre></div>
 <div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>class lg-search</code><p>Adds the magnifier, a “Search” placeholder, <code>type="search"</code> and the clear button.</p></td><td><code>class on `.lg-input`</code></td><td>—</td></tr><tr><td><code>.lg-input-trailing</code><p>After the text, such as a <code>&lt;kbd&gt;</code> for a shortcut.</p></td><td><code>element</code></td><td>—</td></tr><tr><td><code>data-size</code><p>Its height: 28, 32 or 40 px. With none, its own, or the size of the Modal it's in.</p></td><td><code>"sm" | "md" | "lg"</code></td><td>—</td></tr></tbody></table></div>
 
       </section>
+</template>
+<template data-route="checkbox" data-title="Checkbox">
 <section class="page" id="checkbox">
-        <header><h2 class="section-title">Checkbox</h2><p class="lead">A checkbox, as on macOS. It's the browser's own input.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Checkbox</h1><p class="lead">A checkbox, as on macOS. It's the browser's own input.</p></header>
 <template class="example" data-scene="plain" data-height="260" data-without="" style="--h:260px">
 <div style="display:grid;gap:12px">
   <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="lg-checkbox" checked> Show hidden files</label>
@@ -1805,8 +1860,10 @@ view.scrollTo({ top: 0 });</code></pre></div>
 <div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>checked / disabled</code><p>It's the browser's own checkbox, so it labels and submits as one.</p></td><td><code>native attributes</code></td><td>—</td></tr><tr><td><code>indeterminate</code><p>Neither on nor off: some of what it stands for is on.</p></td><td><code>boolean attribute</code></td><td><code>off</code></td></tr></tbody></table></div>
 
       </section>
+</template>
+<template data-route="combobox" data-title="Combobox">
 <section class="page" id="combobox">
-        <header><h2 class="section-title">Combobox</h2><p class="lead">A field of glass that lists what matches as you type.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Combobox</h1><p class="lead">A field of glass that lists what matches as you type.</p></header>
 <template class="example" data-scene="prism" data-height="380" data-without="" style="--h:380px">
 <div>
   <div class="lg-combobox" data-value="Lisbon" style="max-width:260px">
@@ -1885,8 +1942,10 @@ view.scrollTo({ top: 0 });</code></pre></div>
 <h4>Not yet supported</h4><ul><li>drawing the first opening ahead of time (the very first open may hitch)</li><li>a custom <code>filter</code> (an option is listed when its label holds what's typed, in either case)</li><li><code>inputValue</code> / <code>onInputValueChange</code> and <code>icon</code> (listen for the field's own <code>input</code> event; the field's text isn't re-read when only the <code>&lt;template&gt;</code> changes)</li></ul>
 
       </section>
+</template>
+<template data-route="radio-group" data-title="Radio Group">
 <section class="page" id="radio-group">
-        <header><h2 class="section-title">Radio Group</h2><p class="lead">A choice of one from a few, as macOS radio buttons. They're the browser's own inputs.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Radio Group</h1><p class="lead">A choice of one from a few, as macOS radio buttons. They're the browser's own inputs.</p></header>
 <template class="example" data-scene="plain" data-height="260" data-without="" style="--h:260px">
 <div class="lg-radio-group" role="radiogroup" aria-label="Appearance" data-orientation="vertical">
   <label class="lg-radio"><input type="radio" name="appearance" value="light"><span>Light</span></label>
@@ -1905,8 +1964,10 @@ view.scrollTo({ top: 0 });</code></pre></div>
 <div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>&lt;input type="radio"&gt; in .lg-radio</code><p>The browser's own radios: arrows move the choice and a form submits it.</p></td><td><code>native elements</code></td><td>—</td></tr><tr><td><code>data-orientation</code><p>Whether the items run down the page or across it.</p></td><td><code>"vertical" | "horizontal"</code></td><td><code>"vertical"</code></td></tr></tbody></table></div>
 
       </section>
+</template>
+<template data-route="stepper" data-title="Stepper">
 <section class="page" id="stepper">
-        <header><h2 class="section-title">Stepper</h2><p class="lead">Two buttons on one piece of glass that step a number down or up.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Stepper</h1><p class="lead">Two buttons on one piece of glass that step a number down or up.</p></header>
 <template class="example" data-scene="prism" data-height="260" data-without="" style="--h:260px">
 <div style="display:flex;align-items:center;gap:12px">
   <span>Copies: <span id="copies">3</span></span>
@@ -1930,8 +1991,10 @@ view.scrollTo({ top: 0 });</code></pre></div>
 <div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>data-value</code><p>Its number. Set it from script to change it.</p></td><td><code>number</code></td><td><code>0</code></td></tr><tr><td><code>data-min / data-max</code><p>The least it goes down to and the most it goes up to. At either, its button is marked <code>aria-disabled</code>, not turned off.</p></td><td><code>number</code></td><td><code>none</code></td></tr><tr><td><code>data-step</code><p>How much a press adds or takes away. Held, a button repeats after a pause, ten times a second.</p></td><td><code>number</code></td><td><code>1</code></td></tr><tr><td><code>data-name</code><p>The name its value is submitted under in a form, by a hidden input it adds. A form's reset puts it back.</p></td><td><code>string</code></td><td>—</td></tr><tr><td><code>data-disabled</code><p>Turns both buttons off.</p></td><td><code>boolean attribute</code></td><td><code>off</code></td></tr><tr><td><code>lg:change</code><p>Bubbles from the element when a button steps the number; <code>event.detail</code> is a number; <code>event.detail</code> is the new value.</p></td><td><code>CustomEvent</code></td><td>—</td></tr><tr><td><code>data-size</code><p>Its height: 28, 32 or 40 px. With none, its own, or the size of the Modal it's in.</p></td><td><code>"sm" | "md" | "lg"</code></td><td>—</td></tr></tbody></table></div>
 
       </section>
+</template>
+<template data-route="select" data-title="Select">
 <section class="page" id="select">
-        <header><h2 class="section-title">Select</h2><p class="lead">A button of glass that shows one choice and pops up the rest. The list is the browser's own.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Select</h1><p class="lead">A button of glass that shows one choice and pops up the rest. The list is the browser's own.</p></header>
 <template class="example" data-scene="prism" data-height="260" data-without="" style="--h:260px">
 <div>
   <span class="lg-glass lg-select">
@@ -1957,8 +2020,10 @@ view.scrollTo({ top: 0 });</code></pre></div>
 <div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>&lt;select&gt;</code><p>Everything on the inner select works as usual: <code>name</code>, <code>value</code>, <code>disabled</code>, <code>&lt;option disabled&gt;</code>, a form's submit.</p></td><td><code>native element</code></td><td>—</td></tr><tr><td><code>selected</code><p>The choice it starts with, and the one a form's reset puts back.</p></td><td><code>attribute on an `&lt;option&gt;`</code></td><td><code>first</code></td></tr><tr><td><code>lg:change</code><p>Bubbles from the element when another choice is made, or a form's reset puts it back; <code>event.detail</code> is the new value.</p></td><td><code>CustomEvent</code></td><td>—</td></tr><tr><td><code>data-size</code><p>Its height: 28, 32 or 40 px. With none, its own, or the size of the Modal it's in.</p></td><td><code>"sm" | "md" | "lg"</code></td><td>—</td></tr></tbody></table></div>
 
       </section>
+</template>
+<template data-route="progress" data-title="Progress">
 <section class="page" id="progress">
-        <header><h2 class="section-title">Progress</h2><p class="lead">A bar that fills as something gets done, as a macOS progress bar.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Progress</h1><p class="lead">A bar that fills as something gets done, as a macOS progress bar.</p></header>
 <template class="example" data-scene="plain" data-height="260" data-without="" style="--h:260px">
 <div style="display:grid;gap:20px;width:280px">
   <div class="lg-progress" aria-label="Uploading" aria-valuenow="0.4"></div>
@@ -1974,8 +2039,10 @@ view.scrollTo({ top: 0 });</code></pre></div>
 <div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>aria-valuenow</code><p>How far along it is, from 0 to <code>aria-valuemax</code>. Left out, it isn't known, and the bar keeps moving.</p></td><td><code>number</code></td><td>—</td></tr><tr><td><code>aria-valuemax</code><p><code>aria-valuenow="0.4"</code> is 40%; for a percentage set <code>aria-valuemax="100"</code>.</p></td><td><code>number</code></td><td><code>1</code></td></tr></tbody></table></div>
 
       </section>
+</template>
+<template data-route="spinner" data-title="Spinner">
 <section class="page" id="spinner">
-        <header><h2 class="section-title">Spinner</h2><p class="lead">Spokes that light in turn while something of unknown length goes on, as a macOS spinning progress indicator.</p></header>
+        <header><h1 class="section-title" tabindex="-1">Spinner</h1><p class="lead">Spokes that light in turn while something of unknown length goes on, as a macOS spinning progress indicator.</p></header>
 <template class="example" data-scene="plain" data-height="260" data-without="" style="--h:260px">
 <div style="display:flex;align-items:center;gap:28px">
   <span class="lg-spinner" data-size="sm"></span>
@@ -2006,8 +2073,6 @@ view.scrollTo({ top: 0 });</code></pre></div>
 <div class="props"><table><thead><tr><th>Attribute</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>data-size</code><p>How wide it is: 16, 20 or 32 px.</p></td><td><code>"sm" | "md" | "lg"</code></td><td><code>"md"</code></td></tr><tr><td><code>aria-label</code><p>What it's waiting on, for a screen reader.</p></td><td><code>string</code></td><td><code>"Loading"</code></td></tr></tbody></table></div>
 
       </section>
-    </main>
-  </div>
-</div>
+</template>
 </body>
 </html>

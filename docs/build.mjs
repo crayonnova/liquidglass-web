@@ -1,4 +1,4 @@
-// Generates the docs: one page, docs/index.html, a section per topic. Run: node docs/build.mjs  (outputs are committed; nothing here ships to users)
+// Generates the docs: one page, docs/index.html, holding a <template> per section; docs/site.js routes between them (#/<section>). Run: node docs/build.mjs  (outputs are committed; nothing here ships to users)
 import fs from "node:fs";
 import { EXAMPLES } from "./examples.mjs";
 
@@ -8,6 +8,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const code = (s) => `<div class="code"><pre><code>${esc(s.trim())}</code></pre></div>`;
 const A = (name, type, def, text) => ({ name, type, default: def, description: text });
 const CDN = "https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist";
+const LENIS = "https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist"; // pinned: smooth wheel scrolling; site.js starts it
 const TAGS = `<link rel="stylesheet" href="${CDN}/liquidglass.min.css">\n<script type="module" src="${CDN}/liquidglass.min.js"></script>`;
 
 // What each ported page's usage and attributes are, in the vanilla API.
@@ -284,7 +285,7 @@ const NOTES = {
 <h2>Which element scrolls</h2>
 <p>The element you write is the frame: size it with a <code>height</code>, or let it flex inside a column as above. Its content is moved into a child, <code>.lg-scroll-view</code>, which is what scrolls. Read <code>scrollTop</code> from it, listen for <code>scroll</code> on it, and add content to it later.</p>${code(`const view = document.querySelector(".lg-scroll-area > .lg-scroll-view");\nview.scrollTo({ top: 0 });`)}
 <h2>In a sidebar</h2>
-<p>In a Sidebar, wrap <code>.lg-sidebar-content</code> in the area and give <code>data-bar</code> the header's depth (102 in the Sidebar's examples; <code>data-foot</code> likewise for a footer), as in the <a href="#sidebar">Sidebar's</a> examples.</p>`,
+<p>In a Sidebar, wrap <code>.lg-sidebar-content</code> in the area and give <code>data-bar</code> the header's depth (102 in the Sidebar's examples; <code>data-foot</code> likewise for a footer), as in the <a href="#/sidebar">Sidebar's</a> examples.</p>`,
 };
 NOTES.sidebar = `<h2>Parts</h2>
 <div class="props"><table><thead><tr><th>Class</th><th>What it is</th></tr></thead><tbody>
@@ -363,19 +364,19 @@ function nav() {
             <div class="lg-sidebar-group-label">${section}</div>
             <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">${PAGES.filter((p) => p.section === section)
               .map((p) => `
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#${p.id}" data-value="${p.id}"><span>${esc(p.title)}</span></a></li>`)
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/${p.id}" data-value="${p.id}"><span>${esc(p.title)}</span></a></li>`)
               .join("")}
             </ul></div>
           </div>`,
     )
     .join("");
   return `<div class="lg-sidebar-wrapper site" data-breakpoint="860" data-shortcut="/">
-  <div class="lg-sidebar" aria-label="Documentation" data-value="introduction">
+  <div class="lg-sidebar" aria-label="Documentation">
     <div class="lg-sidebar-header">
-      <div class="site-brand"><a class="brand" href="#introduction">Liquidglass-web</a><button class="lg-sidebar-trigger"></button></div>
+      <div class="site-brand"><a class="brand" href="#/introduction">Liquidglass-web</a><button class="lg-sidebar-trigger"></button></div>
       <div class="lg-glass lg-input lg-search site-search"><input type="search" aria-label="Find a section" aria-keyshortcuts="/" placeholder="Search"><span class="lg-input-trailing"><kbd aria-hidden="true">/</kbd></span></div>
     </div>
-    <div class="lg-scroll-area site-list" data-bar="var(--site-list-bar)" data-foot="var(--site-list-foot)">
+    <div class="lg-scroll-area site-list" data-lenis-prevent data-bar="var(--site-list-bar)" data-foot="var(--site-list-foot)">
       <div class="lg-sidebar-content">${groups}
         <p class="site-none" hidden>No section by that name.</p>
       </div>
@@ -391,25 +392,24 @@ function nav() {
         <button class="lg-toolbar-item" id="theme" aria-label="Toggle theme">${svg('<circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor"/>')}</button>
       </div>
     </div>
-    <main class="site-page">
-      @@PAGE@@
-    </main>
+    <main class="site-page"></main>
   </div>
 </div>`;
 }
 
-// One section of the page. The first is the page's h1; the rest are h2, so headings inside them move down one level.
+// One section, as a <template>: site.js clones it into <main> when its route (#/<id>) is opened, so nothing renders until then.
+// Each section is a page of its own, so its title is the h1 and the headings inside it move down one level.
 const sections = [];
 function section({ id, title, lead, body }) {
-  const first = !sections.length;
   // the page's own headings only: an example's markup (in a <template>) is shown as written
   const demote = (html) => html.replace(/<(\/?)h3\b/g, "<$1h4").replace(/<(\/?)h2\b/g, "<$1h3");
-  if (!first) body = body.split(/(<template[\s\S]*?<\/template>)/).map((part, i) => (i % 2 ? part : demote(part))).join("");
-  const h = first ? "h1" : "h2";
-  sections.push(`<section class="page" id="${id}">
-        <header><${h} class="section-title">${esc(title)}</${h}><p class="lead">${lead}</p></header>
+  body = body.split(/(<template[\s\S]*?<\/template>)/).map((part, i) => (i % 2 ? part : demote(part))).join("");
+  sections.push(`<template data-route="${id}" data-title="${esc(title)}">
+<section class="page" id="${id}">
+        <header><h1 class="section-title" tabindex="-1">${esc(title)}</h1><p class="lead">${lead}</p></header>
 ${body}
-      </section>`);
+      </section>
+</template>`);
 }
 
 function shell() {
@@ -429,11 +429,15 @@ ${fs.readFileSync(new URL("../dist/liquidglass.min.css", import.meta.url), "utf8
 ${fs.readFileSync(new URL("./site.css", import.meta.url), "utf8").trim()}
 </style>
 <link rel="preload" as="image" href="backdrops/glow.webp" fetchpriority="high"><!-- the first preview's backdrop: site.js sets it late, so the browser would find it late -->
+<link rel="stylesheet" href="${LENIS}/lenis.css">
+<script src="${LENIS}/lenis.min.js" defer></script>
 <script src="site.js" defer></script>
 <script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"></script>
 </head>
 <body>
-${nav().replace("@@PAGE@@", () => page)}
+${nav()}
+<div class="sr-only" id="announce" aria-live="polite"></div>
+${page}
 </body>
 </html>
 `;

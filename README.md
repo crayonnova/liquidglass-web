@@ -11,7 +11,7 @@ Liquidglass-web is inspired by and forked from [Glisse](https://github.com/0kzh/
 ```
 `liquidglass.min.js` sets up every `.lg-*` element on load and any added later (a MutationObserver). Classic script: `https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.iife.min.js` exposes `window.Liquidglass`.
 
-`@0` follows the latest 0.x release. To pin an exact version, use a tag, e.g. `@v0.2.0`. Releases are cut by pushing a `v*` tag; the workflow attaches the ten `dist/` files to a GitHub Release and purges the jsDelivr cache.
+`@0` follows the latest 0.x release. To pin an exact version, use a tag, e.g. `@v0.3.0`. Releases are cut by pushing a `v*` tag; the workflow attaches the ten `dist/` files to a GitHub Release and purges the jsDelivr cache.
 
 Use the `.min` files on a site. `dist/` in the repo also has the readable `liquidglass.js`, `liquidglass.iife.js`, `liquidglass.core.js`, `liquidglass.core.iife.js` and `liquidglass.css`: the same code with whitespace and names kept, for debugging.
 
@@ -99,5 +99,5 @@ Different by design, not a gap: arrays of items (Toolbar, Menu, Context Menu) ar
 `.github/workflows/pages.yml` runs on every push and pull request, inside `nix develop`: `tsc -p .`, `bun run build`, `node docs/build.mjs` (fails on a warning), then the smoke suite in `tools/smoke` against both full classic bundles (readable and minified) and both core ones. A push to `main` also assembles `_site/` and deploys it to GitHub Pages.
 
 ## Docs site
-`docs/` is a static replica of the Glisse docs using only `dist/`: open `docs/index.html` over http (e.g. `npx http-server -c-1 .` then `/docs/index.html`).
+`docs/` is a static replica of the Glisse docs using only `dist/`: open `docs/index.html` over http (e.g. `npx http-server -c-1 .` then `/docs/index.html`). It is one page with a hash router: each section is `#/<section>` (e.g. `#/button`), and a heading inside it is `#/<section>/<heading id>`; the old `#id` links still open their section.
 Edit `docs/examples.mjs` (demo markup) and `docs/build.mjs` (pages), then `node docs/build.mjs`. The page's own sidebar, toolbar and nav list are the ported Sidebar, Toolbar and Scroll Area (static markup from `build.mjs`; `site.js` adds the filter, theme and title reveal). Backdrops in `docs/backdrops/` are third-party wallpapers used for demonstration only; not covered by this repo's licence.

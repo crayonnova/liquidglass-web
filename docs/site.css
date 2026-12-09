@@ -507,6 +507,17 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
   text-shadow: 0 1px 8px rgb(0 0 0 / 0.35);
 }
 
-/* One page holds every section: the browser lays out and paints only those near the screen.
+/* The page holds one section at a time (site.js clones it in): the browser lays out and paints only those near the screen.
    `auto` keeps a section's last real height once it has been seen, so the scrollbar settles as you read. */
 .site-page > .page { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
+
+/* Prev and Next at the foot of a section */
+.page-pager { display: flex; justify-content: space-between; gap: 16px; max-width: 824px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); }
+.page-pager a { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+.page-pager a:hover { background: var(--subtle); }
+.page-pager a.next { margin-inline-start: auto; text-align: end; }
+.page-pager a span { color: var(--muted); font-size: 13px; font-weight: 500; }
+/* The heading a route moves focus to is not outlined: it is the page, not a control */
+.section-title:focus { outline: none; }
+/* Only for screen readers: the route change is announced here */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
