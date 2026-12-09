@@ -482,8 +482,33 @@ export const refractsBackdrop = (): boolean => /Chrom(?:e|ium)\//.test(navigator
 
 const MARK = "data-liquidglass-backdrop";
 
-// What's seen of each content, measured once for all the glass asked in a frame.
-let boxes: Map<HTMLElement, DOMRect> | null = null;
+// What the glass asked in one frame reads: layout, styles and marked content, which nothing writes until
+// the frame's reads are done, so each element is measured once for all of them. Set only while `ask` reads.
+interface Reads {
+  rects: Map<Element, DOMRect>;
+  styles: Map<Element, CSSStyleDeclaration>;
+  offsets: Map<Element, readonly [number, number]>;
+  marks: Map<Element, HTMLElement[]>;
+  // What's seen of each content.
+  boxes: Map<HTMLElement, DOMRect>;
+}
+let reads: Reads | null = null;
+
+// Reads `key` from the frame's cache, or from the page once for the frame.
+function cached<K extends Element, V>(pick: (all: Reads) => Map<K, V>, key: K, read: () => V): V {
+  const map = reads && pick(reads);
+  if (!map) return read();
+  let value = map.get(key);
+  if (value === undefined) map.set(key, (value = read()));
+  return value;
+}
+
+const rectOf = (element: Element): DOMRect => cached((all) => all.rects, element, () => element.getBoundingClientRect());
+const styleOf = (element: Element): CSSStyleDeclaration => cached((all) => all.styles, element, () => getComputedStyle(element));
+const offsetOf = (element: HTMLElement): readonly [number, number] =>
+  cached((all) => all.offsets, element, () => [element.offsetWidth, element.offsetHeight]);
+const marksWithin = (node: HTMLElement): HTMLElement[] =>
+  cached((all) => all.marks, node, () => [...node.querySelectorAll<HTMLElement>(`[${MARK}]`)]);
 
 // A text's parts between whatever `at` matches outside any brackets.
 function parts(text: string, at: RegExp): string[] {
@@ -557,7 +582,7 @@ function insets(path: string, wide: number, tall: number): number[] {
 function upright(node: HTMLElement | null): boolean {
   let [a, b, c, d] = [1, 0, 0, 1];
   for (; node; node = node.parentElement) {
-    const { transform = "", rotate = "", scale = "" } = getComputedStyle(node);
+    const { transform = "", rotate = "", scale = "" } = styleOf(node);
     const matrix = transform.slice(transform.indexOf("(") + 1).split(",").map(parseFloat);
     let [p = 1, q = 0, r = 0, s = 1] = transform.startsWith("matrix3d") ? [matrix[0], matrix[1], matrix[4], matrix[5]] : transform.startsWith("matrix") ? matrix : [];
     const [wide = 1, tall = wide] = scale.split(" ").map(parseFloat).filter(isFinite);
@@ -578,12 +603,12 @@ const REPLACED = /^(img|video|canvas|svg)$/i;
 // The part of an element that can be seen, cut down by its own clip path and by every ancestor that
 // keeps its content to its box (a large image inside a small scroller shows only the scroller).
 function visibleBox(element: HTMLElement): DOMRect {
-  const kept = boxes?.get(element);
+  const kept = reads?.boxes.get(element);
   if (kept) return kept;
-  let { left, top, right, bottom } = element.getBoundingClientRect();
+  let { left, top, right, bottom } = rectOf(element);
   // As far as the body: what's shown over the page from there, as a context menu's card, has the page's content behind it.
   for (let node: HTMLElement | null = element; node && node !== document.documentElement; node = node.parentElement) {
-    const style = getComputedStyle(node);
+    const style = styleOf(node);
     const cut = style.clipPath && style.clipPath !== "none" ? style.clipPath : "";
     // Whatever keeps its content to its own box: a scroller, paint containment, a clip path.
     const kept = node === element ? "" : `${style.overflow} ${style.overflowX} ${style.overflowY} ${style.contain} ${style.contentVisibility}`;
@@ -591,10 +616,11 @@ function visibleBox(element: HTMLElement): DOMRect {
     const undrawn = style.contentVisibility === "hidden" && (node !== element || REPLACED.test(node.tagName));
     if (!cut && !undrawn && !/hidden|clip|auto|scroll|paint|strict|content/.test(kept)) continue;
     if (undrawn) right = left;
-    const clip = node.getBoundingClientRect();
+    const clip = rectOf(node);
     // A clip path is measured in the element's own pixels, which a transform scales.
-    const wide = node.offsetWidth || clip.width;
-    const tall = node.offsetHeight || clip.height;
+    const [offsetWide, offsetTall] = offsetOf(node);
+    const wide = offsetWide || clip.width;
+    const tall = offsetTall || clip.height;
     let sides = insets(cut, wide, tall);
     // Turned or mirrored, its sides aren't where the page has them: it's taken whole.
     if (sides.some(Boolean) && !upright(node)) sides = [0, 0, 0, 0];
@@ -605,7 +631,7 @@ function visibleBox(element: HTMLElement): DOMRect {
     bottom = Math.min(bottom, clip.bottom - below!);
   }
   const box = new DOMRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
-  boxes?.set(element, box);
+  reads?.boxes.set(element, box);
   return box;
 }
 
@@ -628,10 +654,10 @@ const extent = (element: HTMLElement): HTMLElement | null => {
   return held?.hasAttribute("data-lg-extent") ? held : null;
 };
 
-function reach(element: HTMLElement, box = element.getBoundingClientRect()): DOMRect {
+function reach(element: HTMLElement, box = rectOf(element)): DOMRect {
   const held = extent(element);
   if (!held) return box;
-  const to = held.getBoundingClientRect();
+  const to = rectOf(held);
   const left = Math.min(box.left, to.left);
   const top = Math.min(box.top, to.top);
   return new DOMRect(left, top, Math.max(box.right, to.right) - left, Math.max(box.bottom, to.bottom) - top);
@@ -644,7 +670,7 @@ export function findBackdrop(element: HTMLElement): HTMLElement | null {
     !candidate.contains(element) && !element.contains(candidate) && !(candidate instanceof SVGElement && candidate.ownerSVGElement) && standsWithin(box, candidate);
   // As far as the body: what's shown over the page from there, as a context menu's card, has the page's content behind it.
   for (let node = element.parentElement; node && node !== document.documentElement; node = node.parentElement) {
-    const found = [...node.querySelectorAll<HTMLElement>(`[${MARK}]`)].find(behind);
+    const found = marksWithin(node).find(behind);
     if (found) return found;
   }
   return null;
@@ -654,23 +680,102 @@ export function findBackdrop(element: HTMLElement): HTMLElement | null {
 // page and a picture going by, and either can be moved from under the other
 // by the page's layout, which tells no one. Glass over marked content, or
 // that has left some, is asked each frame if it still is.
-const standing = new Set<() => void>();
+// Glass is asked only while it's on screen (see view): glass out of sight is
+// asked again as it comes back, afresh, as what it stood over may have moved.
+interface Watch {
+  element: HTMLElement;
+  still: (stale: boolean) => void;
+  /** On screen, or near enough to be asked. */
+  visible: boolean;
+  /** Back on screen since it was last asked. */
+  stale: boolean;
+}
+const standing = new Set<Watch>();
 let asking = 0;
+// The writes `still` finds wanted, run once every glass has been read.
+let writes: Set<() => void> | null = null;
 
-function ask(): void {
-  boxes = new Map();
-  for (const still of [...standing]) still();
-  boxes = null;
-  // One asked may have stopped and begun again.
-  cancelAnimationFrame(asking);
-  asking = standing.size ? requestAnimationFrame(ask) : 0;
+// Runs `write` after this frame's reads, where `ask` is reading; at once otherwise.
+function later(write: () => void): void {
+  if (writes) writes.add(write);
+  else write();
 }
 
-function onMoved(still: () => void): () => void {
-  standing.add(still);
+// Every glass on screen is asked in one pass that only reads, so no glass's writes
+// land between another's reads and force the page to lay out again for each.
+// ponytail: find's own reads still interleave with other glass's writes, add when a frame with many changed glass shows forced layouts in a trace.
+function ask(): void {
+  asking = 0;
+  reads = { rects: new Map(), styles: new Map(), offsets: new Map(), marks: new Map(), boxes: new Map() };
+  writes = new Set();
+  for (const watch of [...standing]) {
+    if (!watch.visible || !standing.has(watch)) continue;
+    const stale = watch.stale;
+    watch.stale = false;
+    watch.still(stale);
+  }
+  const due = writes;
+  reads = writes = null;
+  for (const write of due) write();
+  // Ones asked may have stopped, begun again or been added: the loop goes on only while one on screen stands.
+  cancelAnimationFrame(asking);
+  asking = [...standing].some((watch) => watch.visible) ? requestAnimationFrame(ask) : 0;
+}
+
+// On screen, with a screen's worth either side, so glass is found moving in before it shows. Where there's no
+// IntersectionObserver every glass is asked, as it always was.
+// ponytail: visibility is IntersectionObserver's, a frame late at the margin, not a per-frame rect test; add a margin wider than a screen when fast scrolls show glass late.
+let viewer: IntersectionObserver | undefined;
+const viewed = new Map<Element, Set<Watch>>();
+
+// Whether the glass is on screen, or not yet told it isn't (or can't be: no IntersectionObserver).
+function shown(element: Element): boolean {
+  const watched = viewed.get(element);
+  return !watched || [...watched].some((watch) => watch.visible);
+}
+
+function view(watch: Watch): void {
+  if (typeof IntersectionObserver === "undefined") return;
+  viewer ??= new IntersectionObserver(
+    (entries) => {
+      let entered = false;
+      for (const { target, isIntersecting } of entries) {
+        for (const each of viewed.get(target) ?? []) {
+          if (each.visible === isIntersecting) continue;
+          each.visible = isIntersecting;
+          if (isIntersecting) each.stale = entered = true;
+        }
+      }
+      // The loops have stopped when nothing was on screen: they start again for what is.
+      if (!entered) return;
+      asking ||= requestAnimationFrame(ask);
+      if (followed.size) following ||= requestAnimationFrame(follow);
+    },
+    { rootMargin: "100%" },
+  );
+  const watched = viewed.get(watch.element);
+  if (watched) return void watched.add(watch);
+  viewed.set(watch.element, new Set([watch]));
+  viewer.observe(watch.element);
+}
+
+function unview(watch: Watch): void {
+  const watched = viewed.get(watch.element);
+  if (!watched) return;
+  watched.delete(watch);
+  if (watched.size) return;
+  viewed.delete(watch.element);
+  viewer?.unobserve(watch.element);
+}
+
+function onMoved(element: HTMLElement, still: (stale: boolean) => void): () => void {
+  const watch: Watch = { element, still, visible: true, stale: false };
+  standing.add(watch);
+  view(watch);
   asking ||= requestAnimationFrame(ask);
   return () => {
-    standing.delete(still);
+    standing.delete(watch);
+    unview(watch);
     if (standing.size) return;
     cancelAnimationFrame(asking);
     asking = 0;
@@ -761,12 +866,25 @@ export function onBackdropChange(found: () => void): () => void {
 // The lenses kept over marked content, by the content. Each frame, one lens
 // over each piece of content places them all (see lens.ts), so the bend
 // stays under every glass however it or the content moves.
-const followed = new Map<HTMLElement, Set<Lens>>();
+// Each lens with the glass it's for, so that only lenses of glass on screen are placed, each frame.
+interface Following {
+  lens: Lens;
+  glass: HTMLElement;
+}
+const followed = new Map<HTMLElement, Set<Following>>();
 let following = 0;
 
+// One lens over each content places all of its glass's lenses, so the first on-screen one places them.
+// ponytail: an off-screen lens isn't re-placed until its glass nears the screen (see view), add when a fast scroll shows one late.
 function follow(): void {
-  for (const lenses of followed.values()) lenses.values().next().value?.update();
-  following = followed.size ? requestAnimationFrame(follow) : 0;
+  let live = false;
+  for (const lenses of followed.values()) {
+    const first = [...lenses].find(({ glass }) => shown(glass));
+    if (!first) continue;
+    live = true;
+    first.lens.update();
+  }
+  following = live ? requestAnimationFrame(follow) : 0;
 }
 
 // Makes the glass a lens over the marked content behind it, as a thumb is
@@ -782,7 +900,8 @@ function bend(element: HTMLElement, source: HTMLElement): Fitting {
     const made = createLens(element, source, GLASS);
     let lenses = followed.get(source);
     if (!lenses) followed.set(source, (lenses = new Set()));
-    lenses.add(made);
+    const entry: Following = { lens: made, glass: element };
+    lenses.add(entry);
     following ||= requestAnimationFrame(follow);
     return {
       setActive: made.setActive,
@@ -790,7 +909,7 @@ function bend(element: HTMLElement, source: HTMLElement): Fitting {
       refit: made.refit,
       destroy() {
         const lenses = followed.get(source);
-        lenses?.delete(made);
+        if (lenses) for (const each of lenses) if (each.lens === made) lenses.delete(each);
         if (lenses && !lenses.size) followed.delete(source);
         made.destroy();
       },
@@ -945,7 +1064,9 @@ export function refract(
     let stopStanding: (() => void) | undefined;
     // Where it and the content were when last asked.
     let stood: number[] = [];
-    const still = () => {
+    // Asked in `ask`'s read pass: `stale` glass that's back on screen is asked afresh.
+    const still = (stale: boolean) => {
+      if (stale) stood = [];
       const content = source ?? left!;
       const box = reach(element);
       // What's seen of it: a scroller around it may close in while neither of them moves.
@@ -955,7 +1076,7 @@ export function refract(
       stood = now;
       // Content it left that's no longer laid out isn't waited for: it's found again when it has a size.
       if (!source && !content.getClientRects().length) return void ((left = null), hold(null));
-      if (standsWithin(box, content) !== !!source) find();
+      if (standsWithin(box, content) !== !!source) later(find);
     };
     const hold = (next: HTMLElement | null) => {
       if (source) grown.unobserve(source);
@@ -966,7 +1087,7 @@ export function refract(
       if (source) grown.observe(source);
       stood = [];
       if (!(source ?? left)) stopStanding = void stopStanding?.();
-      else stopStanding ??= onMoved(still);
+      else stopStanding ??= onMoved(element, still);
     };
     // A page may swap what's behind its glass: a new picture's element in place of the last.
     const find = () => {

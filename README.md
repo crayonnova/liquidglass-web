@@ -11,7 +11,7 @@ Liquidglass-web is inspired by and forked from [Glisse](https://github.com/0kzh/
 ```
 `liquidglass.min.js` sets up every `.lg-*` element on load and any added later (a MutationObserver). Classic script: `https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.iife.min.js` exposes `window.Liquidglass`.
 
-`@0` follows the latest 0.x release. To pin an exact version, use a tag, e.g. `@v0.3.0`. Releases are cut by pushing a `v*` tag; the workflow attaches the ten `dist/` files to a GitHub Release and purges the jsDelivr cache.
+`@0` follows the latest 0.x release. To pin an exact version, use a tag, e.g. `@v0.4.0`. Releases are cut by pushing a `v*` tag; the workflow attaches the ten `dist/` files to a GitHub Release and purges the jsDelivr cache.
 
 Use the `.min` files on a site. `dist/` in the repo also has the readable `liquidglass.js`, `liquidglass.iife.js`, `liquidglass.core.js`, `liquidglass.core.iife.js` and `liquidglass.css`: the same code with whitespace and names kept, for debugging.
 
@@ -66,7 +66,7 @@ Serve over http (not `file://`): the engine reads image pixels. Backdrop images 
 | Modal | `<dialog class="lg-modal" [data-title] [data-close-button="false"] [data-size] [data-dismissible="false"]>`; the bar is made from `data-title`, a close button and a `.lg-sheet-action` child; `.lg-modal-body` and `.lg-modal-footer` are optional parts; `showModal()` / `close()` / `[data-close]`; fires `lg:open-change`. `data-size` reaches the controls inside through CSS |
 | Sheet | `<dialog class="lg-sheet" [data-snap-points="0.4 1"] [data-snap] [data-full-width] [data-handle="false"] [data-dismissible="false"] [data-fade-from-index] [data-title] [data-close-button]>`; `data-snap` is the resting point (write it to move the sheet); fires `lg:change` (the point) and `lg:open-change`; drag between heights, down to close |
 
-Theme with the `--lg-*` variables and `data-theme="light|dark"` (see the docs' Theming page). Browsers: Chromium bends the live page; elsewhere only `data-liquidglass-backdrop` content is bent, other glass just frosts.
+Theme with the `--lg-*` variables and `data-theme="light|dark"` (see the docs' Theming page). A downloaded theme file (the docs' Theme editor, `liquidglass-theme.css`) loads after `liquidglass.min.css`; its rules have zero specificity, so your own still win. Browsers: Chromium bends the live page; elsewhere only `data-liquidglass-backdrop` content is bent, other glass just frosts.
 
 ## Dev
 `dist/` has ten files. Full tier: `liquidglass.js` and `liquidglass.min.js` (ESM), `liquidglass.iife.js` and `liquidglass.iife.min.js` (classic script, `window.Liquidglass`). Core tier: the same four names with `.core` added (`liquidglass.core.js`, `liquidglass.core.min.js`, `liquidglass.core.iife.js`, `liquidglass.core.iife.min.js`). Both tiers use `liquidglass.css` and `liquidglass.min.css`. Tier sources: `src/index.ts` (full) and `src/core.ts` (core); `src/auto.ts` is the shared engine. The stylesheet's minified copy comes from lightningcss, the engine upstream uses, and `tools/css/check.mjs` checks it against the readable one on every build (rules, custom properties, class names, prefixes, declarations).
@@ -92,6 +92,8 @@ All 23 components are ported. What was skipped is marked `// ponytail:` in `src/
 - **Sidebar**: `data-collapsible`, `data-side` and `data-breakpoint` are read at setup; `data-tooltip` is text only.
 - **Slider**: setting `input.value` from script fires no event; dispatch `input` or call `Liquidglass.refit(root)`.
 - **Setup**: one global MutationObserver; filter by class first if it ever shows in a profile.
+- **Theme editor** (docs only): no saved or imported themes; edits stay page-wide until Theming is reopened; blur, control, tab and spinner sizes are not in it (set them on their component's selector).
+- **Theme editor, lens and rows** (docs only): the lens's size, radius and frost are its own, not theme names; no stepper or switch (no whole-number or on/off value); the rows' own glass isn't refitted per change, so their rims can lag a shine or edge change.
 
 Different by design, not a gap: arrays of items (Toolbar, Menu, Context Menu) are child markup or a `<template>`, callbacks are `lg:*` events, and there is no `render` prop (write the `<a>` or `<button>` with the class).
 

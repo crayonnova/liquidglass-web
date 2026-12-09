@@ -470,6 +470,58 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 .lens-settings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 28px; margin: 28px 0 16px; }
 .lens-settings .lg-slider { width: 100%; }
 
+/* Theme editor (Theming): a bar (Edit or Code, scheme, download, reset), then one section per group. Glass is the hero: the lens
+   over its picture, and beside it the values the lens shows; the rest of a section is its rows left, its demo right. */
+.theme-editor { margin: 8px 0 16px; }
+.theme-editor [hidden] { display: none !important; }
+.theme-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; }
+.theme-section { border-top: 1px solid var(--line); padding: 6px 0 14px; }
+.theme-section summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 6px 0; }
+.theme-hint { margin: 0 0 8px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.theme-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 12px; }
+.theme-stage { position: relative; isolation: isolate; overflow: hidden; border-radius: 14px; min-height: 240px; display: grid; place-items: center; padding: 20px; }
+.theme-backdrop { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.theme-demo { display: grid; justify-items: center; gap: 14px; width: 100%; }
+.theme-samples { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.theme-card { display: grid; gap: 4px; min-width: 200px; max-width: 100%; padding: 14px 18px; border-radius: 20px; color: var(--lg-foreground); }
+.theme-card p { margin: 0; font-size: 13px; }
+.theme-muted { margin: 0; color: var(--lg-muted); font-size: 13px; text-align: center; }
+
+/* The hero: a larger lens stage (sample text at its top, the lens dragged over it), and the lens's values beside it. */
+.theme-hero-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 12px; }
+.theme-lens-stage { position: relative; isolation: isolate; overflow: hidden; height: 460px; border-radius: 16px; display: grid; place-items: center; }
+.theme-lens-scene { position: absolute; inset: 0; overflow: hidden; }
+.theme-lens-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.theme-sample { position: absolute; top: 28px; left: 0; right: 0; display: grid; gap: 6px; padding: 0 28px; color: #fff; text-align: start; text-shadow: 0 1px 12px rgb(0 0 0 / 0.45); }
+.theme-sample strong { font-size: 40px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+.theme-sample span { font-size: 17px; line-height: 1.35; }
+.theme-hero-side { min-width: 0; }
+.theme-hero-side .lens-settings { grid-template-columns: minmax(0, 1fr); margin: 0 0 12px; }
+
+/* The rows: the Glass page's .lens-settings look (a name and its value over a library control), one column. */
+.theme-rows.lens-settings { grid-template-columns: minmax(0, 1fr); gap: 12px 0; margin: 0; min-width: 0; }
+.theme-row { display: grid; gap: 6px; min-width: 0; }
+.theme-name { overflow-wrap: anywhere; font-size: 12.5px; }
+.theme-row[data-changed] .theme-name { font-weight: 700; }
+.theme-tail { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.theme-tail output { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.theme-tail .lg-button:disabled { opacity: 0.4; }
+.theme-control { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.theme-control > .lg-slider { flex: 1; min-width: 0; }
+.theme-control > .lg-segmented, .theme-control > .lg-input { flex: 1; min-width: 0; }
+/* A colour: the native picker, sized to a small control and wrapped in a round swatch the library's size. */
+.theme-swatch { position: relative; flex: none; width: 44px; height: 28px; border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 0.5px var(--lg-edge), 0 1px 3px var(--lg-drop); }
+.theme-swatch input[type="color"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.theme-swatch input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.theme-swatch input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 0; }
+.theme-swatch input[type="color"]::-moz-color-swatch { border: 0; border-radius: 0; }
+.theme-swatch:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .theme-split, .theme-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .theme-lens-stage { height: 340px; }
+  .theme-sample strong { font-size: 28px; }
+}
+
 /* An example that is a whole window fills the stage, in the site's theme (from the Glisse docs site). */
 .preview-window {
   display: block;

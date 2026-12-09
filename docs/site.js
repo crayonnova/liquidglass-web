@@ -212,8 +212,305 @@
     { name: "blur", label: "Frost", min: 0, max: 12, step: 0.5, from: 0, places: 1 },
   ];
 
+  // A lens a reader drags over its picture, or moves with the arrow keys. It stays on the picture: glass reaching past it
+  // has something else behind it and stops bending. `size()` is its width; `look(held)` is the rest of its inline style.
+  // Returns the function that repaints it (and refits its glass).
+  function draggable(lens, size, look) {
+    let x = 0, y = 0, held = false, grab = [0, 0];
+    const paint = () => {
+      lens.style.cssText = `${look(held)};cursor:${held ? "grabbing" : "grab"};touch-action:none;translate:${x}px ${y}px;scale:${held ? 1.06 : 1};transition:scale .45s cubic-bezier(.3,1.4,.5,1)`;
+      refit(lens);
+    };
+    const keep = (nx, ny) => {
+      const room = lens.offsetParent?.getBoundingClientRect();
+      if (!room) return [nx, ny];
+      const cx = lens.offsetLeft + lens.offsetWidth / 2, cy = lens.offsetTop + lens.offsetHeight / 2;
+      const lim = (c, n, half, span) => Math.min(Math.max(n, half + 4 - c), span - half - 4 - c);
+      return [lim(cx, nx, size() / 2, room.width), lim(cy, ny, size() / 2, room.height)];
+    };
+    lens.addEventListener("pointerdown", (e) => { lens.setPointerCapture(e.pointerId); grab = [e.clientX - x, e.clientY - y]; held = true; paint(); });
+    lens.addEventListener("pointermove", (e) => { if (!lens.hasPointerCapture(e.pointerId)) return; [x, y] = keep(e.clientX - grab[0], e.clientY - grab[1]); paint(); });
+    for (const t of ["pointerup", "pointercancel"]) lens.addEventListener(t, () => { held = false; paint(); });
+    lens.addEventListener("keydown", (e) => {
+      const d = e.shiftKey ? 40 : 10;
+      const m = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, -d], ArrowDown: [0, d] }[e.key];
+      if (!m) return;
+      e.preventDefault();
+      [x, y] = keep(x + m[0], y + m[1]);
+      paint();
+    });
+    paint();
+    return paint;
+  }
+
+  // ---- theme editor: a data-widget="theme" in the Theming section, right after its lead. Its first section is Glass: a lens
+  // over a picture, with sample text at its top, and beside it the values the lens shows (its tint, finish, corners, optics,
+  // rim). Below those, the panels' rows over their demo. Then one section per other group: its rows left, its demo right.
+  // Above them, for the whole theme: Edit or Code, the Light/Dark toggle (the scheme the rows edit and the demos show),
+  // Download and Reset all. The rows are the library's own controls: sliders, segmented controls, inputs, and a colour input
+  // in a swatch, sized as they are. The live style is page-wide: one <style id="lg-theme-live"> after the page's own, holding
+  // the download's text.
+  // ponytail: edits last only while the page is open, and stay on the page after leaving Theming until it's opened again
+  // (which empties them); add persistence or import when asked.
+  // ponytail: Motion has no demo, only its hint: its ease shows in fades (menus, tooltips, the sidebar), not in a control.
+  // ponytail: the held lens doesn't zoom 0.16 further, as the Glass page's does: its zoom is the theme's value, not the lens's.
+  // ponytail: no stepper or switch: the editor has no whole-number or on/off value. Selects are segmented controls (2-3 options each); add lg-select past three.
+  // ponytail: only the lens and the demos are refitted on a change, not the rows' own glass (their rims may lag a change to a shine or edge).
+  const THEME_DEMO = {
+    Text: `<div class="lg-glass theme-card"><strong>Title</strong><p>Body text on glass, in the foreground colour.</p><p class="theme-muted">Secondary text, muted.</p></div>`,
+    Glass: `<div class="lg-glass theme-card" data-variant="regular"><span>Regular glass</span></div><div class="lg-glass theme-card" data-variant="clear"><span>Clear glass</span></div>`,
+    Controls: `<div class="theme-samples"><button type="button" class="lg-glass lg-button">Button</button><div class="lg-glass lg-input"><input aria-label="Name" placeholder="Name"></div></div>
+      <div class="theme-samples"><span class="lg-glass lg-select"><select aria-label="Appearance"><option>Automatic</option><option>Light</option></select></span><div class="lg-glass lg-stepper" aria-label="Copies" data-value="3" data-min="1" data-max="10"></div></div>
+      <div class="lg-segmented" data-value="week" aria-label="Range"><button data-value="day">Day</button><button data-value="week">Week</button><button data-value="month">Month</button></div>`,
+    Accents: `<div class="theme-samples"><button type="button" class="lg-glass lg-button" data-variant="filled">Filled</button><button type="button" class="lg-glass lg-button" data-destructive>Delete</button></div>
+      <div class="theme-samples"><button type="button" class="lg-switch" role="switch" aria-checked="true" aria-label="Wi-Fi"></button><div class="lg-slider"><input type="range" min="0" max="100" value="40" aria-label="Volume"></div><label><input type="checkbox" class="lg-checkbox" checked> Checked</label></div>
+      <div class="lg-progress" aria-label="Uploading" aria-valuenow="0.4" style="width:220px"></div>`,
+    "Selection and states": `<div class="lg-segmented" data-value="week" aria-label="Range"><button data-value="day">Day</button><button data-value="week">Week</button><button data-value="month">Month</button></div>
+      <div class="lg-tab-bar" data-value="home" aria-label="Sections"><button data-value="home">Home</button><button data-value="search">Search</button><button data-value="you">You</button></div>`,
+    Motion: `<p class="theme-muted">No demo: this is the easing of the library's fades.</p>`,
+  };
+
+  // The lens's own settings, not theme names: its size, corner radius and frost, as on the Glass page (frost is --lg-blur on
+  // the lens, which the library sets per variant on :root's behalf, so it stays here).
+  const LENS_OWN = [
+    LENS.find((s) => s.name === "size"),
+    { name: "radius", label: "Radius", min: 0, max: 50, step: 1, from: 50, places: 0, show: (n) => `${n}%` },
+    LENS.find((s) => s.name === "blur"),
+  ];
+  // The picture the lens is over. Its sample text is in the same marked container as the picture, so the glass bends it
+  // (a backdrop is what's marked, and the lens sits beside it, not in it).
+  const LENS_SCENE = `<div class="theme-lens-scene" data-liquidglass-backdrop>
+      <img alt="" src="backdrops/ribbons.webp">
+      <div class="theme-sample" aria-hidden="true"><strong>Liquid Glass</strong><span>Glass bends, frosts and lights what's behind it.</span><span>Drag the lens over these words.</span></div>
+    </div>`;
+
+  function themeEditor(box, T) {
+    const LIVE = "lg-theme-live";
+    document.getElementById(LIVE)?.remove();
+    const scratch = document.createElement("canvas").getContext("2d");
+    const varsOf = T.GROUPS.flatMap((g) => g.vars);
+    // The value as the editor holds it: colours in the library's form, numbers as numbers, the rest as written.
+    const canonical = (v, raw) => {
+      if (!raw) return "";
+      if (v.kind === "number") return Number.isFinite(+raw) ? String(+raw) : raw;
+      if (v.kind !== "color") return raw.trim();
+      scratch.fillStyle = "#000000";
+      scratch.fillStyle = raw; // canvas reads any colour a browser can, as #rrggbb or rgba(...); an unreadable one keeps the old value
+      const c = T.parseColour(scratch.fillStyle);
+      return c ? T.colour(c.r, c.g, c.b, c.a) : raw;
+    };
+    // Read the library's values before any live style is in place: a probe per scheme, in the page's own cascade.
+    const probe = (scheme) => {
+      const p = document.createElement("div");
+      p.dataset.theme = scheme;
+      p.style.display = "none";
+      document.body.append(p);
+      const cs = getComputedStyle(p);
+      const out = {};
+      for (const v of varsOf) out[v.name] = cs.getPropertyValue(v.name).trim() || (v.fallback && cs.getPropertyValue(v.fallback).trim()) || v.default || "";
+      p.remove();
+      return out;
+    };
+    const defaults = { light: {}, dark: {} };
+    for (const scheme of ["light", "dark"]) {
+      const raw = probe(scheme);
+      for (const v of varsOf) defaults[scheme][v.name] = canonical(v, raw[v.name]);
+    }
+    // A colour the canvas can't read, in either scheme, is edited as text.
+    for (const v of varsOf) if (v.kind === "color" && ["light", "dark"].some((s) => !T.parseColour(defaults[s][v.name] || ""))) v.kind = "text";
+
+    // The changed values: light and dark per scheme, the theme-independent ones in `any`. Only what differs from its default.
+    const values = { light: {}, dark: {}, any: {} };
+    let scheme = "light";
+    let frame = 0;
+    const bucket = (v) => (v.themed === false ? values.any : values[scheme]);
+    const base = (v) => defaults[v.themed === false ? "light" : scheme][v.name];
+    const current = (v) => bucket(v)[v.name] ?? base(v);
+    const store = (v, value) => (value === base(v) || value === "" ? delete bucket(v)[v.name] : (bucket(v)[v.name] = value));
+    const css = () => T.themeCss({ any: values.any, light: values.light, dark: values.dark }, defaults);
+    const EMPTY = "/* Nothing changed yet: the file is empty until a value differs from the library's. */";
+
+    const live = document.createElement("style");
+    live.id = LIVE;
+    document.head.append(live);
+
+    const view = h(`<div class="lg-segmented" data-value="edit" aria-label="Show"><button data-value="edit">Edit</button><button data-value="code">Code</button></div>`);
+    const toggle = h(`<div class="lg-segmented" data-value="light" aria-label="Edit the values for"><button data-value="light">Light</button><button data-value="dark">Dark</button></div>`);
+    const download = h('<button type="button" class="lg-glass lg-button" data-variant="filled">Download .css</button>');
+    const resetAll = h('<button type="button" class="lg-glass lg-button">Reset all</button>');
+    const groups = h('<div class="theme-groups"></div>');
+    const codeWrap = h("<div hidden></div>");
+    const codeEl = codeBox(EMPTY);
+    codeWrap.append(codeEl);
+
+    // One change, one repaint: the stylesheet text, then each demo's and the lens's own data-theme (same value; the rim watcher
+    // reacts to the attribute, as to a page's theme change) and a refit of their glass (drawn glass and rims read their settings only then).
+    const apply = () => {
+      frame = 0;
+      const text = css();
+      live.textContent = text;
+      box.querySelectorAll(".theme-demo, .theme-lens-stage").forEach((d) => d.setAttribute("data-theme", scheme));
+      box.querySelectorAll(".theme-demo .lg-glass, .theme-lens-stage .lg-glass").forEach(refit);
+      download.disabled = !text;
+      resetAll.disabled = !text;
+      codeEl.querySelector("code").textContent = text || EMPTY;
+    };
+    const schedule = () => frame || (frame = requestAnimationFrame(apply));
+
+    // ---- the rows: each a library control (a slider, a segmented control, an input, a colour in a swatch) with its name,
+    // its value and a reset. The rows are the .lens-settings look of the Glass page.
+    const rows = [];
+    // The library's slider reads a value set from script on "change": it fires no event for that itself.
+    const setRange = (input, value) => {
+      input.value = String(value);
+      input.dispatchEvent(new Event("change"));
+    };
+    const sliderOf = (min, max, step, label) => {
+      const wrap = h(`<div class="lg-slider"><input type="range" min="${min}" max="${max}" step="${step}" aria-label="${label}"></div>`);
+      return [wrap, wrap.querySelector("input")];
+    };
+    const rowFor = (v) => {
+      const el = h(`<div class="theme-row"><span><code class="theme-name">${v.name}</code><span class="theme-tail"><output></output><button type="button" class="lg-glass lg-button" data-size="sm" aria-label="Reset ${v.name}">Reset</button></span></span><div class="theme-control"></div></div>`);
+      const control = el.querySelector(".theme-control");
+      const out = el.querySelector("output");
+      const reset = el.querySelector("button");
+      let sync;
+      if (v.kind === "color") {
+        const swatch = h('<span class="theme-swatch"></span>');
+        const pick = h(`<input type="color" aria-label="${v.name} colour">`);
+        const [slider, alpha] = sliderOf(0, 1, 0.001, `${v.name} opacity`);
+        swatch.append(pick);
+        control.append(swatch, slider);
+        sync = () => {
+          const c = T.parseColour(current(v));
+          out.textContent = current(v);
+          if (!c) return; // a value no colour input can show (the canvas and the kind check keep this from happening): its text stays
+          pick.value = T.colour(c.r, c.g, c.b, 1);
+          setRange(alpha, c.a);
+        };
+        const edit = () => {
+          const c = T.parseColour(pick.value);
+          const value = T.colour(c.r, c.g, c.b, +alpha.value);
+          store(v, value);
+          out.textContent = value;
+          mark();
+          schedule();
+        };
+        pick.addEventListener("input", edit);
+        alpha.addEventListener("input", edit);
+      } else if (v.kind === "number") {
+        const [slider, range] = sliderOf(v.min, v.max, v.step, v.name);
+        control.append(slider);
+        sync = () => {
+          setRange(range, current(v));
+          out.textContent = current(v);
+        };
+        range.addEventListener("input", () => {
+          const x = String(+(+range.value).toFixed(4));
+          store(v, x);
+          out.textContent = x;
+          mark();
+          schedule();
+        });
+      } else if (v.kind === "select") {
+        const seg = h(`<div class="lg-segmented" data-size="sm" aria-label="${v.name}">${v.options.map((o) => `<button type="button" data-value="${o}">${o}</button>`).join("")}</div>`);
+        control.append(seg);
+        sync = () => (seg.dataset.value = current(v)); // the segmented control moves its thumb on data-value
+        seg.addEventListener("lg:change", (e) => {
+          store(v, e.detail);
+          mark();
+          schedule();
+        });
+      } else {
+        const field = h(`<div class="lg-glass lg-input" data-size="sm"><input type="text" spellcheck="false" autocomplete="off" aria-label="${v.name}"></div>`);
+        const input = field.querySelector("input");
+        control.append(field);
+        sync = () => (input.value = current(v));
+        input.addEventListener("input", () => {
+          store(v, input.value.trim());
+          mark();
+          schedule();
+        });
+      }
+      const mark = () => {
+        el.toggleAttribute("data-changed", v.name in bucket(v));
+        reset.disabled = !(v.name in bucket(v));
+      };
+      const refresh = () => (sync(), mark());
+      reset.addEventListener("click", () => {
+        delete bucket(v)[v.name];
+        refresh();
+        schedule();
+      });
+      rows.push({ refresh });
+      refresh();
+      return el;
+    };
+    // A section's rows left and its demo right, over a backdrop.
+    const split = (vars, demo) => {
+      const s = h(`<div class="theme-split"><div class="theme-rows lens-settings"></div><div class="theme-stage"><img class="theme-backdrop" data-liquidglass-backdrop alt="" loading="lazy" src="backdrops/prism.webp"><div class="theme-demo"></div></div></div>`);
+      s.querySelector(".theme-rows").append(...vars.map(rowFor));
+      s.querySelector(".theme-demo").innerHTML = demo;
+      return s;
+    };
+
+    // ---- Glass, the hero: the lens over its picture (stage, left), the values it shows (right), then the panels' split.
+    const lensOwn = Object.fromEntries(LENS_OWN.map((s) => [s.name, s.from]));
+    const lensEl = h('<div class="lg-glass lens" role="img" tabindex="0" aria-label="Lens. Move it with the arrow keys."></div>');
+    const paintLens = draggable(lensEl, () => lensOwn.size, () => `width:${lensOwn.size}px;height:${lensOwn.size}px;border-radius:${lensOwn.radius}%;--lg-blur:${lensOwn.blur}px`);
+    const hero = (g) => {
+      const d = h(`<details class="theme-section theme-hero" open><summary>${g.label}</summary><p class="theme-hint">${g.hint}</p><div class="theme-hero-grid"><div class="theme-lens-stage">${LENS_SCENE}</div><div class="theme-hero-side"></div></div></details>`);
+      d.querySelector(".theme-lens-stage").append(lensEl);
+      const side = d.querySelector(".theme-hero-side");
+      const lensRows = h('<div class="theme-rows lens-settings"></div>');
+      lensRows.append(...g.vars.filter((v) => v.lens).map(rowFor));
+      side.append(settingsRow(LENS_OWN, (name, value) => { lensOwn[name] = value; paintLens(); }), lensRows);
+      d.append(split(g.vars.filter((v) => !v.lens), THEME_DEMO[g.label] ?? ""));
+      return d;
+    };
+    const section = (g) => {
+      const d = h(`<details class="theme-section"><summary>${g.label}</summary><p class="theme-hint">${g.hint}</p></details>`);
+      d.append(split(g.vars, THEME_DEMO[g.label] ?? ""));
+      return d;
+    };
+    groups.append(...T.GROUPS.map((g) => (g.hero ? hero(g) : section(g))));
+
+    // Edit or Code: the code view is the same text Download saves.
+    view.addEventListener("lg:change", (e) => {
+      const code = e.detail === "code";
+      groups.hidden = code;
+      codeWrap.hidden = !code;
+    });
+    // The Light/Dark toggle picks which scheme the rows edit and which one the demos are in.
+    toggle.addEventListener("lg:change", (e) => {
+      scheme = e.detail;
+      rows.forEach((r) => r.refresh());
+      schedule();
+    });
+    resetAll.addEventListener("click", () => {
+      for (const k of ["light", "dark", "any"]) for (const n of Object.keys(values[k])) delete values[k][n];
+      rows.forEach((r) => r.refresh());
+      schedule();
+    });
+    download.addEventListener("click", () => {
+      const url = URL.createObjectURL(new Blob([css()], { type: "text/css" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "liquidglass-theme.css";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    const bar = h('<div class="theme-bar"></div>');
+    bar.append(view, toggle, download, resetAll);
+    box.replaceChildren(bar, groups, codeWrap);
+    apply();
+  }
+
   // Sets up one section's examples and widgets, in the clone that is about to go into the page (so, detached): its
-  // scripts, its example figures, the lens and corners demos, and the code copy buttons.
+  // scripts, its example figures, the lens, corners and theme-editor widgets, and the code copy buttons.
   const prepare = (scope, route) => {
     rerun(scope);
     scope.querySelectorAll(".code").forEach(copyButton);
@@ -236,30 +533,7 @@
     scope.querySelectorAll('[data-widget="lens"]').forEach((slot) => {
       const v = Object.fromEntries(LENS.map((s) => [s.name, s.from]));
       const lens = h(`<div class="lg-glass lens" role="img" tabindex="0" aria-label="Lens. Move it with the arrow keys."></div>`);
-      let x = 0, y = 0, held = false, grab = [0, 0];
-      const paint = () => {
-        lens.style.cssText = `width:${v.size}px;height:${v.size}px;border-radius:50%;cursor:${held ? "grabbing" : "grab"};touch-action:none;translate:${x}px ${y}px;scale:${held ? 1.06 : 1};transition:scale .45s cubic-bezier(.3,1.4,.5,1);--lg-glass-depth:${v.depth};--lg-glass-bend:${v.bend};--lg-glass-dispersion:${v.dispersion};--lg-glass-zoom:${v.zoom + (held ? 0.16 : 0)};--lg-blur:${v.blur}px;--lg-filter:saturate(1);--lg-glass:rgb(255 255 255 / 0.03);--lg-rim-shine:${held ? 1 : 0.8}`;
-        refit(lens);
-      };
-      const keep = (nx, ny) => {
-        // stay on the picture: glass reaching past it has something else behind it and stops bending
-        const room = lens.offsetParent?.getBoundingClientRect();
-        if (!room) return [nx, ny];
-        const cx = lens.offsetLeft + lens.offsetWidth / 2, cy = lens.offsetTop + lens.offsetHeight / 2;
-        const lim = (c, n, half, size) => Math.min(Math.max(n, half + 4 - c), size - half - 4 - c);
-        return [lim(cx, nx, v.size / 2, room.width), lim(cy, ny, v.size / 2, room.height)];
-      };
-      lens.addEventListener("pointerdown", (e) => { lens.setPointerCapture(e.pointerId); grab = [e.clientX - x, e.clientY - y]; held = true; paint(); });
-      lens.addEventListener("pointermove", (e) => { if (!lens.hasPointerCapture(e.pointerId)) return; [x, y] = keep(e.clientX - grab[0], e.clientY - grab[1]); paint(); });
-      for (const t of ["pointerup", "pointercancel"]) lens.addEventListener(t, () => { held = false; paint(); });
-      lens.addEventListener("keydown", (e) => {
-        const d = e.shiftKey ? 40 : 10;
-        const m = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, -d], ArrowDown: [0, d] }[e.key];
-        if (!m) return;
-        e.preventDefault();
-        [x, y] = keep(x + m[0], y + m[1]);
-        paint();
-      });
+      const paint = draggable(lens, () => v.size, (held) => `width:${v.size}px;height:${v.size}px;border-radius:50%;--lg-glass-depth:${v.depth};--lg-glass-bend:${v.bend};--lg-glass-dispersion:${v.dispersion};--lg-glass-zoom:${v.zoom + (held ? 0.16 : 0)};--lg-blur:${v.blur}px;--lg-filter:saturate(1);--lg-glass:rgb(255 255 255 / 0.03);--lg-rim-shine:${held ? 1 : 0.8}`);
       const code = () => `<div class="lg-glass" aria-hidden="true" style="
   width: ${v.size}px; height: ${v.size}px; border-radius: 50%;
   --lg-glass-depth: ${v.depth}; --lg-glass-bend: ${v.bend};
@@ -267,7 +541,6 @@
   --lg-blur: ${v.blur}px; --lg-glass: rgb(255 255 255 / 0.03)"></div>
 <!-- over an element marked data-liquidglass-backdrop -->`;
       const fig = figure({ content: lens, code, scene: "ribbons", height: +slot.dataset.height });
-      paint();
       slot.replaceWith(settingsRow(LENS, (name, value) => { v[name] = value; paint(); fig.refreshCode(); }), fig);
     });
 
@@ -283,6 +556,19 @@
       const fig = figure({ content: wrap, code: () => `<div style="--lg-corner-shape: ${wrap.style.getPropertyValue("--lg-corner-shape")}">\n  <div class="lg-glass" data-variant="clear" style="width: 240px; height: 120px; border-radius: 44px"></div>\n  <button class="lg-glass lg-button">Continue</button>\n</div>`, scene: "ribbons", height: +slot.dataset.height });
       apply(1);
       slot.replaceWith(row, fig);
+    });
+
+    // The theme editor loads its module when its section is shown (theme-css.js: the names and the file's CSS).
+    scope.querySelectorAll('[data-widget="theme"]').forEach((slot) => {
+      const box = h('<div class="theme-editor"></div>');
+      slot.replaceWith(box);
+      import("./theme-css.js").then(
+        (T) => themeEditor(box, T),
+        (err) => {
+          box.textContent = "The theme editor didn't load.";
+          console.error(err);
+        },
+      );
     });
 
     // Prev and Next, from the order of the sections

@@ -482,6 +482,58 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 .lens-settings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 28px; margin: 28px 0 16px; }
 .lens-settings .lg-slider { width: 100%; }
 
+/* Theme editor (Theming): a bar (Edit or Code, scheme, download, reset), then one section per group. Glass is the hero: the lens
+   over its picture, and beside it the values the lens shows; the rest of a section is its rows left, its demo right. */
+.theme-editor { margin: 8px 0 16px; }
+.theme-editor [hidden] { display: none !important; }
+.theme-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; }
+.theme-section { border-top: 1px solid var(--line); padding: 6px 0 14px; }
+.theme-section summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 6px 0; }
+.theme-hint { margin: 0 0 8px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.theme-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 12px; }
+.theme-stage { position: relative; isolation: isolate; overflow: hidden; border-radius: 14px; min-height: 240px; display: grid; place-items: center; padding: 20px; }
+.theme-backdrop { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.theme-demo { display: grid; justify-items: center; gap: 14px; width: 100%; }
+.theme-samples { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.theme-card { display: grid; gap: 4px; min-width: 200px; max-width: 100%; padding: 14px 18px; border-radius: 20px; color: var(--lg-foreground); }
+.theme-card p { margin: 0; font-size: 13px; }
+.theme-muted { margin: 0; color: var(--lg-muted); font-size: 13px; text-align: center; }
+
+/* The hero: a larger lens stage (sample text at its top, the lens dragged over it), and the lens's values beside it. */
+.theme-hero-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 12px; }
+.theme-lens-stage { position: relative; isolation: isolate; overflow: hidden; height: 460px; border-radius: 16px; display: grid; place-items: center; }
+.theme-lens-scene { position: absolute; inset: 0; overflow: hidden; }
+.theme-lens-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.theme-sample { position: absolute; top: 28px; left: 0; right: 0; display: grid; gap: 6px; padding: 0 28px; color: #fff; text-align: start; text-shadow: 0 1px 12px rgb(0 0 0 / 0.45); }
+.theme-sample strong { font-size: 40px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+.theme-sample span { font-size: 17px; line-height: 1.35; }
+.theme-hero-side { min-width: 0; }
+.theme-hero-side .lens-settings { grid-template-columns: minmax(0, 1fr); margin: 0 0 12px; }
+
+/* The rows: the Glass page's .lens-settings look (a name and its value over a library control), one column. */
+.theme-rows.lens-settings { grid-template-columns: minmax(0, 1fr); gap: 12px 0; margin: 0; min-width: 0; }
+.theme-row { display: grid; gap: 6px; min-width: 0; }
+.theme-name { overflow-wrap: anywhere; font-size: 12.5px; }
+.theme-row[data-changed] .theme-name { font-weight: 700; }
+.theme-tail { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.theme-tail output { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.theme-tail .lg-button:disabled { opacity: 0.4; }
+.theme-control { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.theme-control > .lg-slider { flex: 1; min-width: 0; }
+.theme-control > .lg-segmented, .theme-control > .lg-input { flex: 1; min-width: 0; }
+/* A colour: the native picker, sized to a small control and wrapped in a round swatch the library's size. */
+.theme-swatch { position: relative; flex: none; width: 44px; height: 28px; border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 0.5px var(--lg-edge), 0 1px 3px var(--lg-drop); }
+.theme-swatch input[type="color"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.theme-swatch input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.theme-swatch input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 0; }
+.theme-swatch input[type="color"]::-moz-color-swatch { border: 0; border-radius: 0; }
+.theme-swatch:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .theme-split, .theme-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .theme-lens-stage { height: 340px; }
+  .theme-sample strong { font-size: 28px; }
+}
+
 /* An example that is a whole window fills the stage, in the site's theme (from the Glisse docs site). */
 .preview-window {
   display: block;
@@ -552,37 +604,37 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
           <div class="lg-sidebar-group">
             <div class="lg-sidebar-group-label">Getting started</div>
             <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/introduction" data-value="introduction"><span>Introduction</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/installation" data-value="installation"><span>Installation</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/theming" data-value="theming"><span>Theming</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/introduction" data-value="introduction"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.250C7.500 4.200 5.500 3.900 3 4.200v9.300c2.500-.3 4.500 0 6 1.050 1.500-1.050 3.500-1.350 6-1.050V4.200c-2.500-.3-4.500 0-6 1.050zM9 5.250v9.300"></path></svg><span>Introduction</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/installation" data-value="installation"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.500v8.500M5.500 7.500 9 11l3.500-3.500"/><path d="M3 11.500v2.500a1.500 1.500 0 0 0 1.500 1.500h9a1.500 1.500 0 0 0 1.500-1.500v-2.500"/></svg><span>Installation</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/theming" data-value="theming"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="6.500"/><path d="M9 2.500a6.500 6.500 0 0 0 0 13z" fill="currentColor"/></svg><span>Theming</span></a></li>
             </ul></div>
           </div>
           <div class="lg-sidebar-group">
             <div class="lg-sidebar-group-label">Components</div>
             <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/glass" data-value="glass"><span>Glass</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/button" data-value="button"><span>Button</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/switch" data-value="switch"><span>Switch</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/slider" data-value="slider"><span>Slider</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/segmented-control" data-value="segmented-control"><span>Segmented Control</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/tab-bar" data-value="tab-bar"><span>Tab Bar</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/menu" data-value="menu"><span>Menu</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/context-menu" data-value="context-menu"><span>Context Menu</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/sheet" data-value="sheet"><span>Sheet</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/dialog" data-value="dialog"><span>Dialog</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/modal" data-value="modal"><span>Modal</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/sidebar" data-value="sidebar"><span>Sidebar</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/toolbar" data-value="toolbar"><span>Toolbar</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/scroll-area" data-value="scroll-area"><span>Scroll Area</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/input" data-value="input"><span>Input</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/search-field" data-value="search-field"><span>Search Field</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/checkbox" data-value="checkbox"><span>Checkbox</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/combobox" data-value="combobox"><span>Combobox</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/radio-group" data-value="radio-group"><span>Radio Group</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/stepper" data-value="stepper"><span>Stepper</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/select" data-value="select"><span>Select</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/progress" data-value="progress"><span>Progress</span></a></li>
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/spinner" data-value="spinner"><span>Spinner</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/glass" data-value="glass"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="4.500" width="13" height="9" rx="3"/><path d="M5.500 7.500h3.500"/></svg><span>Glass</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/button" data-value="button"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5.500" width="14" height="7" rx="3.500"/><path d="M6.500 9h5"/></svg><span>Button</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/switch" data-value="switch"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.500" y="5" width="15" height="8" rx="4"/><circle cx="12.500" cy="9" r="2.500"/></svg><span>Switch</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/slider" data-value="slider"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 9h13"/><circle cx="11" cy="9" r="2.250" fill="currentColor"/></svg><span>Slider</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/segmented-control" data-value="segmented-control"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="8" rx="2.500"/><path d="M6.500 5v8M11.500 5v8"/></svg><span>Segmented Control</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/tab-bar" data-value="tab-bar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="11" width="14" height="4.500" rx="2.250"/><path d="M5.500 4.500h7"/><circle cx="6" cy="13.250" r=".900" fill="currentColor"/><circle cx="9" cy="13.250" r=".900" fill="currentColor"/><circle cx="12" cy="13.250" r=".900" fill="currentColor"/></svg><span>Tab Bar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/menu" data-value="menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="6.500"/><circle cx="5.500" cy="9" r=".900" fill="currentColor"/><circle cx="9" cy="9" r=".900" fill="currentColor"/><circle cx="12.500" cy="9" r=".900" fill="currentColor"/></svg><span>Menu</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/context-menu" data-value="context-menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.500 8.500 14.500l1.800-4.700 4.700-1.800z"/></svg><span>Context Menu</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/sheet" data-value="sheet"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="6" width="13" height="9.500" rx="3"/><path d="M7 3.500h4"/></svg><span>Sheet</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/dialog" data-value="dialog"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="3" width="13" height="12" rx="2.500"/><path d="M5.500 7h7M6 12h2.500M9.500 12h2.500"/></svg><span>Dialog</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/modal" data-value="modal"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="3" width="13" height="12" rx="2.500"/><path d="M2.500 6.500h13M5 9.500h8M5 12h5"/></svg><span>Modal</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/sidebar" data-value="sidebar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="3" width="13" height="12" rx="2.500"/><path d="M7 3v12"/></svg><span>Sidebar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/toolbar" data-value="toolbar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="14" height="4" rx="2"/><circle cx="5" cy="5" r=".800" fill="currentColor"/><path d="M8 5h5M4 12.500h10"/></svg><span>Toolbar</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/scroll-area" data-value="scroll-area"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 5.500h6M4.500 9h6M4.500 12.500h6"/><path d="M14 4v5"/></svg><span>Scroll Area</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/input" data-value="input"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.500" width="14" height="9" rx="2.500"/><path d="M6 7v4"/></svg><span>Input</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/search-field" data-value="search-field"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M12 12l3.500 3.500"/></svg><span>Search Field</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/checkbox" data-value="checkbox"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="2.500" width="13" height="13" rx="3.500"/><path d="M5.500 9.250 8 11.750l4.500-5"/></svg><span>Checkbox</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/combobox" data-value="combobox"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.500" width="14" height="9" rx="2.500"/><path d="M5 9h5"/><path d="M11.500 7.500 13 9l1.500-1.500"/></svg><span>Combobox</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/radio-group" data-value="radio-group"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="6.500"/><circle cx="9" cy="9" r="2.500" fill="currentColor"/></svg><span>Radio Group</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/stepper" data-value="stepper"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 9h3.500M11.500 9h3.500M13.250 7.250v3.500"/></svg><span>Stepper</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/select" data-value="select"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="8" rx="4"/><path d="M7 7.500 9 5.500l2 2M7 10.500l2 2 2-2"/></svg><span>Select</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/progress" data-value="progress"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7.500" width="14" height="3" rx="1.500"/><path d="M3.500 9h6"/></svg><span>Progress</span></a></li>
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/spinner" data-value="spinner"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.500a6.500 6.500 0 1 0 6.500 6.500"/></svg><span>Spinner</span></a></li>
             </ul></div>
           </div>
         <p class="site-none" hidden>No section by that name.</p>
@@ -636,12 +688,18 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 <template data-route="theming" data-title="Theming">
 <section class="page" id="theming">
         <header><h1 class="section-title" tabindex="-1">Theming</h1><p class="lead">Every colour and every property of the glass is a CSS custom property. Set them on any ancestor.</p></header>
+<h3 id="theme-editor">Theme editor</h3>
+<p>Change a value and the page changes at once. The Glass section's lens shows glass over a picture as you change it; each other section's demo shows its own group. Download the result as a <code>.css</code> file and load it <em>after</em> the library's stylesheet. Light and dark are both written, so a change to one scheme leaves the other at its default.</p>
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="liquidglass.min.css"&gt;
+&lt;link rel="stylesheet" href="liquidglass-theme.css"&gt;</code></pre></div>
+<p>The file's rules have zero specificity, so your own rules still win over it. Controls take their glass from <code>--lg-field-*</code>, and the palette's <code>--lg-glass</code> is for panels. Blur, control and tab sizes, and the spinner's size are set per component, not on <code>:root</code>: target the component's selector, as in <code>.lg-glass[data-variant="regular"] { --lg-blur: 20px; }</code>. The editor leaves those out.</p>
+<div data-widget="theme"></div>
 <div class="code"><pre><code>.toolbar {
   --lg-fill: #ff2d55;
   --lg-glass: rgb(255 255 255 / 0.2);
   --lg-glass-dispersion: 1;
 }</code></pre></div>
-<div class="props"><table><thead><tr><th>Property</th><th>What it sets</th></tr></thead><tbody><tr><td><code>--lg-glass</code></td><td>The glass's tint.</td></tr><tr><td><code>--lg-blur</code></td><td>How far glass frosts its backdrop, in px.</td></tr><tr><td><code>--lg-glass-bend</code></td><td>How far the rim bends, as a share of the bevel's width. Below 0 it bends the other way, squeezing the picture at the rim as a magnifying glass does.</td></tr><tr><td><code>--lg-glass-depth</code></td><td>Over a picture, the bevel's width as a share of half the glass's shorter side. At 1 the glass is a dome: a lens. Glass only; the controls' lenses are tuned.</td></tr><tr><td><code>--lg-glass-dispersion</code></td><td>How far the rim splits colours. 0 turns it off.</td></tr><tr><td><code>--lg-glass-zoom</code></td><td>Over a picture, how much the glass magnifies it about its centre. 1 by default. Glass only.</td></tr><tr><td><code>--lg-rim-shine</code></td><td>How bright the light on the rim is, from 0 to 1.</td></tr><tr><td><code>--lg-press-stretch</code></td><td>Whether a drag stretches and squashes pressed glass: normal, the default, or none.</td></tr><tr><td><code>--lg-corner-shape</code></td><td>The shape of every corner: round, the default, or squircle.</td></tr><tr><td><code>--lg-fill</code></td><td>The accent colour of filled buttons and sliders.</td></tr><tr><td><code>--lg-on</code></td><td>A switch's track when on.</td></tr><tr><td><code>--lg-off</code></td><td>A switch's track when off.</td></tr><tr><td><code>--lg-destructive</code></td><td>The colour of destructive actions.</td></tr><tr><td><code>--lg-foreground</code></td><td>Text and icons on glass.</td></tr></tbody></table></div>
+<div class="props"><table><thead><tr><th>Property</th><th>What it sets</th></tr></thead><tbody><tr><td><code>--lg-glass</code></td><td>The glass's tint.</td></tr><tr><td><code>--lg-blur</code></td><td>How far glass frosts its backdrop, in px.</td></tr><tr><td><code>--lg-glass-bend</code></td><td>How far the rim bends, as a share of the bevel's width. Below 0 it bends the other way, squeezing the picture at the rim as a magnifying glass does.</td></tr><tr><td><code>--lg-glass-depth</code></td><td>Over a picture, the bevel's width as a share of half the glass's shorter side. At 1 the glass is a dome: a lens. Glass only; the controls' lenses are tuned.</td></tr><tr><td><code>--lg-glass-dispersion</code></td><td>How far the rim splits colours. 0 turns it off.</td></tr><tr><td><code>--lg-glass-zoom</code></td><td>Over a picture, how much the glass magnifies it about its centre. 1 by default. Glass only.</td></tr><tr><td><code>--lg-rim-shine</code></td><td>How bright the light on the rim is, from 0 to 1.</td></tr><tr><td><code>--lg-rim-lit</code></td><td>How a panel's rim is lit: along lights it along its edge, as the controls' are; the default, edge, draws the --lg-edge line instead. Controls keep their own.</td></tr><tr><td><code>--lg-saturate</code></td><td>How much more saturated what's behind panels and lenses looks, 1.5 by default. Controls take theirs from --lg-field-saturate.</td></tr><tr><td><code>--lg-gain</code></td><td>How much brighter what's behind panels and lenses looks, 1 by default. Controls take theirs from --lg-field-gain.</td></tr><tr><td><code>--lg-press-stretch</code></td><td>Whether a drag stretches and squashes pressed glass: normal, the default, or none.</td></tr><tr><td><code>--lg-corner-shape</code></td><td>The shape of every corner: round, the default, or squircle.</td></tr><tr><td><code>--lg-fill</code></td><td>The accent colour of filled buttons and sliders.</td></tr><tr><td><code>--lg-on</code></td><td>A switch's track when on.</td></tr><tr><td><code>--lg-off</code></td><td>A switch's track when off.</td></tr><tr><td><code>--lg-destructive</code></td><td>The colour of destructive actions.</td></tr><tr><td><code>--lg-foreground</code></td><td>Text and icons on glass.</td></tr></tbody></table></div>
 <p>Glass turns opaque under <code>prefers-reduced-transparency</code> and <code>prefers-contrast: more</code>, and its springs settle at once under <code>prefers-reduced-motion</code>.</p>
 <h3 id="stretch-and-squash">Stretch and squash</h3>
 <p>Pressed and dragged, glass stretches along the drag, squashes across it and follows the pointer a little. To turn that off, set <code>--lg-press-stretch</code> to <code>none</code>: on <code>:root</code> for the whole app. The glass still lights up and grows under the press.</p>

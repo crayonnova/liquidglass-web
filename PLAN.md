@@ -261,11 +261,13 @@ Static files only: no router, no build step. Load order on each page: `../dist/g
   4. [x] **One docs page** (`45f93dd`): every section in `docs/index.html`, the per-page HTML removed, `docs/site.js` uses `BASE = ""`. CI run succeeded.
      - Consequence: the old URLs (`/docs/components/<slug>.html`, `/docs/installation.html`, `/docs/theming.html`) now return 404 on the live site (checked 2026-12-09). No redirects. Acceptable for a fresh project; add stub redirects only if someone links to them.
      - Not verified: browser pass of the single page (the user's).
-- **Phase 4 (2026-12-09): load performance and new backdrops, uncommitted.** See "Phase 4" below. Build, typecheck, docs and the full CI smoke suite pass locally; the working-tree `dist/` and `docs/index.html` are byte-identical to a fresh rebuild. Next: commit and push (brief P4-1).
+- **Phase 4 (2026-12-09): load performance and new backdrops, committed.** See "Phase 4" below. Build, typecheck, docs and the full CI smoke suite pass locally; the working-tree `dist/` and `docs/index.html` are byte-identical to a fresh rebuild. ~~Next: commit and push (brief P4-1).~~ Done: `3ea4cdd`, `793ecd5`, `c76cd7b`, `fd03e6f` (re-checked 2026-12-09 with `git log`).
+- **Phase 5 (2026-12-09): two-tier JS build, committed** in `18a4aca` (0.2.0). After it: `1227149` docs SPA hash router + Lenis (0.3.0), `231e76c` agent config. `main` is 1 commit ahead of `origin/main` (2026-12-09). Working tree: uncommitted **user** changes in `docs/build.mjs` (per-row nav `ICONS`) and the regenerated `docs/index.html`.
+- **Phase 6 (2026-12-09): theme overrides + interactive editor. P6-1 done, uncommitted** (not committed or pushed, per the user). Theme editor second in the Theming section, per-group sections (rows left, live demo right; `data-widget="theme"`), `docs/theme-css.js` (names, groups, file writer), `tools/theme-css.check.mjs` (11 checks, passes; fails when the dark block is dropped). Verified: tsc, `bun run build` (`dist/` unchanged), `node docs/build.mjs` (26 sections, no WARNING), full smoke suite, curl 200. Browser checks: user (see "Phase 6" below). Next: user's browser pass; then P6-2 only if the user wants component knobs (open question 1 stays default: left out).
 
 **Still open across phases** (merged from the "Still open" and "Not verified" notes above). Every browser item is the user's to check; agents only list them in their reports.
 - [x] ~~**Commit and push the rename**~~ Done in `0dbdcf5`; live URLs return 200.
-- **Commit and push Phase 4** (P4-1 below; deployer, only on the user's go-ahead).
+- [x] ~~**Commit and push Phase 4**~~ Done (commits listed above).
 - **Phase 4 browser checks (user):** listed under "Phase 4 → Verification".
 - **Rename browser checks (user):** brand, titles, footer and fork notice; glass bending over marked backdrops (`data-liquidglass-backdrop`); the Theming refraction toggle; theme persistence under the `liquidglass-theme` key; the demo page; the GitHub icon link.
 - [x] ~~**Optional:** run the jsdom smoke tests in CI~~ Done in `0dbdcf5` (both IIFE bundles).
@@ -558,10 +560,193 @@ Before this phase the full min ESM was 160,781 raw (54,387 gz). The +72 B raw / 
 - Browser checks: the user's (see the list below).
 
 ## Status
-Done in the working tree, uncommitted. Nothing committed or pushed.
+~~Done in the working tree, uncommitted.~~ Committed in `18a4aca` (re-checked 2026-12-09).
 
 **Browser checks for the user** (serve with `npx http-server -c-1 .`):
 - Docs page (`docs/index.html?errs`, full bundle): `window.__errs` is `[]`. `demo/index.html` has no `?errs` hook: check its console for errors instead.
 - A core test page with only core markup (buttons, switch, slider, segmented control, tab bar, select, stepper, input, checkbox, spinner, progress, glass) loading `dist/liquidglass.core.iife.min.js`: everything behaves as on full, and `window.__errs` is `[]`.
 - The same core page with a dialog or menu in it: those stay plain markup (not set up), with no errors. This is expected.
 - Try click, drag on slider and switch, keyboard arrows on segmented control and tab bar, and Escape on the select.
+
+---
+
+# Phase 6: User theme overrides + interactive theme editor (planned 2026-12-09)
+
+## Context
+Goal (user): end users tweak the library's `--lg-*` custom properties on the docs Theming section, see it live, and download a separate `.css` file that, loaded after `liquidglass(.min).css`, overrides the defaults (light and dark).
+
+Two parts: (A) audit whether a later stylesheet can override every exposed property, and fix or document what can't; (B) an editor in the Theming section. Planner audit only so far: nothing implemented.
+
+**Working tree warning:** `docs/build.mjs` (new `ICONS` map + `nav()` change) and `docs/index.html` hold uncommitted **user** changes. Build on top of them. Never `git checkout`, `git stash`, `git restore` or reset those files; regenerate `docs/index.html` only with `node docs/build.mjs`.
+
+## Audit findings (evidence read 2026-12-09)
+`src/styles.css` has 678 `--lg-*` references; 101 distinct names are declared, 134 are read via `var()`.
+
+**1. Theme palette: overridable, no blocker.**
+- All theme defaults sit in zero-specificity `:where()` blocks: light `:where(:root, [data-theme="light"])` (`styles.css:1-39`, `48-62`), `@supports (mix-blend-mode: plus-darker)` light (`64-68`), dark `:where([data-theme="dark"])` (`70-121`), OS dark `@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) }` (`123-176`).
+- 51 names: 50 themed (light + dark), 1 theme-independent (`--lg-ease`, light block only). The two dark blocks are identical except for the selector (checked with `diff`).
+- Consequence: any later rule wins, even a zero-specificity one, **but** a plain `:root { --lg-x }` override applies in light *and* dark (it beats the `:where` dark block). A correct override file must carry both schemes (see "Output format").
+- `[data-theme]` works on any element, not just `<html>` (`:where([data-theme="dark"])` matches anything). The docs rely on this: preview stages set `data-theme="dark"` when a backdrop is chosen (`docs/site.js:156-157`). The output must keep that working.
+
+**2. Component-level aliases: not blockers, but they decide which name to edit.** These rules re-point a palette name on the component itself, so a `:root` override of the left-hand name never reaches them; editing the right-hand name does:
+- `--lg-glass`/`--lg-glass-active`/`--lg-saturate`/`--lg-gain`/`--lg-rim-shine` → `--lg-field-*` on `.lg-button` (`367-372`), tab-bar/segmented glass (`540-544`), `.lg-input` (`944-948`), `.lg-toolbar-group` (`3594-3598`), `.lg-select` (`3849-3853`). So the controls' glass is `--lg-field-glass`, not `--lg-glass`.
+- `--lg-glass: var(--lg-surface)` on dialog-over and modal cards (`2184`, `2248`); `--lg-dialog-action*` (`2228-2229`); `--lg-within*` (`4124-4125`); `--lg-scroll-around: var(--lg-glass)` (`2362`).
+- Editor grouping must follow this, with a one-line hint per group (e.g. "Controls (buttons, inputs, selects, toolbars)").
+
+**3. Component-scoped knobs: NOT overridable from `:root` (the real limit).** Declared on component selectors, so an inherited root value loses:
+- `--lg-blur`: `.lg-glass[data-variant=regular]` 16px (`276`), `clear` 0.5px (`280`), menu 12px (`1437`), sheet 16px (`1946`), dialog 16px/30px (`2160`, `2185`), modal 30px (`2249`), sidebar panel 16px (`2916`), tooltip 12px (`3486`). A root `--lg-blur` only reaches default-variant `.lg-glass` (fallback 3px, `202-203`).
+- `--lg-control-size/pad/font` per `data-size` (`329-344`); a root value only reaches unsized controls (fallback 40px, `352`).
+- `--lg-tab-width/height/inset`, `--lg-thumb-inset`, `--lg-lens-grow-x/y` (`513-518`, `664-668`, `873-879`); `--lg-spinner-size` (`3979-3987`); `--lg-sidebar-inset` (`2550`).
+- Minimal fixes, pick one (open question 1): **(a, default for v1)** leave them out of the editor, document "target the component selector, e.g. `.lg-glass[data-variant="regular"] { --lg-blur: 20px }`"; (b) library change: indirect each, e.g. `--lg-blur: var(--lg-blur-regular, 16px)`, adding new public names (API growth, every value needs a name).
+
+**4. Theme-independent hooks: overridable at `:root`.** Read with a fallback and never declared, so root wins: `--lg-corner-shape`, `--lg-off` (`1196`, falls back to `--lg-track`), `--lg-press-stretch` (`engine/press.ts:27`), `--lg-glass-bend`/`-dispersion` (`engine/refraction.ts:30-35`, defaults strength 2, dispersion 0.6), `--lg-glass-depth`, `--lg-glass-zoom`, sizing hooks (`--lg-dialog-width`, `--lg-sidebar-width`, `--lg-sheet-radius`, ...). The documented ones are the `TOKENS` table (`docs/build.mjs:524-535`). v1 editor: the `TOKENS` rows only.
+
+**5. JS: nothing clobbers public vars; some are baked at fit time.**
+- Inline writes are internal only: `--lg-x/-y` (`engine/press.ts:61-62`), `--lg-lift`, `--lg-progress`, `--lg-index`, `--lg-tabs`, `--lg-rest`, `--lg-under` (components), `--lg-edge-top/-bottom`, `--lg-scroll-gutter` (`engine/scroll.ts`), `--lg-rim`, `--lg-rim-bright`, `--lg-filter` (`engine/refraction.ts:311`, `1223-1226`). `--lg-filter` keeps `var(--lg-finish, ...)` (`engine/lens.ts:1361`), so gain/saturate stay live. Exclude all of these from the editor.
+- **Baked:** the rim light is a PNG painted from `--lg-rim-shine`, `--lg-rim-lit` and `--lg-edge` (`engine/refraction.ts:301-304`); bend/dispersion are read at fit (`engine/lens.ts:855-858`); WebKit's drawn glass reads `--lg-blur`/`--lg-gain`/`--lg-saturate` (`engine/drawn.ts:827`, `engine/optics.ts:444-447`).
+- Static override file: fine, it's loaded before the first fit. Load it in `<head>` right after the library CSS, not async.
+- **Live editing:** needs a nudge after each change. Rims repaint on any `data-theme` attribute mutation in the document (`refraction.ts:360-369`, `1015`); drawn glass goes stale only on `<html>` attribute mutations (`drawn.ts:605-606`); `Liquidglass.refit(el)` (`src/auto.ts:44`) re-fits only glass in the `refits` map (`components/simple.ts:7`: set by simple, stepper, toolbar, select, sidebar; not segments, switch, slider). Plan: after each (rAF-throttled) change, re-set the editor preview wrapper's own `data-theme` (same value; MutationObserver still fires) **and** call `refit` on each `.lg-glass` in it.
+- `--lg-lens-shine` is read per hold (`components/segments.ts:205`): live, no nudge needed.
+
+**6. Accessibility media blocks don't fight overrides.** `prefers-reduced-transparency`/`prefers-contrast` (`1836-1876`) set properties, not variables, so they still win.
+
+**7. Docs-only shadowing (expected, not a library bug).** `docs/site.css:39-43` re-points `--lg-sidebar-glass`/`--lg-glass`/`--lg-rim-shine` for the docs sidebar, so the docs shell won't reflect every edit. The editor's own preview is what counts.
+
+**8. Docs load order already matches users'.** `docs/build.mjs:460-463` inlines `dist/liquidglass.min.css` and then `site.css` in `<head>`; a `<style>` appended later sits after both, like a user's `<link>` after the library.
+
+## Output format (decided, open question 4 can revisit)
+Only changed names. Mirror the library's blocks, zero specificity, in this order:
+```css
+/* Liquidglass-web theme. Load after liquidglass(.min).css. */
+:where(:root) { --lg-corner-shape: squircle; }                         /* theme-independent */
+:where(:root, [data-theme="light"]) { --lg-fill: #ff2d55; }
+:where([data-theme="dark"]) { --lg-fill: #ff375f; }
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) { --lg-fill: #ff375f; }
+}
+```
+- Rule: a themed name changed in **either** scheme is written in **both** (the unchanged side carries the library default). Otherwise the light block, being later than the library's dark block, would win in dark mode.
+- Why `:where()`: the user's own rules (`.toolbar { --lg-fill: ... }`) keep winning, as the docs promise ("Set them on any ancestor"). Cost: it must load after the library CSS (stated in the header comment and README). `@layer` won't work: the library is unlayered, and unlayered beats layered.
+- Colours are written as `#rrggbb` when opaque, else `rgb(r g b / a)`.
+
+## Source map (read before editing)
+- `src/styles.css:1-176`: palette blocks (names, light/dark defaults).
+- `docs/build.mjs:524-535` `TOKENS`, `:497` `tokens()`, `:553-579` Theming `section({ id: "theming", ... })`. The user's uncommitted `ICONS`/`nav()` hunk is around `:357-401`: leave it alone.
+- `docs/site.js:193-205` `settingsRow` (native range rows, `.lens-settings`), `:215-284` `prepare()` with the `lens` and `corners` widgets (the pattern to copy: `data-widget` slot → controls + `figure()`), `:8` `refit`, `:156-157` backdrop swatches set `data-theme="dark"` on the stage, `fig.refreshCode()`.
+- `docs/site.css:444-471` `.lens-settings` styles.
+- `src/auto.ts:44` `refit`; `src/engine/refraction.ts:360-369` theme watcher.
+- `package.json`: `"type": "module"`, devDeps `jsdom`, `lightningcss-wasm` (usable by the check; no new deps).
+- `.github/workflows/pages.yml:33` docs step.
+
+## Steps (ordered; P6-1 is one developer run)
+1. [x] **P6-1a `docs/theme-css.js`** (done: `GROUPS`, `LEFT_OUT`, `NAMES`, `colour`, `parseColour`, `themeCss`; the `--lg-off` fallback is a name, `fallback: "--lg-track"`) (new, plain ES module; `.js` so Pages serves a JS MIME and Node treats it as ESM). Exports:
+   - `GROUPS`: `[{ label, hint, vars: [{ name, kind: "color"|"number"|"text"|"select", min?, max?, step?, options?, themed: bool, fallback? }] }]`. Groups: Text; Glass (panels); Controls (`--lg-field-*`, `--lg-placeholder`, `--lg-input-clear`, `--lg-vibrant*`); Accents (`--lg-fill`, `--lg-on`, `--lg-off`, `--lg-destructive`, `--lg-ring`, `--lg-track`, `--lg-rail`); Selection and states (selection, tab-*, lens*, segment-*, highlight, hover, separator, within*, dialog-action*, surface*, shadow, edge, drop); Glass optics (`TOKENS` hooks: bend, dispersion, depth, zoom, rim-shine, press-stretch select `normal|none`, corner-shape select `round|squircle`); Motion (`--lg-ease`, text). Numbers need ranges: `--lg-field-saturate` 0-3, `--lg-field-gain` 0-2, `--lg-field-shine`/`--lg-rim-shine`/`--lg-vibrant-icon` 0-1, `--lg-lens-shine` -2-2, bend -1-3, dispersion 0-3, depth 0.05-1, zoom 1-2. `--lg-tab-vivid` (`#000 8%`, a `color-mix` fragment) and `--lg-vibrant-blend` are `text`.
+   - `themeCss({ any, light, dark }, defaults)` → string (empty string when nothing changed), per "Output format". `defaults` = `{ light: {name: value}, dark: {...} }`, passed in (the page reads them; the check passes fixtures).
+2. [x] **P6-1b `tools/theme-css.check.mjs`** (done: 11 checks; defaults parsed from `src/styles.css`; `lightningcss` input is a Buffer) (new, `node tools/theme-css.check.mjs`, exits 1 on failure, plain `assert`):
+   - no changes → `""`;
+   - light-only `--lg-fill` change → all three themed blocks present, dark ones carry the dark default;
+   - `--lg-corner-shape` only → just the `:where(:root)` block;
+   - output parses with `lightningcss-wasm` without errors;
+   - drift guard: every `GROUPS` name is declared in `src/styles.css` or read via `var()` there / in `src/engine`/`src/components`; every themed name is declared in both the light (`1-68`) and dark (`70-121`) blocks.
+3. [x] **P6-1c editor in `docs/site.js`** (done, not browser-tested; `themeEditor()` + the `prepare()` branch). Follow-up (2026-12-09): one `<details>` per group, rows left and a backdrop demo right (`THEME_DEMO`, by group label), stacked under 760px; Edit/Code tabs replace the figure; Light/Dark, Download and Reset all stay whole-theme.: new `data-widget="theme"` branch in `prepare()`:
+   - Read defaults once, **before** injecting any live style: two hidden probes `<div data-theme="light|dark">` appended to `<body>`, `getComputedStyle(probe).getPropertyValue(name)`; remove probes. Theme-independent hooks use the `fallback` from `GROUPS`.
+   - Controls, native only: colour = `<input type=color>` + alpha `<input type=range>` (0-1); parse a default to rgba with a 2D canvas `fillStyle` round-trip (as `engine/refraction.ts` `parseColour` does); unparseable → `text`. Numbers = range + `<output>` (reuse `settingsRow` look). Select = `<select>`. Text = `<input type=text>`. Each row: name in `<code>`, a changed marker, a per-row reset button. Groups as `<details>` (first open). A Light/Dark segmented toggle picks which scheme the controls edit and which `data-theme` the preview wrapper has.
+   - Preview: `figure()` holding an inner `<div data-theme=...>` with samples: plain `.lg-glass` panel, filled + plain button, destructive button, switch, slider, segmented control, input, checkbox, progress. Inner wrapper, so swatches can still set the stage's own theme.
+   - Live: one `<style id="lg-theme-live">` appended to `<head>`, its text = `themeCss(...)` (the preview tests the exact downloaded file, page-wide). rAF-throttle; then nudge (finding 5).
+   - Code tab (`fig.refreshCode`) shows the same CSS. **Download .css**: `Blob([css], {type: "text/css"})`, `a[download="liquidglass-theme.css"]`, revoke the URL; disabled while nothing changed. **Reset all**: clear changes, empty the style, re-sync controls, nudge.
+   - Load `theme-css.js` with dynamic `import("./theme-css.js")` inside the widget (site.js stays a classic `defer` script).
+   - `// ponytail:` notes: no persistence across reloads; component-scoped knobs (finding 3) not editable; live preview is page-wide.
+4. [x] **P6-1d docs text + layout** (done: Theming's "Theme editor" section, now second after the lead (follow-up 2026-12-09), `site.css` `.theme-*`, README line 69 and a "Not yet supported" bullet): in the Theming `section()` (`docs/build.mjs:553-579`) add `<h2 id="theme-editor">Theme editor</h2>`, a short paragraph (load order, light and dark both written, controls use `--lg-field-*`, component-scoped knobs need their selector, with one example), and `<div data-widget="theme" data-height="420"></div>`. Styles in `docs/site.css` next to `.lens-settings` (grid of rows, wraps under 760px). Add one line to `README.md` after line 69: custom theme file, load order.
+5. [x] **P6-1e (optional) CI** (done: `pages.yml` "Theme file check" step after the docs step; not pushed): add `node tools/theme-css.check.mjs` to the docs step in `.github/workflows/pages.yml:33`. Local file edit only; pushing is the deployer's, on go-ahead.
+6. [ ] Browser checks (user), below.
+7. [ ] Open question 1 resolved (default taken: left out, documented); if (b), a follow-up P6-2 adds the indirection names to `src/styles.css` and the editor.
+
+## Verification (developer runs all; report output)
+- `git diff docs/build.mjs` still contains the user's `ICONS` hunk unchanged.
+- `node tools/theme-css.check.mjs`: exit 0. Then break one assertion on purpose (e.g. drop the dark-default rule) and confirm exit 1; restore.
+- `bunx -p typescript@5.9.3 tsc -p .` clean; `bun run build` exit 0 (no `src/` change expected, `git status dist/` clean).
+- `node docs/build.mjs`: `sections: 26`, no `WARNING`; `grep -c 'data-widget="theme"' docs/index.html` = 1.
+- Smoke as CI: all `tools/smoke` modules + `--examples` for all slugs against `dist/liquidglass.iife.js` (unchanged behaviour).
+- Local serve (`bunx http-server -c-1 .`), curl 200 for `/docs/index.html` and `/docs/theme-css.js` (and its `Content-Type` is JavaScript).
+- No browser automation by agents.
+
+**Browser checks for the user** (pending; serve with `bun run preview`, open `docs/index.html#/theming?errs`):
+- `window.__errs` is `[]` after opening Theming and using the editor.
+- Change `--lg-fill` in Light: filled button, slider and checkbox recolour at once; switch the toggle to Dark: dark default still shown; switch the site theme too.
+- Change `--lg-field-glass` and `--lg-rim-shine`/`--lg-field-shine`: glass tint and rim light update without a reload (tests the nudge), in Chrome and Safari.
+- Bend/dispersion sliders change the bend over a backdrop swatch (Chrome; Safari over `data-liquidglass-backdrop`).
+- Per-row reset and Reset all restore defaults; Download is disabled with no changes.
+- Download, then a blank page with `liquidglass.min.css`, the downloaded file, the script and a few components: values apply in light, with `<html data-theme="dark">`, and with OS dark mode and no `data-theme`; a nested `data-theme="light"` box inside dark shows light values.
+- Swapping the `<link>` order (theme before library) breaks it, as documented.
+- Keyboard: every control reachable and labelled; colour inputs work on mobile Safari.
+
+### Follow-up 2 (2026-12-09): lg controls, Glass as the hero (done, not browser-tested)
+Supersedes P6-1c's "Controls, native only" bullet and P6-1d's layout note (the rest of P6-1 stands).
+1. [x] **Rows are library controls.** Numbers: `.lg-slider` (the library's slider; a value set from script fires `change`, which the slider reads). Selects (2-3 options): `.lg-segmented`, `data-size="sm"`. Text: `.lg-glass.lg-input`. Colour: native `<input type=color>` in a 44x28 `.theme-swatch` (round, library edge and shadow), alpha as an lg slider. Reset per row: `.lg-glass.lg-button` `data-size="sm"`. Rows use the Glass page's `.lens-settings` look (name and value over the control, one column). Stepper and switch not used: no whole-number or on/off value (ponytail in `site.js`).
+2. [x] **Glass is the first section (open), the hero.** A lens over `backdrops/ribbons.webp` in a marked container (`.theme-lens-scene[data-liquidglass-backdrop]`, sample text at its top; the lens is a sibling, since a marked backdrop can't contain what's behind it). Stage 460px tall, 1.7fr; beside it the lens's values: Size, Radius (corner radius, lens-local %), Frost (lens-local `--lg-blur`), then the theme values: tint `--lg-glass`, `--lg-saturate`, `--lg-gain`, `--lg-corner-shape`, `--lg-glass-bend`, `--lg-glass-dispersion`, `--lg-glass-depth`, `--lg-glass-zoom`, `--lg-rim-shine`, `--lg-rim-lit`, `--lg-edge`. Below: the panels' rows (active, clear, clear-active, sidebar glass, surface, surface edge, drop, shadow, press-stretch) over the Glass demo. Lens drag and arrow keys: `draggable()`, extracted from the Glass page's lens (same code path there).
+3. [x] **Lens shows theme values, not the Glass page's tuning.** The Glass page's lens sets bend 1.7, dispersion 1.4, zoom 1.29, depth 0.55 inline; the editor's lens reads the theme (library defaults: 2, 0.6, 1, 0.6) so a change to any of them shows on it. No inline `--lg-glass`, `--lg-rim-shine` or `--lg-filter` on the editor's lens.
+4. [x] **Names added** (`docs/theme-css.js`, rows in TOKENS for `docs/build.mjs`): `--lg-rim-lit` (select `edge|along`, default `edge`, unthemed), `--lg-saturate` (0-3, 1.5), `--lg-gain` (0-2, 1), both unthemed: read by panels and lenses (`.lg-glass` finish), not by controls, which take `--lg-field-*`. `--lg-glass-zoom` default 1. "Glass optics" group merged into Glass (`hero: true`, `lens: true` per var). Group order: Glass, Text, Controls, Accents, Selection and states, Motion. `--lg-blur` still left out (finding 3).
+5. [x] **Refit scope.** `apply()` refits the demos' and the lens's glass only, not every row's control (60+ glass controls per change would be heavy). Noted as a ponytail.
+6. [x] **Colour guard.** A colour is a colour input only if both schemes parse (was light only: a dark value the canvas couldn't read would throw on Light/Dark). An unreadable value keeps its text.
+
+Verified (developer): `node tools/theme-css.check.mjs` 11/11; `bunx --bun tsc -p .` exit 0; `bun run build` exit 0; `node docs/build.mjs` sections 26, no WARNING; `bun tools/smoke.mjs ahead combobox context-menu dialog menu modal rename scroll-area segmented select sheet sidebar stepper tab-bar toolbar` all PASS; curl 200 (with MIME types) for docs/index.html, site.js, site.css, theme-css.js, dist css/js, ribbons and prism backdrops. jsdom harness (in `/tmp`, not committed): the real `dist/liquidglass.iife.js` + the real `docs/site.js` with its `import()` pointed at `theme-css.js`: 61 rows, 146 library-set-up controls, bend slider writes `:where(:root)`, tint writes all three themed blocks, segmented writes corner shape, Dark toggle sets the lens's `data-theme`, per-row reset disables itself, lens moves by arrow keys and resizes from its Size slider, Code view matches the live text, Reset all empties it; no errors. The Glass page's lens: mounts, moves with shift+arrow, Size resizes it. jsdom has no layout, no real pointers, no WebGL: none of the visuals below were checked by an agent.
+
+Browser checks (user, `docs/index.html#/theming?errs`; `window.__errs` is `[]`):
+- Glass hero: the lens sits centre of a 460px stage over the ribbons; the sample text is at the top. Drag it across the text: the words bend and split (Chrome; Safari needs the marked container, which is the scene).
+- Change `--lg-glass-bend` to 3 and to -1: the lens's rim bends more or inverts, at once; `--lg-glass-dispersion` 0 kills the colour split; `--lg-glass-depth` 1 gives a dome; `--lg-glass-zoom` 2 magnifies the text.
+- Radius to 0 with Corner shape squircle: the lens becomes a rounded square with squircle corners; back to round, 50%, a circle.
+- Tint: pick a colour, alpha slider; the lens and the Panels demo recolour. `--lg-rim-shine` 1 brightens the rim; `--lg-rim-lit` along vs edge changes the rim's light.
+- `--lg-saturate` 0 and `--lg-gain` 0.5 darken and grey what's behind the lens.
+- Size and Frost on the lens: size 80-240; frost above 0 blurs the text under it.
+- Light/Dark: the lens and demos switch scheme; the rows show the other scheme's values.
+- Every row: a slider moves its thumb and updates its number; a colour opens the native picker and the swatch matches; a select's thumb slides; a text field edits. Per-row Reset returns each (disabled when unchanged); Reset all clears all rows and empties Download.
+- Keyboard: Tab through the rows; arrows on a slider and a segmented control; Enter/Space on Reset; arrows move the focused lens by 10px, Shift by 40px.
+- Download with a change: the file has `:where(:root) { --lg-glass-bend ... }` and `--lg-saturate` etc. Load it after `liquidglass.min.css` on a blank page.
+- Performance: Theming now has ~60 rows with library controls (~146 enhanced). Note the scroll and the first open of Theming; if it stutters, the rows' lazy enhancement is the next step.
+- Dark mode: text on the sample stays legible; the swatches show the right colour in both schemes.
+
+# Phase 7: Engine per-frame cost (2026-12-09, uncommitted)
+
+Evidence: a Chrome trace of `docs/#/theming` (4.2s). Main thread busy 1831ms with 0 long tasks, but 77 of 434 frames dropped. 335ms of forced UpdateLayoutTree in 509 events inside script; `getBoundingClientRect` 383ms self; Layerize 375ms. The hot path was `refraction.ts`'s per-frame `ask()` loop: every registered `still()` read its glass's rect and walked every ancestor of its content (`getComputedStyle`, rect, offset size), each frame, for every glass on the page, on screen or not, and `findBackdrop` queried every ancestor.
+
+Changed (`src/engine/refraction.ts`; `dist/` rebuilt; no other source touched):
+1. **Per-frame read cache** (`Reads`, `cached`, `rectOf`, `styleOf`, `offsetOf`, `marksWithin`, around l.485–512). `ask` makes one `Reads` per frame; `visibleBox` (l.605), `upright` (l.582), `reach` (l.657) and `findBackdrop` (l.667) read through it, so each element is measured once per frame however many glass stand over it.
+2. **Read-then-write frame** (`later`, l.699; `ask`, l.707). `still()` only reads. When it finds the content has changed (`standsWithin` differs), it queues `find` with `later`. `ask` runs every glass's `still()` first, drops the cache, then runs the queued `find`s. Writes from one glass no longer land between another's reads in the common frame.
+3. **Glass off screen isn't asked** (`Watch`, l.685; `view`/`unview`/`shown`, l.732–770; `onMoved(element, still)`, l.771). One shared `IntersectionObserver` with `rootMargin: "100%"` (a screen either side) sets each watch's `visible`. Glass that comes back is `stale`: its next `still` runs with `stood` reset, so it re-checks. `ask` ends its rAF loop when no watch is visible; the observer restarts it. No `IntersectionObserver` (jsdom, old browsers): every glass is asked, as before.
+4. **The lens follow loop obeys the same rule** (`Following`, `follow`, l.874–892). `follow()` was a second per-frame loop (`lens.update()` re-renders a content's surface) running for every filtered lens whatever the glass's position. Now it updates the first on-screen lens of each content and stops when none is on screen. Visibility change restarts it (`view`).
+5. **Headless check** `tools/smoke/glass-watch.mjs`: stubs `IntersectionObserver` and `getBoundingClientRect` (`data-rect`) and counts reads and frames. Asserts: an ancestor is read once per frame for 3 glass (not 3×depth); off screen it's read 0 times and 0 frames are requested in 400ms; back on screen it's asked again within 3 frames. It fails on the pre-change bundle (no observer).
+
+Bundle delta (min, `bun run build`, same tree except `refraction.ts`):
+
+| file | before raw / gz | after raw / gz |
+|---|---|---|
+| `liquidglass.min.js` (full) | 160853 / 54428 | 162140 / 54920 (+1287 / +492) |
+| `liquidglass.core.min.js` | 102797 / 36718 | 104084 / 37263 (+1287 / +545) |
+| `liquidglass.iife.min.js` | 161448 / 54720 | 162735 / 55221 (+1287 / +501) |
+| `liquidglass.core.iife.min.js` | 103392 / 37023 | 104679 / 37586 (+1287 / +563) |
+
+Expected effect on the trace (not measured yet; re-record to confirm): UpdateLayoutTree and `getBoundingClientRect` inside script should drop sharply, since reads are shared per frame and off-screen glass costs nothing; script time per frame should fall with the number of glass off screen (on the Theming page, most of its ~146 enhanced controls); Layerize is not targeted directly, and may fall only if fewer writes invalidate layers.
+
+Verified (main session): `bunx --bun tsc -p .` exit 0; `bun run build` exit 0; `node docs/build.mjs` 26 sections, 0 warnings, `docs/index.html` byte-identical to before; `bun tools/smoke.mjs` with all 16 modules (incl. `glass-watch`) PASS on `dist/liquidglass.iife.js` and `dist/liquidglass.iife.min.js`; `--examples` for all 23 slugs: 40/40 PASS on both full bundles; core modules (`segmented select stepper tab-bar rename`) PASS and core `--examples` 20 PASS / 20 SKIP (full-only) on both core bundles. `glass-watch` fails against the pre-change bundle.
+
+Not verified: the curl 200 check (the static server was blocked by the permission classifier; files are on disk); the trace re-record; any browser behaviour, visual or timing. No browser was driven.
+
+Risks:
+- Glass is now polled from an IntersectionObserver callback, a frame behind a scroll. Fast scrolls may show a glass's rim or bend one frame late at the margin; the one-screen margin makes that unlikely.
+- `follow()` no longer places an off-screen lens; it's placed when the glass nears the screen. A lens that was placed for an old position is stale until then (not visible).
+- The read-then-write split is partial: `find` still reads what it writes, so a frame with many changed glass can still force layouts (see ponytail).
+
+ponytail (in `refraction.ts`, not yet listed in README: README is uncommitted user work, so not touched):
+- `find`'s own reads still interleave with other glass's writes; add when a frame with many changed glass shows forced layouts in a trace.
+- Visibility is IntersectionObserver's, a frame late at the margin, not a per-frame rect test; add a wider margin when fast scrolls show glass late.
+- An off-screen lens isn't re-placed until its glass nears the screen; add when a fast scroll shows one late.
+
+Browser checks (user): re-record the same Theming trace (`docs/#/theming`, same 4.2s scroll/interaction as before, Chrome, DevTools Performance) and compare with `node /tmp/traceana/an.mjs <trace.json>`. Expected: forced layout inside script well below 335ms; `getBoundingClientRect` self well below 383ms; dropped frames well below 77/434. Also on `docs/index.html#/theming?errs` (`window.__errs` must be `[]`): the glass hero's lens moves under the pointer, and bends and splits the sample text while dragged; scroll the page and the rows under the lens stay bent; a Panels-demo glass in a scroll area updates its rim as its content scrolls under it; a dialog or menu with glass opens, and its glass is bent on open; with a glass scrolled out of the view and back, its bend is right at once (no stale rim or content); switch the Light/Dark theme and the glass repaints; Escape closes any open popover. Verify 0 long-task regressions and that nothing spins when the page is idle (DevTools: no animation frames requested with nothing on screen).
+
+## Open questions (for the user)
+Decided by the user (2026-12-09): all five at the plan defaults. Deviation found while building: `--lg-blur` is in the documented TOKENS rows but is declared per variant on component selectors, so decision 1 (exclude) wins and it's listed in `LEFT_OUT`, not the editor.
+1. **Component-scoped knobs** (finding 3: per-variant blur, control sizes, tab and spinner sizes): leave out and document selectors (default), or add indirection names to the library (API growth)?
+2. **Live preview scope**: page-wide `<style>` (default; tests the real file, also recolours the docs chrome) or confined to the editor preview?
+3. **Persistence / import**: keep edits in `localStorage`, or paste an existing theme file back in? Default: neither in v1.
+4. **Output specificity**: zero-specificity `:where()` mirror (default; must load after the library, user rules still win) or plain selectors that win regardless of order (`[data-theme]` 0,1,0 and `:root:not(...)` 0,2,0; would beat users' own root-level rules)?
+5. **Scope of names**: v1 = 51 palette names + `TOKENS` hooks. Also expose undocumented sizing hooks (`--lg-dialog-width`, `--lg-sidebar-width`, `--lg-sheet-radius`, ...)?

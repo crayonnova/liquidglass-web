@@ -2853,7 +2853,20 @@ function refitting(element, fit, properties, sized, resized, patient = false, ea
 var NONE = { refit() {}, stop() {} };
 var refractsBackdrop = () => /Chrom(?:e|ium)\//.test(navigator.userAgent);
 var MARK = "data-liquidglass-backdrop";
-var boxes2 = null;
+var reads = null;
+function cached(pick, key, read) {
+  const map = reads && pick(reads);
+  if (!map)
+    return read();
+  let value = map.get(key);
+  if (value === undefined)
+    map.set(key, value = read());
+  return value;
+}
+var rectOf = (element) => cached((all) => all.rects, element, () => element.getBoundingClientRect());
+var styleOf = (element) => cached((all) => all.styles, element, () => getComputedStyle(element));
+var offsetOf = (element) => cached((all) => all.offsets, element, () => [element.offsetWidth, element.offsetHeight]);
+var marksWithin = (node) => cached((all) => all.marks, node, () => [...node.querySelectorAll(`[${MARK}]`)]);
 function parts(text, at) {
   const found = [];
   let depth = 0;
@@ -2920,7 +2933,7 @@ function insets(path, wide, tall) {
 function upright(node) {
   let [a, b, c, d] = [1, 0, 0, 1];
   for (;node; node = node.parentElement) {
-    const { transform = "", rotate = "", scale = "" } = getComputedStyle(node);
+    const { transform = "", rotate = "", scale = "" } = styleOf(node);
     const matrix = transform.slice(transform.indexOf("(") + 1).split(",").map(parseFloat);
     let [p = 1, q = 0, r = 0, s = 1] = transform.startsWith("matrix3d") ? [matrix[0], matrix[1], matrix[4], matrix[5]] : transform.startsWith("matrix") ? matrix : [];
     const [wide = 1, tall = wide] = scale.split(" ").map(parseFloat).filter(isFinite);
@@ -2937,12 +2950,12 @@ function upright(node) {
 }
 var REPLACED = /^(img|video|canvas|svg)$/i;
 function visibleBox(element) {
-  const kept = boxes2?.get(element);
+  const kept = reads?.boxes.get(element);
   if (kept)
     return kept;
-  let { left, top, right, bottom } = element.getBoundingClientRect();
+  let { left, top, right, bottom } = rectOf(element);
   for (let node = element;node && node !== document.documentElement; node = node.parentElement) {
-    const style = getComputedStyle(node);
+    const style = styleOf(node);
     const cut = style.clipPath && style.clipPath !== "none" ? style.clipPath : "";
     const kept = node === element ? "" : `${style.overflow} ${style.overflowX} ${style.overflowY} ${style.contain} ${style.contentVisibility}`;
     const undrawn = style.contentVisibility === "hidden" && (node !== element || REPLACED.test(node.tagName));
@@ -2950,9 +2963,10 @@ function visibleBox(element) {
       continue;
     if (undrawn)
       right = left;
-    const clip = node.getBoundingClientRect();
-    const wide = node.offsetWidth || clip.width;
-    const tall = node.offsetHeight || clip.height;
+    const clip = rectOf(node);
+    const [offsetWide, offsetTall] = offsetOf(node);
+    const wide = offsetWide || clip.width;
+    const tall = offsetTall || clip.height;
     let sides = insets(cut, wide, tall);
     if (sides.some(Boolean) && !upright(node))
       sides = [0, 0, 0, 0];
@@ -2963,7 +2977,7 @@ function visibleBox(element) {
     bottom = Math.min(bottom, clip.bottom - below);
   }
   const box = new DOMRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
-  boxes2?.set(element, box);
+  reads?.boxes.set(element, box);
   return box;
 }
 function standsWithin(box, candidate) {
@@ -2975,11 +2989,11 @@ var extent = (element) => {
   const held = element.parentElement;
   return held?.hasAttribute("data-lg-extent") ? held : null;
 };
-function reach(element, box = element.getBoundingClientRect()) {
+function reach(element, box = rectOf(element)) {
   const held = extent(element);
   if (!held)
     return box;
-  const to = held.getBoundingClientRect();
+  const to = rectOf(held);
   const left = Math.min(box.left, to.left);
   const top = Math.min(box.top, to.top);
   return new DOMRect(left, top, Math.max(box.right, to.right) - left, Math.max(box.bottom, to.bottom) - top);
@@ -2988,7 +3002,7 @@ function findBackdrop(element) {
   const box = reach(element);
   const behind = (candidate) => !candidate.contains(element) && !element.contains(candidate) && !(candidate instanceof SVGElement && candidate.ownerSVGElement) && standsWithin(box, candidate);
   for (let node = element.parentElement;node && node !== document.documentElement; node = node.parentElement) {
-    const found = [...node.querySelectorAll(`[${MARK}]`)].find(behind);
+    const found = marksWithin(node).find(behind);
     if (found)
       return found;
   }
@@ -2996,19 +3010,81 @@ function findBackdrop(element) {
 }
 var standing = new Set;
 var asking = 0;
-function ask() {
-  boxes2 = new Map;
-  for (const still of [...standing])
-    still();
-  boxes2 = null;
-  cancelAnimationFrame(asking);
-  asking = standing.size ? requestAnimationFrame(ask) : 0;
+var writes = null;
+function later2(write) {
+  if (writes)
+    writes.add(write);
+  else
+    write();
 }
-function onMoved(still) {
-  standing.add(still);
+function ask() {
+  asking = 0;
+  reads = { rects: new Map, styles: new Map, offsets: new Map, marks: new Map, boxes: new Map };
+  writes = new Set;
+  for (const watch of [...standing]) {
+    if (!watch.visible || !standing.has(watch))
+      continue;
+    const stale = watch.stale;
+    watch.stale = false;
+    watch.still(stale);
+  }
+  const due = writes;
+  reads = writes = null;
+  for (const write of due)
+    write();
+  cancelAnimationFrame(asking);
+  asking = [...standing].some((watch) => watch.visible) ? requestAnimationFrame(ask) : 0;
+}
+var viewer;
+var viewed = new Map;
+function shown(element) {
+  const watched = viewed.get(element);
+  return !watched || [...watched].some((watch) => watch.visible);
+}
+function view(watch) {
+  if (typeof IntersectionObserver === "undefined")
+    return;
+  viewer ??= new IntersectionObserver((entries) => {
+    let entered = false;
+    for (const { target, isIntersecting } of entries) {
+      for (const each of viewed.get(target) ?? []) {
+        if (each.visible === isIntersecting)
+          continue;
+        each.visible = isIntersecting;
+        if (isIntersecting)
+          each.stale = entered = true;
+      }
+    }
+    if (!entered)
+      return;
+    asking ||= requestAnimationFrame(ask);
+    if (followed.size)
+      following ||= requestAnimationFrame(follow);
+  }, { rootMargin: "100%" });
+  const watched = viewed.get(watch.element);
+  if (watched)
+    return void watched.add(watch);
+  viewed.set(watch.element, new Set([watch]));
+  viewer.observe(watch.element);
+}
+function unview(watch) {
+  const watched = viewed.get(watch.element);
+  if (!watched)
+    return;
+  watched.delete(watch);
+  if (watched.size)
+    return;
+  viewed.delete(watch.element);
+  viewer?.unobserve(watch.element);
+}
+function onMoved(element, still) {
+  const watch = { element, still, visible: true, stale: false };
+  standing.add(watch);
+  view(watch);
   asking ||= requestAnimationFrame(ask);
   return () => {
-    standing.delete(still);
+    standing.delete(watch);
+    unview(watch);
     if (standing.size)
       return;
     cancelAnimationFrame(asking);
@@ -3092,9 +3168,15 @@ function onBackdropChange(found) {
 var followed = new Map;
 var following = 0;
 function follow() {
-  for (const lenses of followed.values())
-    lenses.values().next().value?.update();
-  following = followed.size ? requestAnimationFrame(follow) : 0;
+  let live = false;
+  for (const lenses of followed.values()) {
+    const first = [...lenses].find(({ glass }) => shown(glass));
+    if (!first)
+      continue;
+    live = true;
+    first.lens.update();
+  }
+  following = live ? requestAnimationFrame(follow) : 0;
 }
 function bend(element, source) {
   const whole = drawsWhole(source);
@@ -3104,7 +3186,8 @@ function bend(element, source) {
     let lenses = followed.get(source);
     if (!lenses)
       followed.set(source, lenses = new Set);
-    lenses.add(made);
+    const entry = { lens: made, glass: element };
+    lenses.add(entry);
     following ||= requestAnimationFrame(follow);
     return {
       setActive: made.setActive,
@@ -3112,7 +3195,11 @@ function bend(element, source) {
       refit: made.refit,
       destroy() {
         const lenses = followed.get(source);
-        lenses?.delete(made);
+        if (lenses) {
+          for (const each of lenses)
+            if (each.lens === made)
+              lenses.delete(each);
+        }
         if (lenses && !lenses.size)
           followed.delete(source);
         made.destroy();
@@ -3194,7 +3281,9 @@ function refract(element, { selection = false, bendsBackdrop = true } = {}) {
     let bare = false;
     let stopStanding;
     let stood = [];
-    const still = () => {
+    const still = (stale) => {
+      if (stale)
+        stood = [];
       const content = source ?? left;
       const box = reach(element);
       const from = visibleBox(content);
@@ -3205,7 +3294,7 @@ function refract(element, { selection = false, bendsBackdrop = true } = {}) {
       if (!source && !content.getClientRects().length)
         return void (left = null, hold(null));
       if (standsWithin(box, content) !== !!source)
-        find();
+        later2(find);
     };
     const hold = (next) => {
       if (source)
@@ -3220,7 +3309,7 @@ function refract(element, { selection = false, bendsBackdrop = true } = {}) {
       if (!(source ?? left))
         stopStanding = void stopStanding?.();
       else
-        stopStanding ??= onMoved(still);
+        stopStanding ??= onMoved(element, still);
     };
     const find = () => {
       const found = behind();

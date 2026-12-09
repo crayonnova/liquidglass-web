@@ -354,6 +354,37 @@ const PAGES = [
 const svg = (d, extra = "") => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"${extra}>${d}</svg>`;
 const GITHUB = "M6 13c-3 1-3-1.500-4-2m8 4v-2.500c0-.800.100-1.300-.400-1.800 1.800-.200 3.700-.900 3.700-4 0-.800-.300-1.600-.900-2.200.100-.600.100-1.500-.200-2.200 0 0-.700-.200-2.300.900a7.800 7.800 0 0 0-4 0C4.300 1.600 3.600 1.800 3.600 1.800c-.300.700-.300 1.600-.200 2.200A3.300 3.300 0 0 0 2.500 6.200c0 3.100 1.900 3.800 3.700 4-.400.400-.400 1-.300 1.800V15";
 
+// One 18×18 stroke icon per nav row, drawn for its component (the sidebar sizes and colours the svg). Keyed by PAGES id.
+const icon = (d) => `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICONS = {
+  introduction: `<path d="M9 5.250C7.500 4.200 5.500 3.900 3 4.200v9.300c2.500-.3 4.500 0 6 1.050 1.500-1.050 3.500-1.350 6-1.050V4.200c-2.500-.3-4.500 0-6 1.050zM9 5.250v9.300"></path>`,
+  installation: `<path d="M9 2.500v8.500M5.500 7.500 9 11l3.500-3.500"/><path d="M3 11.500v2.500a1.500 1.500 0 0 0 1.500 1.500h9a1.500 1.500 0 0 0 1.500-1.500v-2.500"/>`,
+  theming: `<circle cx="9" cy="9" r="6.500"/><path d="M9 2.500a6.500 6.500 0 0 0 0 13z" fill="currentColor"/>`,
+  glass: `<rect x="2.500" y="4.500" width="13" height="9" rx="3"/><path d="M5.500 7.500h3.500"/>`,
+  button: `<rect x="2" y="5.500" width="14" height="7" rx="3.500"/><path d="M6.500 9h5"/>`,
+  switch: `<rect x="1.500" y="5" width="15" height="8" rx="4"/><circle cx="12.500" cy="9" r="2.500"/>`,
+  slider: `<path d="M2.500 9h13"/><circle cx="11" cy="9" r="2.250" fill="currentColor"/>`,
+  "segmented-control": `<rect x="2" y="5" width="14" height="8" rx="2.500"/><path d="M6.500 5v8M11.500 5v8"/>`,
+  "tab-bar": `<rect x="2" y="11" width="14" height="4.500" rx="2.250"/><path d="M5.500 4.500h7"/><circle cx="6" cy="13.250" r=".900" fill="currentColor"/><circle cx="9" cy="13.250" r=".900" fill="currentColor"/><circle cx="12" cy="13.250" r=".900" fill="currentColor"/>`,
+  menu: `<circle cx="9" cy="9" r="6.500"/><circle cx="5.500" cy="9" r=".900" fill="currentColor"/><circle cx="9" cy="9" r=".900" fill="currentColor"/><circle cx="12.500" cy="9" r=".900" fill="currentColor"/>`,
+  "context-menu": `<path d="M4 2.500 8.500 14.500l1.800-4.700 4.700-1.800z"/>`,
+  sheet: `<rect x="2.500" y="6" width="13" height="9.500" rx="3"/><path d="M7 3.500h4"/>`,
+  dialog: `<rect x="2.500" y="3" width="13" height="12" rx="2.500"/><path d="M5.500 7h7M6 12h2.500M9.500 12h2.500"/>`,
+  modal: `<rect x="2.500" y="3" width="13" height="12" rx="2.500"/><path d="M2.500 6.500h13M5 9.500h8M5 12h5"/>`,
+  sidebar: `<rect x="2.500" y="3" width="13" height="12" rx="2.500"/><path d="M7 3v12"/>`,
+  toolbar: `<rect x="2" y="3" width="14" height="4" rx="2"/><circle cx="5" cy="5" r=".800" fill="currentColor"/><path d="M8 5h5M4 12.500h10"/>`,
+  "scroll-area": `<path d="M4.500 5.500h6M4.500 9h6M4.500 12.500h6"/><path d="M14 4v5"/>`,
+  input: `<rect x="2" y="4.500" width="14" height="9" rx="2.500"/><path d="M6 7v4"/>`,
+  "search-field": `<circle cx="8" cy="8" r="5"/><path d="M12 12l3.500 3.500"/>`,
+  checkbox: `<rect x="2.500" y="2.500" width="13" height="13" rx="3.500"/><path d="M5.500 9.250 8 11.750l4.500-5"/>`,
+  combobox: `<rect x="2" y="4.500" width="14" height="9" rx="2.500"/><path d="M5 9h5"/><path d="M11.500 7.500 13 9l1.500-1.500"/>`,
+  "radio-group": `<circle cx="9" cy="9" r="6.500"/><circle cx="9" cy="9" r="2.500" fill="currentColor"/>`,
+  stepper: `<path d="M3.500 9h3.500M11.500 9h3.500M13.250 7.250v3.500"/>`,
+  select: `<rect x="2" y="5" width="14" height="8" rx="4"/><path d="M7 7.500 9 5.500l2 2M7 10.500l2 2 2-2"/>`,
+  progress: `<rect x="2" y="7.500" width="14" height="3" rx="1.500"/><path d="M3.500 9h6"/>`,
+  spinner: `<path d="M9 2.500a6.500 6.500 0 1 0 6.500 6.500"/>`,
+};
+
 // The site is built from its own components: a Sidebar of links (static, so it is there before any script runs),
 // a Toolbar over the page, a Scroll Area for the list. docs/site.js adds the filter, the theme and the title reveal.
 function nav() {
@@ -363,8 +394,11 @@ function nav() {
           <div class="lg-sidebar-group">
             <div class="lg-sidebar-group-label">${section}</div>
             <div class="lg-sidebar-group-content"><ul class="lg-sidebar-menu">${PAGES.filter((p) => p.section === section)
-              .map((p) => `
-              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/${p.id}" data-value="${p.id}"><span>${esc(p.title)}</span></a></li>`)
+              .map((p) => {
+                if (!ICONS[p.id]) throw new Error(`docs/build.mjs: no nav icon for "${p.id}"`);
+                return `
+              <li class="lg-sidebar-menu-item"><a class="lg-sidebar-menu-button" href="#/${p.id}" data-value="${p.id}">${icon(ICONS[p.id])}<span>${esc(p.title)}</span></a></li>`;
+              })
               .join("")}
             </ul></div>
           </div>`,
@@ -494,6 +528,9 @@ const TOKENS = [
   ["--lg-glass-dispersion", "How far the rim splits colours. 0 turns it off."],
   ["--lg-glass-zoom", "Over a picture, how much the glass magnifies it about its centre. 1 by default. Glass only."],
   ["--lg-rim-shine", "How bright the light on the rim is, from 0 to 1."],
+  ["--lg-rim-lit", "How a panel's rim is lit: along lights it along its edge, as the controls' are; the default, edge, draws the --lg-edge line instead. Controls keep their own."],
+  ["--lg-saturate", "How much more saturated what's behind panels and lenses looks, 1.5 by default. Controls take theirs from --lg-field-saturate."],
+  ["--lg-gain", "How much brighter what's behind panels and lenses looks, 1 by default. Controls take theirs from --lg-field-gain."],
   ["--lg-press-stretch", "Whether a drag stretches and squashes pressed glass: normal, the default, or none."],
   ["--lg-corner-shape", "The shape of every corner: round, the default, or squircle."],
   ["--lg-fill", "The accent colour of filled buttons and sliders."], ["--lg-on", "A switch's track when on."], ["--lg-off", "A switch's track when off."],
@@ -519,7 +556,12 @@ ${code(`<html data-theme="dark">`)}`,
 section({
   id: "theming", title: "Theming",
   lead: "Every colour and every property of the glass is a CSS custom property. Set them on any ancestor.",
-  body: `${code(`.toolbar {\n  --lg-fill: #ff2d55;\n  --lg-glass: rgb(255 255 255 / 0.2);\n  --lg-glass-dispersion: 1;\n}`)}
+  body: `<h2 id="theme-editor">Theme editor</h2>
+<p>Change a value and the page changes at once. The Glass section's lens shows glass over a picture as you change it; each other section's demo shows its own group. Download the result as a <code>.css</code> file and load it <em>after</em> the library's stylesheet. Light and dark are both written, so a change to one scheme leaves the other at its default.</p>
+${code(`<link rel="stylesheet" href="liquidglass.min.css">\n<link rel="stylesheet" href="liquidglass-theme.css">`)}
+<p>The file's rules have zero specificity, so your own rules still win over it. Controls take their glass from <code>--lg-field-*</code>, and the palette's <code>--lg-glass</code> is for panels. Blur, control and tab sizes, and the spinner's size are set per component, not on <code>:root</code>: target the component's selector, as in <code>${esc('.lg-glass[data-variant="regular"] { --lg-blur: 20px; }')}</code>. The editor leaves those out.</p>
+<div data-widget="theme"></div>
+${code(`.toolbar {\n  --lg-fill: #ff2d55;\n  --lg-glass: rgb(255 255 255 / 0.2);\n  --lg-glass-dispersion: 1;\n}`)}
 ${tokens()}
 <p>Glass turns opaque under <code>prefers-reduced-transparency</code> and <code>prefers-contrast: more</code>, and its springs settle at once under <code>prefers-reduced-motion</code>.</p>
 <h2 id="stretch-and-squash">Stretch and squash</h2>
