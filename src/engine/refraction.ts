@@ -286,6 +286,14 @@ function swapRim(element: HTMLElement, url: string): void {
 // is changing from frame to frame; `kept` is glass whose rim is only changing
 // colour, which keeps the one it has until the next can be painted.
 function paintRim(element: HTMLElement, moving = false, kept = false): void {
+  const url = rimOf(element, moving);
+  if (!url) return;
+  if (kept && element.hasAttribute("data-rim") && !refractsBackdrop()) return swapRim(element, url);
+  putRim(element, url);
+}
+
+/** The rim's picture: reads only (style and layout), writes nothing. */
+function rimOf(element: HTMLElement, moving = false): string | undefined {
   const style = getComputedStyle(element);
   const shape = shapeOf(element, style);
   palette ??= document.createElement("canvas").getContext("2d");
@@ -295,12 +303,29 @@ function paintRim(element: HTMLElement, moving = false, kept = false): void {
   // A rim lit along it has its edge drawn outside it, by styles.css.
   const edge = style.getPropertyValue("--lg-rim-lit").trim() === "along" ? null : parseColour(palette, style.getPropertyValue("--lg-edge").trim() || "transparent");
   const density = Math.min(devicePixelRatio || 1, 3);
-  const url = (moving ? slicedRim : rimPicture)(shape, shine, edge, density);
-  if (!url) return;
-  if (kept && element.hasAttribute("data-rim") && !refractsBackdrop()) return swapRim(element, url);
+  return (moving ? slicedRim : rimPicture)(shape, shine, edge, density);
+}
+
+function putRim(element: HTMLElement, url: string): void {
   awaited.delete(element);
   element.style.setProperty("--lg-rim", `url("${url}")`);
   element.setAttribute("data-rim", "");
+}
+
+// Glass set up together (a page's worth at load) is first painted together, in
+// a microtask, still ahead of the first paint: every read, then every write.
+// Painted one by one, each read came after the last one's writes and the page
+// was laid out again for each glass (forced reflow).
+const firstPaints = new Map<HTMLElement, (box: DOMRect) => void>();
+function paintFirst(element: HTMLElement, laid: (box: DOMRect) => void): void {
+  if (!firstPaints.size) queueMicrotask(flushFirstPaints);
+  firstPaints.set(element, laid);
+}
+function flushFirstPaints(): void {
+  const all = [...firstPaints];
+  firstPaints.clear();
+  const read = all.map(([element, laid]) => (laid(element.getBoundingClientRect()), rimOf(element)));
+  all.forEach(([element], i) => read[i] && putRim(element, read[i]));
 }
 
 // Glass that had no shape when its rim was to be painted, in a dialog yet to
@@ -854,7 +879,7 @@ export function refract(
   if (selection) fitSelection(element, bendsBackdrop && refractsBackdrop());
   else {
     element.toggleAttribute("data-within", !!glassUnder(element));
-    paintRim(element);
+    // its rim, and where it was laid out (below), are read in a batch: see paintFirst
   }
   // In time for the first paint too: what watches its size is told of it before then.
   const cleanup: () => void = (() => {
@@ -959,7 +984,8 @@ export function refract(
     // picture's edge, or whose content shrinks from under it, lets go of it.
     // And glass put in its place only after it was laid out, as a card at the
     // pointer, looks once more from there.
-    const laid = element.getBoundingClientRect();
+    let laid!: DOMRect;
+    paintFirst(element, (box) => (laid = box));
     let placed = false;
     let looking = 0;
     const grown = new ResizeObserver(() => {
@@ -1003,6 +1029,7 @@ export function refract(
       stopFinding();
       stopStanding?.();
       fitting.stop();
+      firstPaints.delete(element);
       element.removeAttribute("data-rim");
     };
   })();

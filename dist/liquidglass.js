@@ -2707,6 +2707,14 @@ function swapRim(element, url) {
   (picture.decode?.() ?? Promise.reject()).then(swap, swap);
 }
 function paintRim(element, moving = false, kept = false) {
+  const url = rimOf(element, moving);
+  if (!url)
+    return;
+  if (kept && element.hasAttribute("data-rim") && !refractsBackdrop())
+    return swapRim(element, url);
+  putRim(element, url);
+}
+function rimOf(element, moving = false) {
   const style = getComputedStyle(element);
   const shape = shapeOf(element, style);
   palette ??= document.createElement("canvas").getContext("2d");
@@ -2716,14 +2724,24 @@ function paintRim(element, moving = false, kept = false) {
   const shine = Number.isFinite(tuned) ? clamp3(tuned, 0, 1) : 0.13;
   const edge = style.getPropertyValue("--lg-rim-lit").trim() === "along" ? null : parseColour(palette, style.getPropertyValue("--lg-edge").trim() || "transparent");
   const density = Math.min(devicePixelRatio || 1, 3);
-  const url = (moving ? slicedRim : rimPicture)(shape, shine, edge, density);
-  if (!url)
-    return;
-  if (kept && element.hasAttribute("data-rim") && !refractsBackdrop())
-    return swapRim(element, url);
+  return (moving ? slicedRim : rimPicture)(shape, shine, edge, density);
+}
+function putRim(element, url) {
   awaited.delete(element);
   element.style.setProperty("--lg-rim", `url("${url}")`);
   element.setAttribute("data-rim", "");
+}
+var firstPaints = new Map;
+function paintFirst(element, laid) {
+  if (!firstPaints.size)
+    queueMicrotask(flushFirstPaints);
+  firstPaints.set(element, laid);
+}
+function flushFirstPaints() {
+  const all = [...firstPaints];
+  firstPaints.clear();
+  const read = all.map(([element, laid]) => (laid(element.getBoundingClientRect()), rimOf(element)));
+  all.forEach(([element], i) => read[i] && putRim(element, read[i]));
 }
 function rimless(element) {
   if (!element.hasAttribute("data-rim"))
@@ -3139,7 +3157,6 @@ function refract(element, { selection = false, bendsBackdrop = true } = {}) {
     fitSelection(element, bendsBackdrop && refractsBackdrop());
   else {
     element.toggleAttribute("data-within", !!glassUnder(element));
-    paintRim(element);
   }
   const cleanup = (() => {
     if (selection) {
@@ -3215,7 +3232,8 @@ function refract(element, { selection = false, bendsBackdrop = true } = {}) {
       fitting = over(found);
       paintRim(element);
     };
-    const laid = element.getBoundingClientRect();
+    let laid;
+    paintFirst(element, (box) => laid = box);
     let placed = false;
     let looking = 0;
     const grown = new ResizeObserver(() => {
@@ -3256,6 +3274,7 @@ function refract(element, { selection = false, bendsBackdrop = true } = {}) {
       stopFinding();
       stopStanding?.();
       fitting.stop();
+      firstPaints.delete(element);
       element.removeAttribute("data-rim");
     };
   })();

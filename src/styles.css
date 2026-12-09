@@ -2658,6 +2658,49 @@ button.lg-sheet-handle:focus-visible {
   pointer-events: auto;
 }
 
+/* Before its script has run (it sets data-state as it makes the panel), what
+   you wrote stands where the panel will hold it: a column of the panel's
+   width, type and height, the header's trigger keeping its slot's room. Left
+   as a row, the header took its own width and the list none, then all of it
+   jumped into place once the script came.
+   ponytail: no glass and no breakpoint before the script; a page that knows its breakpoint sets that itself (docs/site.css). */
+.lg-sidebar:not([data-state]) {
+  flex-direction: column;
+  justify-content: flex-start;
+  color: var(--lg-foreground);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.lg-sidebar:not([data-state]) > * {
+  box-sizing: border-box;
+  width: var(--lg-sidebar-width, 240px);
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+.lg-sidebar:not([data-state]) > .lg-scroll-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.lg-sidebar:not([data-state]) > .lg-scroll-area[data-bar] > .lg-sidebar-content {
+  padding-top: 0;
+}
+
+.lg-sidebar:not([data-state]) .lg-sidebar-trigger {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  visibility: hidden;
+}
+
+.lg-sidebar-wrapper[data-state="collapsed"] > .lg-sidebar:not([data-state]) > * {
+  visibility: hidden;
+}
+
 .lg-sidebar-wrapper > .lg-sidebar[data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile]) > .lg-sidebar-panel {
   translate: calc(-100% - var(--lg-sidebar-inset, 0px) - 1px) 0;
 }
