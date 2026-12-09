@@ -3,15 +3,17 @@
 Liquidglass-web is inspired by and forked from [Glisse](https://github.com/0kzh/glisse) by Kelvin Zhang (MIT), Apple's Liquid Glass as React components. This project ports it to plain CSS and JavaScript: one stylesheet, one script, no React.
 
 ```html
-<link rel="stylesheet" href="dist/liquidglass.min.css">
-<script type="module" src="dist/liquidglass.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"></script>
 
 <img data-liquidglass-backdrop src="photo.jpg" alt="">   <!-- what the glass bends -->
 <button class="lg-glass lg-button" data-variant="filled">Save</button>
 ```
-`liquidglass.min.js` sets up every `.lg-*` element on load and any added later (a MutationObserver). Classic script: `dist/liquidglass.iife.min.js` exposes `window.Liquidglass`.
+`liquidglass.min.js` sets up every `.lg-*` element on load and any added later (a MutationObserver). Classic script: `https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.iife.min.js` exposes `window.Liquidglass`.
 
-Use the `.min` files on a site. `dist/` also has the readable `liquidglass.js`, `liquidglass.iife.js` and `liquidglass.css`: the same code with whitespace and names kept, for debugging.
+`@0` follows the latest 0.x release. To pin an exact version, use a tag, e.g. `@v0.3.1`. Releases are cut by pushing a `v*` tag; the workflow attaches the six `dist/` files to a GitHub Release and purges the jsDelivr cache.
+
+Use the `.min` files on a site. `dist/` in the repo also has the readable `liquidglass.js`, `liquidglass.iife.js` and `liquidglass.css`: the same code with whitespace and names kept, for debugging.
 Serve over http (not `file://`): the engine reads image pixels. Backdrop images must be same-origin or CORS-enabled.
 
 **Live docs:** https://crayonnova.github.io/liquidglass-web/

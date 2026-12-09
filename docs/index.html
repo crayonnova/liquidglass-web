@@ -525,7 +525,7 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </style>
 <link rel="preload" as="image" href="backdrops/glow.webp" fetchpriority="high"><!-- the first preview's backdrop: site.js sets it late, so the browser would find it late -->
 <script src="site.js" defer></script>
-<script type="module" src="../dist/liquidglass.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"></script>
 </head>
 <body>
 <div class="lg-sidebar-wrapper site" data-breakpoint="860" data-shortcut="/">
@@ -601,13 +601,13 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
       </section>
 <section class="page" id="installation">
         <header><h2 class="section-title">Installation</h2><p class="lead">Copy two files and add two tags. The glass is set up by itself, including elements you add later.</p></header>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;</code></pre></div>
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;</code></pre></div>
 <div class="code"><pre><code>&lt;img data-liquidglass-backdrop src="photo.jpg" alt=""&gt;
 
 &lt;button class="lg-switch" role="switch" aria-checked="true" aria-label="Wi-Fi"&gt;&lt;/button&gt;
 &lt;button class="lg-glass lg-button" data-variant="filled"&gt;Continue&lt;/button&gt;</code></pre></div>
-<p>No React, no bundler. Serve the page over http: the engine reads backdrop pixels, which a <code>file://</code> page can't. A classic script is there too: <code>dist/liquidglass.iife.min.js</code> exposes <code>window.Liquidglass</code> (<code>enhance</code>, <code>destroy</code>, <code>refit</code>).</p>
+<p>No React, no bundler. Serve the page over http: the engine reads backdrop pixels, which a <code>file://</code> page can't. A classic script is there too: <code>https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.iife.min.js</code> exposes <code>window.Liquidglass</code> (<code>enhance</code>, <code>destroy</code>, <code>refit</code>).</p>
 <p>The site ships the <code>.min</code> files. The readable ones (<code>liquidglass.js</code>, <code>liquidglass.iife.js</code>, <code>liquidglass.css</code>) are the same code with whitespace and names kept, for debugging.</p>
 <h3>Dark mode</h3>
 <p>Glass follows the system's appearance. To set it yourself, put <code>data-theme="light"</code> or <code>data-theme="dark"</code> on any ancestor.</p>
@@ -668,8 +668,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-glass" style="border-radius: 24px; padding: 16px"&gt;…&lt;/div&gt;</code></pre></div>
 <h3>As a lens</h3>
@@ -711,8 +711,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;button class="lg-glass lg-button" data-variant="filled"&gt;Continue&lt;/button&gt;</code></pre></div>
 <h3>With an icon</h3>
@@ -736,8 +736,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;button class="lg-switch" role="switch" aria-checked="true" aria-label="Wi-Fi"&gt;&lt;/button&gt;
 
@@ -756,8 +756,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-slider"&gt;&lt;input type="range" min="0" max="100" value="40" aria-label="Volume"&gt;&lt;/div&gt;</code></pre></div>
 <h3>Attributes</h3>
@@ -776,8 +776,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-segmented" data-value="week" aria-label="Range"&gt;
   &lt;button data-value="day"&gt;Day&lt;/button&gt;
@@ -798,8 +798,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-tab-bar" data-value="home" aria-label="Sections"&gt;
   &lt;button data-value="home"&gt;&lt;svg viewBox="0 0 24 24" …&gt;&lt;/svg&gt;Home&lt;/button&gt;
@@ -829,8 +829,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-menu" aria-label="More"&gt;
   &lt;template&gt;
@@ -884,8 +884,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-context-menu" aria-label="Photo"&gt;
   &lt;img src="photo.jpg" alt=""&gt;
@@ -921,8 +921,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;dialog class="lg-sheet" aria-label="Share" data-snap-points="0.4 1"&gt;
   &lt;h3&gt;Share album&lt;/h3&gt;
@@ -1039,8 +1039,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;dialog class="lg-dialog"&gt;
   &lt;h2 class="lg-dialog-title"&gt;Delete “Notes”?&lt;/h2&gt;
@@ -1078,8 +1078,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;dialog class="lg-modal" data-title="New project"&gt;
   &lt;div class="lg-glass lg-input"&gt;&lt;input aria-label="Name" placeholder="Name"&gt;&lt;/div&gt;
@@ -1255,8 +1255,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-sidebar-wrapper"&gt;
   &lt;div class="lg-sidebar" aria-label="Mail" data-value="inbox"&gt;
@@ -1573,8 +1573,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-toolbar" aria-label="Library"&gt;
   &lt;div class="lg-glass lg-toolbar-group"&gt;
@@ -1713,8 +1713,8 @@ template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div style="position: relative; display: flex; flex-direction: column; height: 400px"&gt;
   &lt;div class="lg-toolbar" aria-label="Notes" style="position: absolute; inset: 0 0 auto; z-index: 1"&gt;…&lt;/div&gt;
@@ -1739,8 +1739,8 @@ view.scrollTo({ top: 0 });</code></pre></div>
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-glass lg-input"&gt;&lt;input aria-label="Name" placeholder="Name"&gt;&lt;/div&gt;</code></pre></div>
 <h3>At its far end</h3>
@@ -1763,8 +1763,8 @@ view.scrollTo({ top: 0 });</code></pre></div>
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-glass lg-input lg-search"&gt;&lt;input aria-label="Search"&gt;&lt;/div&gt;</code></pre></div>
 <h3>A key that brings the caret</h3>
@@ -1797,8 +1797,8 @@ view.scrollTo({ top: 0 });</code></pre></div>
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;label&gt;&lt;input type="checkbox" class="lg-checkbox" checked&gt; Show hidden files&lt;/label&gt;</code></pre></div>
 <h3>Attributes</h3>
@@ -1832,8 +1832,8 @@ view.scrollTo({ top: 0 });</code></pre></div>
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-combobox" data-value="Lisbon"&gt;
   &lt;input aria-label="City" placeholder="Choose a city" name="city"&gt;
@@ -1895,8 +1895,8 @@ view.scrollTo({ top: 0 });</code></pre></div>
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-radio-group" role="radiogroup" aria-label="Appearance"&gt;
   &lt;label class="lg-radio"&gt;&lt;input type="radio" name="a" value="auto" checked&gt;&lt;span&gt;Automatic&lt;/span&gt;&lt;/label&gt;
@@ -1918,8 +1918,8 @@ view.scrollTo({ top: 0 });</code></pre></div>
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-glass lg-stepper" aria-label="Copies" data-value="1" data-min="1" data-max="10"&gt;&lt;/div&gt;
 
@@ -1944,8 +1944,8 @@ view.scrollTo({ top: 0 });</code></pre></div>
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;span class="lg-glass lg-select"&gt;
   &lt;select name="look" aria-label="Appearance"&gt;
@@ -1966,8 +1966,8 @@ view.scrollTo({ top: 0 });</code></pre></div>
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;div class="lg-progress" aria-label="Uploading" aria-valuenow="0.4"&gt;&lt;/div&gt;</code></pre></div>
 <h3>Attributes</h3>
@@ -1984,8 +1984,8 @@ view.scrollTo({ top: 0 });</code></pre></div>
 </div>
 </template>
 <h3>Usage</h3>
-<div class="code"><pre><code>&lt;link rel="stylesheet" href="dist/liquidglass.min.css"&gt;
-&lt;script type="module" src="dist/liquidglass.min.js"&gt;&lt;/script&gt;
+<div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"&gt;&lt;/script&gt;
 
 &lt;span class="lg-spinner" aria-label="Loading messages"&gt;&lt;/span&gt;</code></pre></div>
 <h3>In a button</h3>

@@ -7,7 +7,8 @@ const OUT = new URL("./", import.meta.url).pathname;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const code = (s) => `<div class="code"><pre><code>${esc(s.trim())}</code></pre></div>`;
 const A = (name, type, def, text) => ({ name, type, default: def, description: text });
-const TAGS = `<link rel="stylesheet" href="dist/liquidglass.min.css">\n<script type="module" src="dist/liquidglass.min.js"></script>`;
+const CDN = "https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist";
+const TAGS = `<link rel="stylesheet" href="${CDN}/liquidglass.min.css">\n<script type="module" src="${CDN}/liquidglass.min.js"></script>`;
 
 // What each ported page's usage and attributes are, in the vanilla API.
 const USAGE = {
@@ -429,7 +430,7 @@ ${fs.readFileSync(new URL("./site.css", import.meta.url), "utf8").trim()}
 </style>
 <link rel="preload" as="image" href="backdrops/glow.webp" fetchpriority="high"><!-- the first preview's backdrop: site.js sets it late, so the browser would find it late -->
 <script src="site.js" defer></script>
-<script type="module" src="../dist/liquidglass.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/crayonnova/liquidglass-web@0/dist/liquidglass.min.js"></script>
 </head>
 <body>
 ${nav().replace("@@PAGE@@", () => page)}
@@ -503,9 +504,9 @@ ${ex("tab-bar", { scene: "glow", height: 300 })}\n<div data-widget="lens" data-h
 section({
   id: "installation", title: "Installation",
   lead: "Copy two files and add two tags. The glass is set up by itself, including elements you add later.",
-  body: `${code(`<link rel="stylesheet" href="dist/liquidglass.min.css">\n<script type="module" src="dist/liquidglass.min.js"></script>`)}
+  body: `${code(TAGS)}
 ${code(`<img data-liquidglass-backdrop src="photo.jpg" alt="">\n\n<button class="lg-switch" role="switch" aria-checked="true" aria-label="Wi-Fi"></button>\n<button class="lg-glass lg-button" data-variant="filled">Continue</button>`)}
-<p>No React, no bundler. Serve the page over http: the engine reads backdrop pixels, which a <code>file://</code> page can't. A classic script is there too: <code>dist/liquidglass.iife.min.js</code> exposes <code>window.Liquidglass</code> (<code>enhance</code>, <code>destroy</code>, <code>refit</code>).</p>
+<p>No React, no bundler. Serve the page over http: the engine reads backdrop pixels, which a <code>file://</code> page can't. A classic script is there too: <code>${CDN}/liquidglass.iife.min.js</code> exposes <code>window.Liquidglass</code> (<code>enhance</code>, <code>destroy</code>, <code>refit</code>).</p>
 <p>The site ships the <code>.min</code> files. The readable ones (<code>liquidglass.js</code>, <code>liquidglass.iife.js</code>, <code>liquidglass.css</code>) are the same code with whitespace and names kept, for debugging.</p>
 <h2>Dark mode</h2>
 <p>Glass follows the system's appearance. To set it yourself, put <code>data-theme="light"</code> or <code>data-theme="dark"</code> on any ancestor.</p>

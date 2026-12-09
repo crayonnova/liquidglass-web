@@ -1,0 +1,50 @@
+name: Release
+
+# Push a tag like v0.3.1 to cut a release. jsDelivr serves the committed dist/ at @<tag> and @<major>.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Determinate's installer turns flakes on by default. Pinned to its current major.
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@v23
+
+      - name: Typecheck and build
+        run: nix develop --command bash -c 'tsc -p . && bun run build'
+
+      # The tag must ship exactly the committed dist/: no rebuild drift, no untracked new files.
+      - name: Check dist/ matches the commit
+        run: |
+          git diff --exit-code dist/
+          test -z "$(git status --porcelain dist/)"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/liquidglass.min.css dist/liquidglass.css \
+            dist/liquidglass.min.js dist/liquidglass.js \
+            dist/liquidglass.iife.min.js dist/liquidglass.iife.js \
+            --generate-notes
+
+      # jsDelivr caches @<major> URLs; purge them so the new release shows up. Failure never fails the job.
+      - name: Purge jsDelivr cache
+        continue-on-error: true
+        run: |
+          major="${GITHUB_REF_NAME#v}"
+          major="${major%%.*}"
+          for f in liquidglass.min.css liquidglass.css liquidglass.min.js liquidglass.js liquidglass.iife.min.js liquidglass.iife.js; do
+            curl -s "https://purge.jsdelivr.net/gh/crayonnova/liquidglass-web@${major}/dist/${f}" || true
+          done
