@@ -1,6 +1,10 @@
 > Project renamed to **Liquidglass-web** (2026-12-08), forked from Glisse; older sections say "Glisse"/"vanilla port" and use the old names `window.Glisse`, `dist/glisse.*`, `data-glisse-*`. The current names are `window.Liquidglass`, `dist/liquidglass.*`, `data-liquidglass-*`.
 >
 > **Independent of upstream** (2026-12-08): `vendor/glisse`, `/tmp/glisse-ref`, `tools/setup.sh` and `tools/ref-markup.tsx` are gone. The stylesheet is `src/styles.css`, the build is `bun run build` (`build.ts`), smoke tests run in place (`bun tools/smoke.mjs`), and the Agent skill page was removed. Older sections that mention them are history.
+>
+> **One docs page** (2026-12-08, `45f93dd`): `docs/components/*.html`, `docs/installation.html`, `docs/theming.html` and `docs/pages.js` are gone. `node docs/build.mjs` writes only `docs/index.html`, with one section per topic (it prints `sections: 26`). Older mentions of "27 pages" and per-page URLs are history. CI runs in `nix develop` (`flake.nix`) and no longer clones upstream.
+>
+> **Backdrops** (2026-12-09, uncommitted, see Phase 4): `ventura`, `sonoma`, `ipad`, `sky` (`.jpg`) were replaced by `glow`, `prism`, `ribbons` (`.webp`, with `-thumb.jpg` swatches). Older mentions of the old scene names are history.
 
 # PLAN: Glisse → vanilla CSS + JS (for barebones `.html`)
 
@@ -133,7 +137,7 @@ docs/
   components/<slug>.html      # one per COMPONENTS key (23), WIP stubs included
   site.css                    # adapted from vendor/glisse/site/src/site.css
   site.js                     # nav, previews, code tabs, copy, theme toggle (~150 lines)
-  backdrops/*.jpg             # our own generated backgrounds (see Constraints)
+  backdrops/*.webp            # our own generated backgrounds (see Constraints)
 ```
 Static files only: no router, no build step. Load order on each page: `../dist/glisse.css`, `site.css`, `site.js` (classic script), then `../dist/glisse.js` (module).
 
@@ -242,8 +246,9 @@ Static files only: no router, no build step. Load order on each page: `../dist/g
      - Not verified: real pointer and hover; light theme versus upstream, RTL; WebKit/Firefox; reduced motion and contrast for the new chrome; the 861-1319px range (the `--site-clear` transition).
      - Ponytails (docs shell only): the brand is text, not the wordmark SVG; no per-page nav icons; no npm version chip; static multi-page navigation (full reloads); `/try/modals` skipped.
      - Deviation from plan: the page-level sidebar is `position: fixed`, because the library's wrapper sidebar is `absolute` and would scroll away with the page. PLAN.md didn't anticipate this.
-- **Post-Phase 3 (2026-12-08): deployed; renamed to Liquidglass-web locally, not yet committed or pushed.**
+- **Post-Phase 3 (2026-12-08): deployed, renamed, made independent of upstream, docs merged into one page. All committed, pushed and live** (re-checked 2026-12-09: `main` = `origin/main` at `45f93dd`).
   1. [x] **Deploy.** Public repo `crayonnova/liquidglass-web`; initial commit `3f51cf3` (author and committer the user, no Claude trailer). `.gitignore` excludes `vendor/`. `.github/workflows/pages.yml` clones upstream v1.0.2, builds, typechecks, generates the docs and deploys `dist/`, `docs/` and `demo/`. Live: https://crayonnova.github.io/liquidglass-web/
+     - Superseded by `0dbdcf5`: the workflow now runs everything in `nix develop` (Determinate installer): `tsc -p .` and `bun run build`, `node docs/build.mjs` (fails on any `WARNING`), then every `tools/smoke` module and `--examples` for every `components.json` slug, against both `dist/liquidglass.iife.js` and `.iife.min.js`. Only a push to `main` assembles `_site/` (`dist docs demo` plus a redirect `index.html` and `.nojekyll`) and deploys. `vendor/` is no longer in `.gitignore`. The jsdom smoke tests now run in CI.
      - Verified: the first workflow run succeeded; the live URLs returned 200 (re-checked by the main session).
      - Not in CI: the jsdom smoke tests.
   2. [x] **Rename** (breaking, the user's choice: no `window.Glisse` alias). `window.Glisse` → `window.Liquidglass` (IIFE `--global-name=Liquidglass`); `dist/glisse.*` → `dist/liquidglass.{js,dev.js,iife.js,css}` (old files removed); `data-glisse-backdrop` / `data-glisse-refraction` → `data-liquidglass-*` via the engine constants `MARK` and `REFRACTION`; internal id prefixes `liquidglass-*`; docs theme key `liquidglass-theme`; branding, titles and footer read "Liquidglass-web · forked from Glisse by Kelvin Zhang"; fork notice at the top of `README.md` and in the docs Introduction; the docs GitHub icon points to `crayonnova/liquidglass-web`; `build.sh` no longer swallows IIFE build failures; `.claude` agent descriptions updated; new `tools/smoke/rename.mjs`.
@@ -251,12 +256,19 @@ Static files only: no router, no build step. Load order on each page: `../dist/g
      - Verified (developer): tsc clean; `./build.sh` ok; docs build 27 pages, no warnings; 14 smoke modules plus `rename` all PASS; `--examples` for all 23 slugs (40 examples) PASS; old API names appear only in `tools/smoke/rename.mjs` (as fixtures); curl 200 on the new `dist/` files and pages, 404 on `dist/glisse.js`.
      - Verified (main session): re-ran tsc (clean) and the 15 smoke modules (all PASS); `dist/` holds only `liquidglass.*`; README and Introduction show the fork notice.
      - Not verified: anything in a browser (the user's; checklist under "Still open" below).
-     - Pending: commit and push to redeploy. Until then the live site still shows the old names.
+     - ~~Pending: commit and push to redeploy.~~ Done: shipped in `0dbdcf5` together with the Bun build.
+  3. [x] **Bun build, no upstream** (`0dbdcf5`, `321caa2`). `build.sh` replaced by `build.ts` (`bun run build`: ESM and IIFE, each readable and `.min`, plus `liquidglass.css` and `.min.css`, with `tools/css/check.mjs` failing the build if the minified CSS differs in meaning); `src/styles.css` is now the stylesheet source; `flake.nix`/`flake.lock` dev shell; `package.json` + `bun.lock` (`jsdom`, `lightningcss-wasm`); `tools/setup.sh`, `tools/ref-markup.tsx` and `docs/skill.html` removed; `docs/data/components.json` trimmed. The first CI run of `0dbdcf5` **failed**; `321caa2` "Fix build" (`tools/smoke/{modal,rename}.mjs`) made it pass.
+  4. [x] **One docs page** (`45f93dd`): every section in `docs/index.html`, the per-page HTML removed, `docs/site.js` uses `BASE = ""`. CI run succeeded.
+     - Consequence: the old URLs (`/docs/components/<slug>.html`, `/docs/installation.html`, `/docs/theming.html`) now return 404 on the live site (checked 2026-12-09). No redirects. Acceptable for a fresh project; add stub redirects only if someone links to them.
+     - Not verified: browser pass of the single page (the user's).
+- **Phase 4 (2026-12-09): load performance and new backdrops, uncommitted.** See "Phase 4" below. Build, typecheck, docs and the full CI smoke suite pass locally; the working-tree `dist/` and `docs/index.html` are byte-identical to a fresh rebuild. Next: commit and push (brief P4-1).
 
 **Still open across phases** (merged from the "Still open" and "Not verified" notes above). Every browser item is the user's to check; agents only list them in their reports.
-- **Commit and push the rename** (deployer, only on the user's go-ahead), then re-check the live URLs return 200.
+- [x] ~~**Commit and push the rename**~~ Done in `0dbdcf5`; live URLs return 200.
+- **Commit and push Phase 4** (P4-1 below; deployer, only on the user's go-ahead).
+- **Phase 4 browser checks (user):** listed under "Phase 4 → Verification".
 - **Rename browser checks (user):** brand, titles, footer and fork notice; glass bending over marked backdrops (`data-liquidglass-backdrop`); the Theming refraction toggle; theme persistence under the `liquidglass-theme` key; the demo page; the GitHub icon link.
-- **Optional:** run the jsdom smoke tests in CI (`.github/workflows/pages.yml`).
+- [x] ~~**Optional:** run the jsdom smoke tests in CI~~ Done in `0dbdcf5` (both IIFE bundles).
 - **Cross-browser (user):** WebKit and Firefox, for the components and the docs shell (Phase 1 item 4; P3-3 scroll-edge mode).
 - **Real input (user):** real pointer, touch and hover (tab bar lens, stepper hold-repeat, sheet drag/flick, sidebar scrim and tooltip, context-menu long press); keyboard-only pass and `<form>` submit/reset (Phase 1 item 5; P3-2 select reset).
 - **Theme and direction (user):** light theme versus upstream, RTL, reduced motion and contrast for the new docs chrome.
@@ -411,3 +423,91 @@ The tasks:
    - Update the README markup table and "Not ported".
    - Optional `/try/modals`.
    - Run the whole Phase 3 Verification list (browser parts done by the user).
+
+---
+
+# Phase 4: Load performance, new backdrops, then commit and push (2026-12-09)
+
+## Context
+After `45f93dd` put every docs section on one page, the page did a lot of work at load: ~45 previews each set up a glass segmented control and fetched every swatch thumb, each glass read its layout right after the previous one's writes (forced reflow per glass), and the sidebar jumped into place when the script ran. The working tree fixes that and swaps the docs backdrops for three new, much smaller pictures. None of it is committed. The user's next goal: clean up, commit, push, and let the Pages workflow redeploy.
+
+Assessed 2026-12-09 from `git status`, `git diff`, `git diff --cached`, and local runs (results under Verification).
+
+## Source map (what changed, uncommitted)
+- **Engine:** `src/engine/refraction.ts`. `paintRim` split into `rimOf` (reads only) and `putRim` (writes only); new `paintFirst` / `flushFirstPaints` batch the first rim paint and the first `getBoundingClientRect` of every glass set up in the same task into one microtask (all reads, then all writes). `refract()` no longer calls `paintRim` for plain glass; its stop clears its `firstPaints` entry.
+- **Library CSS:** `src/styles.css` (+43 lines near the sidebar rules). `.lg-sidebar:not([data-state])` lays out the author's markup as the panel column before the script runs. New ponytail at line ~2666 (no glass or breakpoint before the script).
+- **Docs build:** `docs/build.mjs` `shell()` inlines `dist/liquidglass.min.css` and `docs/site.css` as `<style>` (no render-blocking requests) and preloads `backdrops/glow.webp`; `ex()` defaults to scene `prism` and gives each `template.example` a `--h` height; Introduction uses `glow`, Theming refraction uses `ribbons`.
+- **Docs runtime:** `docs/site.js`. `SCENES` is `glow`, `prism`, `ribbons`; full pictures are `.webp`, swatches still `-thumb.jpg`; swatches and the glass `.lg-segmented` tabs are made in `fig.mount()` (when a figure nears the screen), not at load; images get `data-loaded` on load.
+- **Docs CSS:** `docs/site.css`. Pre-script sidebar placement (860px breakpoint), reserved height for `template.example`, scrollable swatch bar, hidden-until-loaded preview images, `content-visibility: auto` on `.site-page > .page`.
+- **Data:** `docs/data/components.json`. Scene names remapped (`sky`→`ribbons`, `sonoma`→`prism`, `ventura`→`glow`); `without` lists that named removed scenes dropped.
+- **Assets:** `docs/backdrops/`. Staged deletions of 8 tracked `.jpg` files (`ipad`, `sky`, `sonoma`, `ventura` and their thumbs, ~530 KB); untracked replacements `glow.webp`, `prism.webp`, `ribbons.webp` (1600x1000, ~24 KB each) and their `-thumb.jpg` (~700 B each), 88 KB in total. No generator script is in the repo.
+- **Build output:** `dist/*` (all six files) rebuilt from the two `src/` changes.
+- **Generated page:** `docs/index.html`.
+- **Agent config:** `.claude/agents/{deployer,developer,planner}.md` each gain one `skills:` frontmatter line (`nix-flakes, bash-scripting, caveman-commit`; `ponytail:ponytail`; `ponytail:ponytail-debt, herdr`). These name skills installed on this machine only.
+- **Plan:** `PLAN.md` (Phase 2 output tree says `backdrops/*.webp`; this assessment).
+- **Not in git, correctly:** `.claude/settings.local.json` (ignored by the user's global `~/.config/git/ignore`, not by the repo's `.gitignore`), `_site/`, `node_modules/`.
+
+## Steps
+1. [x] Batched first rim paint and layout read (`refraction.ts`).
+2. [x] Pre-script sidebar layout (`styles.css`, `site.css`).
+3. [x] Lazy preview chrome, inlined CSS, reserved heights, `content-visibility` (docs).
+4. [x] New backdrops, scene names remapped everywhere (grep for `ventura|sonoma|ipad|sky` in `docs src tools demo README.md .github` finds nothing).
+5. [ ] **P4-1 Commit and push** (brief below). Deployer, only on the user's go-ahead.
+6. [ ] Browser checks (user), see Verification.
+7. [ ] Optional nits (not blocking the push):
+   - `docs/site.css` swatch comment says "11 swatches"; there are 4 now (plain + 3).
+   - Backdrops are third-party wallpapers (from a wallpaper site; visually Apple's iMac/iPad/macOS art). Renamed `imac`→`glow`, `iridescence`→`prism`, `studio`→`ribbons` (2026-12-09); README line 77 now says third-party, not covered by the licence. Copyright unresolved: swap for self-made images before treating the site as public-ready.
+
+## Verification
+Run locally 2026-12-09 by the planner (no code changed):
+- `bun run build`: exit 0, CSS equivalence check all PASS (1835 declarations, 139 `--lg-*` properties, 125 `lg-*` classes survive minification).
+- `bunx -p typescript@5.9.3 tsc -p .`: clean.
+- `node docs/build.mjs`: `sections: 26`, no `WARNING`.
+- Freshness: md5 of `dist/*` and `docs/index.html` identical before and after the rebuild, so the working tree holds exactly what CI will build.
+- Smoke, as CI runs it: all 15 `tools/smoke` modules and `--examples` for all 23 slugs PASS against both `dist/liquidglass.iife.js` and `dist/liquidglass.iife.min.js` (exit 0).
+- Live site (curl): `/`, `/docs/index.html`, `/dist/liquidglass.min.{js,css}` 200; `/docs/backdrops/glow.webp` 404 (expected until the push).
+
+**Browser checks for the user** (pending):
+- Load `docs/index.html` cold: the sidebar doesn't jump when the script runs, at desktop width and below 860px; preview boxes keep their height (no layout shift as figures mount).
+- Every preview's swatches: Plain, Glow, Prism, Ribbons switch the backdrop, thumbs show, the glass refits; no broken-image icon while a picture loads.
+- Preview/Code tabs still work, and become glass once scrolled into view.
+- Glass rims are present on first paint (no glass flashes without a rim); the Introduction tab bar and the Lens demo bend over the new backdrops.
+- Scrolling the long page with `content-visibility`: the scrollbar settles, the nav filter and `#section` links land on the right section.
+- DevTools Performance: fewer forced reflows at load than on the live site.
+- `demo/index.html` unchanged in behaviour (it uses `demo/bg.jpg`, not the docs backdrops).
+
+## P4-1 brief: clean up, commit, push (deployer)
+**Goal:** the working tree is committed in a few reviewable commits, pushed to `origin/main`, and the Pages run is green with the new backdrops live.
+
+**Cleanup before committing** (findings 2026-12-09):
+- Stray files: none. `git status --ignored` shows only `.claude/settings.local.json`, `_site/`, `node_modules/` as ignored, which is right.
+- `.gitignore` gap: `.claude/settings.local.json` is ignored only by the user's global git ignore. Add it to the repo's `.gitignore` so another clone can't commit it by accident (it holds a local SessionStart hook, no secrets).
+- `dist/`: keep committing it. It is tracked, the workflow rebuilds it anyway, and README's usage serves files from `dist/`, so a cloned repo works without a build. The committed copy is verified fresh (md5 above).
+- Backdrops: stage the new folder with `git add docs/backdrops`. Git will record 8 deletions and 6 additions (different names and formats, so no rename detection). Images total 88 KB, no large-binary risk; no LFS needed.
+- `.claude/agents/*.md` `skills:` lines: user's call. They reference skills that exist only on this machine (how another machine handles a missing skill wasn't checked), so they are personal config. Either commit them separately or leave them out.
+- Secrets: none found in the diff; the workflow uses only the built-in OIDC `id-token` for Pages.
+
+**Proposed commits** (in order; the user authors them, no Claude trailer unless the user wants one, as in the earlier commits):
+1. `Batch first glass paint, lay out sidebar before script`: `src/engine/refraction.ts`, `src/styles.css`, `dist/*`.
+2. `Docs: new backdrops, lazy preview chrome, inline CSS`: `docs/backdrops/` (deletions + additions), `docs/build.mjs`, `docs/data/components.json`, `docs/site.css`, `docs/site.js`, `docs/index.html`.
+3. `Ignore local Claude settings`: `.gitignore`.
+4. `Update plan`: `PLAN.md`.
+5. (optional) `Agent skills`: `.claude/agents/*.md`.
+
+Commit 1 must be pushed together with commit 2, since `docs/index.html` inlines `dist/liquidglass.min.css`. Push once, after all commits.
+
+**Files to touch:** `.gitignore` only; everything else is staged as is.
+
+**Checks that prove it's done:**
+- Before committing: `bun run build && node docs/build.mjs` leaves `git status` unchanged for `dist/` and `docs/index.html`.
+- `git status` clean except anything deliberately left out (the agent files, if the user says so).
+- `git push origin main`, then `gh run watch` (or `gh run list -L 1`): the Pages run completes with `success`. It runs typecheck, build, docs (fails on `WARNING`), 15 smoke modules + 23 example slugs on both bundles, then deploys `_site/`.
+- curl 200: `/liquidglass-web/`, `/docs/index.html`, `/docs/backdrops/{glow,prism,ribbons}.webp`, `/docs/backdrops/glow-thumb.jpg`, `/dist/liquidglass.min.js`. Expect 404 for `/docs/backdrops/sky.jpg` afterwards.
+
+**Risks:**
+- Low: the build is verified locally with the same commands as CI; the only difference is CI's Nix `typescript` versus the pinned `typescript@5.9.3` used locally.
+- Old backdrop and per-page URLs 404 after deploy (no redirects); only matters if something external links to them.
+- Backdrop provenance (see step 7) is a licence question to settle before publishing, not a build risk.
+- `concurrency: cancel-in-progress: false`: pushing again while a run is going queues it, it doesn't cancel it.
+
+**Browser checks for the user:** the Phase 4 list above, on the live URL after the run is green.
