@@ -1,7 +1,9 @@
 // Docs shell for Liquidglass-web: nav filter, theme, live previews with a Code tab, and the two slider-driven demos.
 (() => {
   const BASE = ""; // docs/index.html is the only page
-  const SCENES = { ventura: "Ventura", sonoma: "Sonoma", ipad: "iPadOS 26", sky: "Sky" };
+  const SCENES = {
+    glow: "Glow", prism: "Prism", ribbons: "Ribbons",
+  };
   const h = (html) => Object.assign(document.createElement("template"), { innerHTML: html.trim() }).content.firstElementChild;
   const refit = (el) => window.Liquidglass?.refit(el);
 
@@ -117,11 +119,11 @@
    * A live example over a backdrop, its source under a Code tab. `code()` gives the source text.
    * `bleed`: the example is a whole window, filling the stage over its own content, with no backdrop to choose.
    */
-  function figure({ content, code, scene = "sonoma", height = 260, without = [], bleed = false }) {
+  function figure({ content, code, scene = "prism", height = 260, without = [], bleed = false }) {
     const scenes = bleed ? [] : ["plain", ...Object.keys(SCENES)].filter((s) => !without.includes(s));
     const fig = h(`<figure class="preview">
       <div class="preview-bar">
-        <div class="lg-segmented preview-tabs" data-value="preview" aria-label="Show"><button data-value="preview">Preview</button><button data-value="code">Code</button></div>
+        <div class="preview-tabs" data-value="preview" aria-label="Show"><button data-value="preview">Preview</button><button data-value="code">Code</button></div>
         ${bleed ? "" : '<div class="swatches" role="group" aria-label="Backdrop"></div>'}
       </div>
       ${
@@ -139,17 +141,25 @@
       if (!scenes.includes(name)) name = "plain";
       stage.toggleAttribute("data-plain", name === "plain");
       if (name === "plain") (img.hidden = true), stage.removeAttribute("data-theme");
-      else (img.hidden = false), (img.src = `${BASE}backdrops/${name}.jpg`), stage.setAttribute("data-theme", "dark");
+      else (img.hidden = false), (img.src = `${BASE}backdrops/${name}.webp`), stage.setAttribute("data-theme", "dark");
       swatches.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.scene === name)));
     };
-    if (scenes.length > 1)
-      for (const name of scenes) {
-        const b = h(`<button type="button" data-scene="${name}" aria-label="${name === "plain" ? "Plain" : SCENES[name]}" title="${name === "plain" ? "Plain" : SCENES[name]}"></button>`);
-        if (name !== "plain") b.style.backgroundImage = `url(${BASE}backdrops/${name}-thumb.jpg)`;
-        b.onclick = () => set(name);
-        swatches.append(b);
-      }
+    // its tabs are made glass only once it nears the screen too: set up at load, ~45 segmented controls were a large share of startup script time
+    const tabs = fig.querySelector(".preview-tabs");
     fig.mount = () => {
+      // swatches are made here, not at load: each thumb is a background image, so ~45 figures would fetch every thumb up front
+      if (scenes.length > 1)
+        for (const name of scenes) {
+          const b = h(`<button type="button" data-scene="${name}" aria-label="${name === "plain" ? "Plain" : SCENES[name]}" title="${name === "plain" ? "Plain" : SCENES[name]}"></button>`);
+          if (name !== "plain") b.style.backgroundImage = `url(${BASE}backdrops/${name}-thumb.jpg)`;
+          b.onclick = () => set(name);
+          swatches.append(b);
+        }
+      tabs.classList.add("lg-segmented");
+      window.Liquidglass?.enhance(tabs);
+      // a picture is shown only once it has loaded: until then a browser may draw its broken/loading icon (site.css)
+      for (const pic of [img, ...content.querySelectorAll("img")])
+        pic?.addEventListener("load", () => pic.setAttribute("data-loaded", ""), { once: true });
       (bleed ? stage : stage.querySelector(".preview-content")).append(content);
       rerun(stage);
       set(scene);
@@ -170,7 +180,7 @@
   document.querySelectorAll("template.example").forEach((t) => {
     const src = dedent(t.innerHTML);
     const content = t.content.cloneNode(true);
-    for (const img of content.querySelectorAll("img")) img.src = img.src.replace(/__BACKDROP__$/, BASE + "backdrops/sky.jpg");
+    for (const img of content.querySelectorAll("img")) img.src = img.src.replace(/__BACKDROP__$/, BASE + "backdrops/ribbons.webp");
     const wrap = document.createDocumentFragment();
     wrap.append(content);
     t.replaceWith(figure({
@@ -238,7 +248,7 @@
   --lg-glass-dispersion: ${v.dispersion}; --lg-glass-zoom: ${v.zoom};
   --lg-blur: ${v.blur}px; --lg-glass: rgb(255 255 255 / 0.03)"></div>
 <!-- over an element marked data-liquidglass-backdrop -->`;
-    const fig = figure({ content: lens, code, scene: "sky", height: +slot.dataset.height });
+    const fig = figure({ content: lens, code, scene: "ribbons", height: +slot.dataset.height });
     paint();
     slot.replaceWith(settingsRow(LENS, (name, value) => { v[name] = value; paint(); fig.refreshCode(); }), fig);
   });
@@ -252,7 +262,7 @@
     const shapeOf = (n) => (n <= 0 ? "round" : n >= 1 ? "squircle" : `superellipse(${(1 + n).toFixed(2)})`);
     const apply = (n) => { wrap.style.setProperty("--lg-corner-shape", shapeOf(n)); wrap.querySelectorAll(".lg-glass").forEach(refit); };
     const row = settingsRow([{ name: "squircle", label: "Squircle", min: 0, max: 1, step: 0.05, from: 1, show: shapeOf }], (_, n) => { apply(n); fig.refreshCode(); });
-    const fig = figure({ content: wrap, code: () => `<div style="--lg-corner-shape: ${wrap.style.getPropertyValue("--lg-corner-shape")}">\n  <div class="lg-glass" data-variant="clear" style="width: 240px; height: 120px; border-radius: 44px"></div>\n  <button class="lg-glass lg-button">Continue</button>\n</div>`, scene: "sky", height: +slot.dataset.height });
+    const fig = figure({ content: wrap, code: () => `<div style="--lg-corner-shape: ${wrap.style.getPropertyValue("--lg-corner-shape")}">\n  <div class="lg-glass" data-variant="clear" style="width: 240px; height: 120px; border-radius: 44px"></div>\n  <button class="lg-glass lg-button">Continue</button>\n</div>`, scene: "ribbons", height: +slot.dataset.height });
     apply(1);
     slot.replaceWith(row, fig);
   });

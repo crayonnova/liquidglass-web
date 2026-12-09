@@ -61,6 +61,15 @@ kbd { font: 11px var(--mono); opacity: .7; }
 .site:has(.site-page) > .lg-sidebar-inset { border-inline-width: 0 !important; }
 @media (max-width: 1319.98px) { .site-page, .site:has(.site-page) .site-bar { transition: --site-clear var(--lg-sidebar-ease); } }
 .site:has(> .lg-sidebar[data-state="expanded"]:not([data-mobile])) :is(.site-page, .site-bar) { --site-clear: 1; }
+/* Before the script sets its state, the sidebar is laid out as it will be: beside the page from the wrapper's
+   data-breakpoint (860) up, gone below it with its trigger's room kept, so nothing moves when the script comes. */
+@media (min-width: 860px) { .site:has(> .lg-sidebar:not([data-state])) :is(.site-page, .site-bar) { --site-clear: 1; } }
+@media (max-width: 859.98px) {
+  .site:has(> .lg-sidebar:not([data-state])) { --lg-sidebar-trigger-room: 44px; }
+  .site > .lg-sidebar:not([data-state]) { visibility: hidden; }
+}
+/* An example's figure is made by site.js; till then its template keeps the figure's room (.preview: bar 44, borders 2). */
+template.example { display: block; height: calc(var(--h) + 46px); margin: 16px 0 24px; border: 1px solid var(--line); border-radius: 14px; }
 .site[data-resizing] :is(.site-page, .site-bar) { transition: none; }
 .site-page, .site:has(.site-page) .site-bar {
   --site-middle: max(0px, (100% - 824px) / 2);
@@ -162,6 +171,7 @@ kbd { font: 11px var(--mono); opacity: .7; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   height: 44px;
   padding: 0 8px;
   border-bottom: 1px solid var(--line);
@@ -171,12 +181,18 @@ kbd { font: 11px var(--mono); opacity: .7; }
   border: 0;
   border-radius: 0;
 }
+.preview-tabs { flex-shrink: 0; }
+/* Swatches can outgrow a phone-width bar: they scroll sideways, padded so the pressed outline isn't clipped */
 .swatches {
   display: flex;
   gap: 6px;
-  padding-right: 6px;
+  min-width: 0;
+  padding: 4px 6px 4px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 .swatches button {
+  flex-shrink: 0;
   width: 16px;
   height: 16px;
   padding: 0;
@@ -210,6 +226,7 @@ kbd { font: 11px var(--mono); opacity: .7; }
   z-index: -1;
   user-select: none;
 }
+.preview-stage img:not([data-loaded]) { visibility: hidden; }
 .backdrop-plain {
   background-image: radial-gradient(color-mix(in srgb, var(--fg) 12%, transparent) 1px, transparent 0);
   background-size: 16px 16px;
@@ -489,3 +506,7 @@ kbd { font: 11px var(--mono); opacity: .7; }
   font-weight: 500;
   text-shadow: 0 1px 8px rgb(0 0 0 / 0.35);
 }
+
+/* One page holds every section: the browser lays out and paints only those near the screen.
+   `auto` keeps a section's last real height once it has been seen, so the scrollbar settles as you read. */
+.site-page > .page { content-visibility: auto; contain-intrinsic-size: auto 1200px; }

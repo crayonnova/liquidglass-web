@@ -421,8 +421,13 @@ function shell() {
 <title>Liquidglass-web</title>
 <script>try{var t=localStorage.getItem("liquidglass-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>if(/[?&]errs/.test(location.search)){window.__errs=[];addEventListener("error",function(e){__errs.push(e.message)})}</script>
-<link rel="stylesheet" href="../dist/liquidglass.min.css">
-<link rel="stylesheet" href="site.css">
+<style>
+${fs.readFileSync(new URL("../dist/liquidglass.min.css", import.meta.url), "utf8").trim()}
+</style>
+<style>
+${fs.readFileSync(new URL("./site.css", import.meta.url), "utf8").trim()}
+</style>
+<link rel="preload" as="image" href="backdrops/glow.webp" fetchpriority="high"><!-- the first preview's backdrop: site.js sets it late, so the browser would find it late -->
 <script src="site.js" defer></script>
 <script type="module" src="../dist/liquidglass.min.js"></script>
 </head>
@@ -440,11 +445,11 @@ const ex = (name, o = {}) => {
     console.warn(`WARNING: no example "${name}" in docs/examples.mjs: its page shows a WIP placeholder`);
   }
   const html = name in EXAMPLES ? EXAMPLES[name].replace("PHOTO", "__BACKDROP__") : `<div class="wip-stage"><span class="wip">WIP</span> needs ${esc(name)}</div>`;
-  const attrs = Object.entries({ scene: o.scene ?? "sonoma", height: o.height ?? 260, without: (o.without ?? []).join(" "), bleed: o.bleed ? "" : undefined })
+  const attrs = Object.entries({ scene: o.scene ?? "prism", height: o.height ?? 260, without: (o.without ?? []).join(" "), bleed: o.bleed ? "" : undefined })
     .filter(([, v]) => v !== undefined)
     .map(([k, v]) => (v === "" && k === "bleed" ? `data-bleed` : `data-${k}="${v}"`))
     .join(" ");
-  return `<template class="example" ${attrs}>\n${html}\n</template>`;
+  return `<template class="example" ${attrs} style="--h:${o.height ?? 260}px">\n${html}\n</template>`;
 };
 const table = (rows, head = ["Attribute", "Type", "Default"]) =>
   `<div class="props"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows
@@ -493,7 +498,7 @@ section({
   id: "introduction", title: "Introduction",
   lead: "Liquidglass-web is Apple's Liquid Glass for the web: plain CSS and JavaScript whose glass bends, frosts and lights what's behind it, in Chrome and Safari. One stylesheet, one script, no React.",
   body: `<p>Liquidglass-web is inspired by and forked from <a href="https://github.com/0kzh/glisse" target="_blank" rel="noreferrer">Glisse</a> by <a href="https://kelvinzhang.com" target="_blank" rel="noreferrer">Kelvin Zhang</a> (MIT), Apple's Liquid Glass as React components. This project ports it to plain CSS and JavaScript: one stylesheet, one script, no React.</p>
-${ex("tab-bar", { scene: "ventura", height: 300 })}\n<div data-widget="lens" data-height="420"></div>`,
+${ex("tab-bar", { scene: "glow", height: 300 })}\n<div data-widget="lens" data-height="420"></div>`,
 });
 section({
   id: "installation", title: "Installation",
@@ -526,7 +531,7 @@ ${code(`:root {\n  --lg-corner-shape: squircle;\n}`)}
 <p>Glass bends what's behind it. To turn that off, put <code>data-liquidglass-refraction="off"</code> on any ancestor: <code>&lt;html&gt;</code> for the whole page. The glass keeps its frost, its tint and the light on its rim.</p>
 ${code(`<html data-liquidglass-refraction="off">`)}
 <p>Remove it, or set it to <code>"on"</code>, to turn bending back on. The nearest one above the glass decides, so a part of the page can differ from the rest, and it can change at any time.</p>
-${ex("refraction", { scene: "sky", height: 320 })}
+${ex("refraction", { scene: "ribbons", height: 320 })}
 <p>In Chrome, bending is most of what glass costs. A page with a lot of large glass runs smoother without it.</p>`,
 });
 

@@ -5,24 +5,16 @@
     "examples": [
       {
         "name": "glass",
-        "without": [
-          "ventura",
-          "ipad"
-        ],
         "text": "Regular frosts what's behind it. Clear lets it through, for over pictures and video. With no variant, it's the glass the controls are made of. Press one, and drag."
       },
       {
         "name": "glass-lens",
-        "scene": "sky",
+        "scene": "ribbons",
         "title": "As a lens",
         "text": "The glass takes its shape from its border radius. A circle is a lens: drag it, and set what it's made of."
       },
       {
         "name": "glass-tint",
-        "without": [
-          "ipad",
-          "sky"
-        ],
         "title": "Tint",
         "text": "A tint colours the glass and still shows what's behind it."
       }
@@ -34,16 +26,13 @@
     "examples": [
       {
         "name": "button",
-        "scene": "sky",
-        "without": [
-          "ipad"
-        ]
+        "scene": "ribbons"
       },
       {
         "name": "button-icon",
         "title": "With an icon",
         "text": "An icon alone makes the button a circle.",
-        "scene": "sky"
+        "scene": "ribbons"
       }
     ]
   },
@@ -53,7 +42,7 @@
     "examples": [
       {
         "name": "switch",
-        "scene": "sonoma"
+        "scene": "prism"
       }
     ]
   },
@@ -63,7 +52,7 @@
     "examples": [
       {
         "name": "slider",
-        "scene": "ventura"
+        "scene": "glow"
       }
     ]
   },
@@ -73,12 +62,7 @@
     "examples": [
       {
         "name": "segmented-control",
-        "scene": "plain",
-        "without": [
-          "sonoma",
-          "ipad",
-          "sky"
-        ]
+        "scene": "plain"
       }
     ]
   },
@@ -88,12 +72,7 @@
     "examples": [
       {
         "name": "tab-bar",
-        "scene": "ventura",
-        "without": [
-          "sonoma",
-          "ipad",
-          "sky"
-        ]
+        "scene": "glow"
       }
     ]
   },
@@ -119,11 +98,7 @@
     "examples": [
       {
         "name": "context-menu",
-        "scene": "ventura",
-        "without": [
-          "ipad",
-          "sky"
-        ],
+        "scene": "glow",
         "height": 360
       }
     ]
@@ -167,11 +142,6 @@
       {
         "name": "dialog",
         "scene": "plain",
-        "without": [
-          "sonoma",
-          "ipad",
-          "sky"
-        ],
         "height": 220
       }
     ]
@@ -336,22 +306,13 @@
       {
         "name": "toolbar",
         "scene": "plain",
-        "without": [
-          "ventura",
-          "sonoma",
-          "ipad",
-          "sky"
-        ],
         "height": 200
       },
       {
         "name": "window",
         "title": "In a window",
         "text": "With a sidebar beside it and the controls under it, as in a macOS window.",
-        "scene": "sonoma",
-        "without": [
-          "ipad"
-        ],
+        "scene": "prism",
         "height": 540
       }
     ]
@@ -372,16 +333,10 @@
     "lead": "A text field on glass.",
     "examples": [
       {
-        "name": "input",
-        "without": [
-          "ventura"
-        ]
+        "name": "input"
       },
       {
         "name": "input-trailing",
-        "without": [
-          "ventura"
-        ],
         "title": "At its far end",
         "text": "trailing puts a unit, a key or a button after the text; clearable adds the button that empties it."
       }
@@ -392,18 +347,10 @@
     "lead": "An input for searching: a magnifier, a placeholder and a clear button.",
     "examples": [
       {
-        "name": "search-field",
-        "without": [
-          "ventura",
-          "sky"
-        ]
+        "name": "search-field"
       },
       {
         "name": "search-field-shortcut",
-        "without": [
-          "ventura",
-          "sky"
-        ],
         "title": "A key that brings the caret",
         "text": "A kbd in trailing shows the key until there's text, when the clear button takes its place."
       }
@@ -415,11 +362,7 @@
     "examples": [
       {
         "name": "checkbox",
-        "scene": "plain",
-        "without": [
-          "ipad",
-          "sky"
-        ]
+        "scene": "plain"
       }
     ]
   },
@@ -429,9 +372,6 @@
     "examples": [
       {
         "name": "combobox",
-        "without": [
-          "sky"
-        ],
         "height": 380
       },
       {
@@ -449,11 +389,7 @@
     "examples": [
       {
         "name": "radio-group",
-        "scene": "plain",
-        "without": [
-          "ipad",
-          "sky"
-        ]
+        "scene": "plain"
       }
     ]
   },
@@ -462,11 +398,7 @@
     "lead": "Two buttons on one piece of glass that step a number down or up.",
     "examples": [
       {
-        "name": "stepper",
-        "without": [
-          "ipad",
-          "sky"
-        ]
+        "name": "stepper"
       }
     ]
   },
@@ -475,10 +407,7 @@
     "lead": "A button of glass that shows one choice and pops up the rest. The list is the browser's own.",
     "examples": [
       {
-        "name": "select",
-        "without": [
-          "ipad"
-        ]
+        "name": "select"
       }
     ]
   },

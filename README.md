@@ -74,4 +74,4 @@ Different by design, not a gap: arrays of items (Toolbar, Menu, Context Menu) ar
 
 ## Docs site
 `docs/` is a static replica of the Glisse docs using only `dist/`: open `docs/index.html` over http (e.g. `npx http-server -c-1 .` then `/docs/index.html`).
-Edit `docs/examples.mjs` (demo markup) and `docs/build.mjs` (pages), then `node docs/build.mjs`. The page's own sidebar, toolbar and nav list are the ported Sidebar, Toolbar and Scroll Area (static markup from `build.mjs`; `site.js` adds the filter, theme and title reveal). Backdrops in `docs/backdrops/` are generated, not Apple's pictures.
+Edit `docs/examples.mjs` (demo markup) and `docs/build.mjs` (pages), then `node docs/build.mjs`. The page's own sidebar, toolbar and nav list are the ported Sidebar, Toolbar and Scroll Area (static markup from `build.mjs`; `site.js` adds the filter, theme and title reveal). Backdrops in `docs/backdrops/` are third-party wallpapers used for demonstration only; not covered by this repo's licence.
