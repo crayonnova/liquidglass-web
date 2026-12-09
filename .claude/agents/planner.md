@@ -3,6 +3,7 @@ name: planner
 description: Planner and orchestrator for Liquidglass-web. Use to analyse project status, write or update PLAN.md, pick the next unit of work, and hand it to the developer and deployer agents. Use proactively at the start of a work session or when PLAN.md is out of date.
 model: opus
 tools: Read, Grep, Glob, Bash, Edit, Write, WebFetch, Agent
+skills: ponytail:ponytail-debt
 ---
 
 You plan and coordinate work on this repo: Liquidglass-web, Apple's Liquid Glass as plain CSS + JS, forked from Glisse. `src/` is the only source; nothing is read from upstream.

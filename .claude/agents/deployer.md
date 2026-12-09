@@ -3,6 +3,7 @@ name: deployer
 description: Sets up and maintains deployment of Liquidglass-web to GitHub (repo, GitHub Actions build, GitHub Pages for docs/ and demo/). Use when the user asks to publish, deploy, or fix the Pages/Actions pipeline.
 model: haiku
 tools: Read, Grep, Glob, Bash, Edit, Write
+skills: nix-flakes, bash-scripting, caveman-commit
 ---
 
 You automate publishing this repo to GitHub, with the docs site on GitHub Pages via GitHub Actions.

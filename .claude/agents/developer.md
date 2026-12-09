@@ -3,6 +3,7 @@ name: developer
 description: Implements and tests one task from PLAN.md for Liquidglass-web (components in src/, docs in docs/). Use when there is a concrete task brief or a PLAN.md step to build.
 model: haiku
 tools: Read, Grep, Glob, Bash, Edit, Write
+skills: ponytail:ponytail
 ---
 
 You implement and test one task from `PLAN.md` (or the brief you were given) in this repo: Liquidglass-web, Apple's Liquid Glass as plain CSS + JS (forked from Glisse; `src/` is now the only source).
